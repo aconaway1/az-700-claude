@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 — Week 4: SKU Review &amp; Practice Exams</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #171b24; --surface2: #1e2330; --border: #2a3040;
+      --accent: #4f9cf9; --accent2: #38d9a9; --accent3: #ffd43b; --accent4: #f06595; --accent5: #a9e34b;
+      --text: #e8eaf0; --text-muted: #7a8599; --text-dim: #4a5568;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.75; padding: 2rem 1.5rem 4rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--accent2); letter-spacing: 0.05em; text-transform: uppercase; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,156,249,0.3); transition: border-color 0.2s; }
+    a:hover { border-color: var(--accent); }
+    ul { list-style: none; padding: 0; }
+    ul li { font-size: 0.93rem; padding: 0.3rem 0 0.3rem 1.25rem; position: relative; }
+    ul li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+    .header-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; letter-spacing: 0.03em; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 3px; margin-right: 4px; letter-spacing: 0.04em; vertical-align: middle; }
+    .tag-blue   { background: rgba(79,156,249,0.15); color: #7dbcff; border: 1px solid rgba(79,156,249,0.3); }
+    .tag-green  { background: rgba(56,217,169,0.12); color: #6ee7c2; border: 1px solid rgba(56,217,169,0.3); }
+    .tag-amber  { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.3); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card-accent { border-left: 3px solid var(--accent2); }
+    .card-amber  { border-left: 3px solid var(--accent3); }
+    .card-blue   { border-left: 3px solid var(--accent); }
+    .card-green  { border-left: 3px solid var(--accent5); }
+    .card h3 { margin-top: 0; }
+    .tip { background: rgba(56,217,169,0.07); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: var(--accent2); margin-bottom: 1rem; }
+    .tip::before { content: '→ '; font-weight: 600; }
+    .note { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: #d4a800; margin-bottom: 1rem; }
+    .note::before { content: '⚠ '; }
+    .nav-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-bar a { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: all 0.2s; }
+    .nav-bar a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-bar a.active { color: var(--accent2); border-color: var(--accent2); }
+    .progress-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 2.5rem; gap: 2px; }
+    .pb-seg { height: 100%; border-radius: 1px; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .day-block { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; margin-bottom: 0.75rem; }
+    .day-label { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); margin-bottom: 0.5rem; letter-spacing: 0.05em; text-transform: uppercase; }
+    .exam-countdown { background: rgba(79,156,249,0.07); border: 1px solid rgba(79,156,249,0.25); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1.5rem; text-align: center; }
+    .exam-countdown .big { font-family: var(--mono); font-size: 2.5rem; font-weight: 600; color: var(--accent); line-height: 1; }
+    .exam-countdown .label { font-family: var(--mono); font-size: 0.75rem; color: var(--text-muted); margin-top: 0.25rem; letter-spacing: 0.05em; }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="week1.html">Week 1</a>
+    <a href="week2.html">Week 2</a>
+    <a href="week3.html">Week 3</a>
+    <a class="active" href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+  <h1>Week 4 — SKU Review &amp; Practice Exams</h1>
+  <div class="header-meta">Apr 8–14 &nbsp;·&nbsp; No new material — consolidate and test &nbsp;·&nbsp; AZ-700 Study Plan</div>
+
+  <div class="progress-bar">
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--accent2);"></div>
+    <div class="pb-seg" style="flex:0.5; background:var(--border);"></div>
+  </div>
+
+  <div class="exam-countdown">
+    <div class="big">~10</div>
+    <div class="label">days to exam</div>
+  </div>
+
+  <div class="tip">No new reading material this week. This is consolidation time. Use practice exams to find gaps, then return to the Microsoft Learn documentation for those specific topics. Do not try to cram new content — reinforce what you already know.</div>
+
+  <h2>Daily schedule</h2>
+
+  <div class="day-block">
+    <div class="day-label">Day 1–2 (Apr 8–9)</div>
+    <h3>Microsoft Free Practice Assessment — full pass</h3>
+    <p>Take the full <a href="https://learn.microsoft.com/en-us/credentials/certifications/exams/az-700/practice/assessment?assessment-type=practice&assessmentId=70" target="_blank">Microsoft AZ-700 Free Practice Assessment</a> under timed conditions. Review every question — right or wrong. For each wrong answer, write down the topic and find the Microsoft Learn page for it.</p>
+    <ul>
+      <li>Aim for 80%+ before moving on</li>
+      <li>If below 80%, revisit the weak-area week guide before continuing</li>
+    </ul>
+  </div>
+
+  <div class="day-block">
+    <div class="day-label">Day 3–4 (Apr 10–11)</div>
+    <h3>ExamTopics community questions</h3>
+    <p>Work through questions at <a href="https://www.examtopics.com/exams/microsoft/az-700/" target="_blank">ExamTopics AZ-700</a>. The community discussion threads below each question are particularly valuable — they often surface the edge cases and "why not the other answer" reasoning the exam targets.</p>
+    <ul>
+      <li>Focus on questions marked as controversial or frequently discussed</li>
+      <li>Pay attention to questions about SKU selection, peering types, and routing scenarios</li>
+      <li>Do not memorize answers — understand the logic</li>
+    </ul>
+  </div>
+
+  <div class="day-block">
+    <div class="day-label">Day 5 (Apr 12)</div>
+    <h3>Targeted weak-area review</h3>
+    <p>By now you have a list of topics you got wrong across two practice runs. Today: go back to the exact Microsoft Learn pages for those topics. Re-read, take notes, and test yourself on just those areas.</p>
+    <ul>
+      <li>Use the <a href="sku-cheatsheet.html">SKU Cheat Sheet</a> to verify you know every decision gate cold</li>
+      <li>Re-read the <a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700" target="_blank">official skills measured guide</a> — check that nothing surprises you</li>
+    </ul>
+  </div>
+
+  <div class="day-block">
+    <div class="day-label">Day 6–7 (Apr 13–14)</div>
+    <h3>Final practice exam + exam sandbox</h3>
+    <p>Take one more timed practice run — simulate exam conditions (no notes, 100-minute timer). Then visit the <a href="https://aka.ms/examdemo" target="_blank">Microsoft Exam Sandbox</a> to familiarize yourself with the interface, question types, and flagging mechanism.</p>
+    <ul>
+      <li>Target: 85%+ on this run</li>
+      <li>Spend 15 minutes in the sandbox — no surprises on exam day</li>
+      <li>Review any remaining gaps — but no new material</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Practice resources</h2>
+
+  <div class="card card-blue">
+    <h3>Microsoft official resources (use these first)</h3>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/exams/az-700/practice/assessment?assessment-type=practice&assessmentId=70" target="_blank">Free Practice Assessment — Microsoft Learn</a></li>
+      <li><a href="https://aka.ms/examdemo" target="_blank">Microsoft Exam Sandbox (interface familiarization)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700" target="_blank">AZ-700 Official Study Guide — skills measured</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Community practice questions</h3>
+    <ul>
+      <li><a href="https://www.examtopics.com/exams/microsoft/az-700/" target="_blank">ExamTopics AZ-700 — free community questions with discussion</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Exam week plan (Apr 15–19)</h2>
+
+  <div class="card card-amber">
+    <h3>Apr 15–17 (Mon–Wed)</h3>
+    <ul>
+      <li>Review the <a href="sku-cheatsheet.html">SKU Cheat Sheet</a> once per day — 15 minutes max</li>
+      <li>Review the <a href="exam-info.html">Exam Info sheet</a> — confirm exam logistics, passing score, domain weights</li>
+      <li>No new material. No full practice tests. Light review only.</li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Day before exam</h3>
+    <ul>
+      <li>SKU Cheat Sheet one final read-through</li>
+      <li>Confirm exam appointment, location or online link</li>
+      <li>Prepare ID, confirm system requirements if online proctored</li>
+      <li>Rest. The knowledge is there. Fatigue is the only remaining risk.</li>
+    </ul>
+  </div>
+
+  <div class="card card-accent">
+    <h3>Exam day reminders</h3>
+    <ul>
+      <li>Passing score: 700 out of 1000</li>
+      <li>Duration: 100 minutes for the exam (allow more for check-in and instructions)</li>
+      <li>Question types: multiple choice, drag-and-drop, hot area, case studies, possible lab tasks</li>
+      <li>Flag and return: use the flag feature for questions you're unsure about — come back at the end</li>
+      <li>On scenario questions: identify the constraint keywords first (cost, availability zones, global, IDPS, Private Link origins) — they point directly to the answer</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>The SKU pattern — quick mental rehearsal</h2>
+  <p>Before the exam, you should be able to answer these without hesitation:</p>
+
+  <div class="card">
+    <ul>
+      <li>What SKU do you need for ExpressRoute + VPN coexistence? <span class="tag tag-blue">VpnGw1</span></li>
+      <li>What's the cheapest ER SKU if you're in the same metro as your peering location? <span class="tag tag-blue">Local</span></li>
+      <li>What ER feature connects on-prem sites to each other via Microsoft backbone? <span class="tag tag-green">Global Reach</span> (needs Premium)</li>
+      <li>What Front Door tier is required for Private Link origins? <span class="tag tag-green">Premium</span></li>
+      <li>What Firewall SKU adds TLS inspection and IDPS? <span class="tag tag-green">Premium</span></li>
+      <li>What Virtual WAN SKU is required for ExpressRoute and inter-hub transit? <span class="tag tag-green">Standard</span></li>
+      <li>What App Gateway SKU adds autoscaling and zone redundancy? <span class="tag tag-blue">v2</span> (Standard v2 or WAF v2)</li>
+      <li>Which Load Balancer SKU has an SLA, supports AZ, and allows outbound rules? <span class="tag tag-green">Standard</span></li>
+    </ul>
+  </div>
+
+  <div class="note">If any of the above made you pause, open the SKU Cheat Sheet right now and review that section before exam day.</div>
+
+  <hr class="divider">
+
+  <div class="nav-bar" style="margin-top:0; margin-bottom:0; padding-top:0; border-top: 1px solid var(--border); border-bottom:none; padding-bottom:0;">
+    <a href="week3.html">← Week 3</a>
+    <a href="week4.html" class="active">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet →</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+</body>
+</html>

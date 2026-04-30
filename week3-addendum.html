@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 — Week 3 Addendum</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #171b24; --surface2: #1e2330; --border: #2a3040;
+      --accent: #4f9cf9; --accent2: #38d9a9; --accent3: #ffd43b; --accent4: #f06595; --accent5: #a9e34b;
+      --text: #e8eaf0; --text-muted: #7a8599; --text-dim: #4a5568;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.75; padding: 2rem 1.5rem 4rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--accent2); letter-spacing: 0.05em; text-transform: uppercase; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,156,249,0.3); transition: border-color 0.2s; }
+    a:hover { border-color: var(--accent); }
+    ul { list-style: none; padding: 0; }
+    ul li { font-size: 0.93rem; padding: 0.3rem 0 0.3rem 1.25rem; position: relative; }
+    ul li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+    .header-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; letter-spacing: 0.03em; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 3px; margin-right: 4px; letter-spacing: 0.04em; vertical-align: middle; }
+    .tag-blue   { background: rgba(79,156,249,0.15); color: #7dbcff; border: 1px solid rgba(79,156,249,0.3); }
+    .tag-green  { background: rgba(56,217,169,0.12); color: #6ee7c2; border: 1px solid rgba(56,217,169,0.3); }
+    .tag-amber  { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.3); }
+    .tag-red    { background: rgba(240,101,149,0.12); color: #f48fb1; border: 1px solid rgba(240,101,149,0.3); }
+    .tag-gray   { background: rgba(122,133,153,0.15); color: #9aa3b4; border: 1px solid rgba(122,133,153,0.3); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card-accent { border-left: 3px solid var(--accent2); }
+    .card-amber  { border-left: 3px solid var(--accent3); }
+    .card-blue   { border-left: 3px solid var(--accent); }
+    .card-green  { border-left: 3px solid var(--accent5); }
+    .card-red    { border-left: 3px solid var(--accent4); }
+    .card h3 { margin-top: 0; }
+    .tip { background: rgba(56,217,169,0.07); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: var(--accent2); margin-bottom: 1rem; }
+    .tip::before { content: '→ '; font-weight: 600; }
+    .note { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: #d4a800; margin-bottom: 1rem; }
+    .note::before { content: '⚠ '; }
+    .errata { background: rgba(240,101,149,0.07); border: 1px solid rgba(240,101,149,0.25); border-radius: 8px; padding: 0.85rem 1.25rem; margin-bottom: 1.5rem; font-size: 0.88rem; color: #f48fb1; }
+    .errata strong { color: var(--accent4); }
+    .addendum-banner { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.25); border-radius: 8px; padding: 0.85rem 1.25rem; margin-bottom: 2rem; font-family: var(--mono); font-size: 0.78rem; color: #d4a800; }
+    .addendum-banner strong { color: var(--accent3); }
+    .nav-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-bar a { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: all 0.2s; }
+    .nav-bar a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-bar a.active { color: var(--accent2); border-color: var(--accent2); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 1.25rem; }
+    th { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    td { padding: 8px 10px; border-bottom: 1px solid rgba(42,48,64,0.7); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="week1.html">Week 1</a>
+    <a href="week2.html">Week 2</a>
+    <a class="active" href="week3.html">Week 3</a>
+    <a href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+  <h1>Week 3 Addendum — Gap Topics</h1>
+  <div class="header-meta">Supplement to Week 3 &nbsp;·&nbsp; Based on January 2026 skills measured update &nbsp;·&nbsp; AZ-700 Study Plan</div>
+
+  <div class="addendum-banner"><strong>What this is:</strong> Three topic gaps from the January 21, 2026 skills measured update — Application Security Groups in depth, WAF rule set configuration differences between Front Door and Application Gateway, and the Private Link service (publisher side). Also includes a lab link correction.</div>
+
+  <hr class="divider">
+
+  <h2>Errata — Exercise 10 lab link</h2>
+
+  <div class="errata"><strong>Correction:</strong> Exercise 10 in the main Week 3 guide is labeled "Deploy Azure Application Gateway" but the GitHub link points to the Front Door exercise (M05-Unit 6 — Create a front door for a highly available web application). The correct Application Gateway lab link is below.</div>
+
+  <div class="card card-green">
+    <h3>Exercise 10 (corrected) — Deploy Azure Application Gateway</h3>
+    <p>Deploy an Application Gateway, configure a backend pool, health probes, listeners, and routing rules. Tests v2 SKU deployment and WAF policy association.</p>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M05-Unit%204%20Deploy%20Azure%20Application%20Gateway.md" target="_blank">Exercise 10 instructions on GitHub (Application Gateway — corrected link)</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-green">
+    <h3>Exercise 10b — Create a Front Door for a highly available web application</h3>
+    <p>If you also want to complete the Front Door lab (which was linked in error), use this link directly.</p>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M05-Unit%206%20Create%20a%20front%20door%20for%20a%20highly%20available%20web%20application%20using%20the%20Azure%20portal.md" target="_blank">Front Door lab instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Topic 1 — Application Security Groups (ASGs) in depth</h2>
+
+  <div class="card card-blue">
+    <h3>What ASGs do</h3>
+    <p>Application Security Groups let you group VM NICs by logical role (e.g., "web servers," "database servers") and then use those groups as source or destination in NSG rules — without referencing specific IP addresses. This keeps NSG rules readable and maintainable as VMs are added or removed from the group.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups" target="_blank">Application Security Groups overview</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <h3>ASG — exam decision points</h3>
+    <table>
+      <tr><th>Question</th><th>Answer</th></tr>
+      <tr><td>How do you assign a VM to an ASG?</td><td>Associate the VM's NIC with the ASG — not the VM itself, the NIC</td></tr>
+      <tr><td>Can a NIC belong to multiple ASGs?</td><td>Yes — a NIC can be a member of multiple ASGs simultaneously</td></tr>
+      <tr><td>Can ASGs span VNets?</td><td>No — all NICs in an ASG must be in the same VNet</td></tr>
+      <tr><td>Can you mix IP addresses and ASGs in the same NSG rule?</td><td>No — a rule's source or destination must be either an ASG, an IP range, or a service tag. You cannot combine them in a single rule field.</td></tr>
+      <tr><td>Why use ASGs instead of IP ranges in NSG rules?</td><td>ASGs are role-based and dynamic — adding a VM to the group automatically applies all relevant NSG rules without touching the rules themselves</td></tr>
+    </table>
+    <div class="tip" style="margin-top:0.75rem;">Exam tip: if the scenario describes a need to apply NSG rules to "all web servers" or "all database VMs" without managing IP lists — ASGs are the answer.</div>
+  </div>
+
+  <div class="card card-amber">
+    <h3>ASG vs NSG — the relationship</h3>
+    <table>
+      <tr><th>Component</th><th>What it does</th><th>Associated with</th></tr>
+      <tr><td><strong>NSG</strong></td><td>Contains the security rules (allow/deny)</td><td>Subnet or NIC</td></tr>
+      <tr><td><strong>ASG</strong></td><td>Groups NICs by role — used as source/destination in NSG rules</td><td>NIC (VM's network interface)</td></tr>
+      <tr><td><strong>NSG rule using ASG</strong></td><td>e.g., "Allow TCP 1433 from WebServers-ASG to DBServers-ASG"</td><td>Defined inside the NSG</td></tr>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Topic 2 — WAF rule sets: Front Door vs Application Gateway</h2>
+
+  <div class="card card-blue">
+    <h3>Why this matters</h3>
+    <p>The official skills measured explicitly separates these as two distinct objectives: "Configure rule sets for WAF on Azure Front Door" and "Configure rule sets for WAF on Application Gateway." The WAF policy model and available rule sets differ between the two services — you need to know which applies where.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview" target="_blank">WAF on Application Gateway — overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview" target="_blank">WAF on Azure Front Door — overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/application-gateway-crs-rulegroups-rules" target="_blank">WAF rule groups and rules — Application Gateway</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/waf-front-door-drs" target="_blank">WAF default rule sets — Front Door</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <h3>WAF rule sets comparison</h3>
+    <table>
+      <tr><th>Feature</th><th>WAF on Application Gateway</th><th>WAF on Front Door</th></tr>
+      <tr><td>Managed rule sets</td><td>OWASP CRS 3.x (3.0, 3.1, 3.2) and Microsoft-managed rule set</td><td>Default Rule Set (DRS) — Microsoft-managed, based on OWASP CRS but cloud-optimized</td></tr>
+      <tr><td>Custom rules</td><td>Yes — match conditions on headers, URI, IP, geo, method</td><td>Yes — same types of match conditions</td></tr>
+      <tr><td>Bot protection</td><td>Available as an add-on rule set</td><td>Premium tier only</td></tr>
+      <tr><td>WAF policy association</td><td>Associated with the Application Gateway resource (or per-listener in v2)</td><td>Associated with Front Door profile, then applied to specific domains/routes</td></tr>
+      <tr><td>Detection vs Prevention mode</td><td>Both available — configured per WAF policy</td><td>Both available — configured per WAF policy</td></tr>
+      <tr><td>Exclusions</td><td>Per-rule exclusions to avoid false positives</td><td>Per-rule exclusions supported</td></tr>
+      <tr><td>Rate limiting</td><td>Not natively in WAF — use App Gateway routing</td><td>Supported via custom rules in WAF policy</td></tr>
+    </table>
+  </div>
+
+  <div class="card card-amber">
+    <h3>WAF mode — exam decision points</h3>
+    <table>
+      <tr><th>Scenario</th><th>WAF mode</th></tr>
+      <tr><td>New WAF deployment — need to observe traffic without blocking anything</td><td><span class="tag tag-amber">Detection mode</span> — logs matches but does not block</td></tr>
+      <tr><td>WAF is tuned and ready to actively protect</td><td><span class="tag tag-green">Prevention mode</span> — blocks matched traffic</td></tr>
+      <tr><td>A specific rule is generating false positives on legitimate traffic</td><td>Add a rule exclusion — do not switch the entire policy to Detection mode</td></tr>
+    </table>
+    <div class="tip" style="margin-top:0.75rem;">Exam tip: the exam frequently tests the Detection vs Prevention distinction. Detection = log only. Prevention = block. A new deployment almost always starts in Detection mode to baseline traffic before switching to Prevention.</div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Topic 3 — Private Link service (publisher side)</h2>
+
+  <div class="card card-blue">
+    <h3>Consumer vs Publisher — the distinction</h3>
+    <p>Most of Week 3 covers Private Link from the <em>consumer</em> perspective — creating a Private Endpoint to access someone else's service. The exam also tests the <em>publisher</em> side: how you expose your own service to other VNets or tenants via Private Link, without giving them access to your VNet.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview" target="_blank">Azure Private Link service overview (publisher side)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/private-link/create-private-link-service-portal" target="_blank">Create a Private Link service — portal</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Private Link service architecture</h3>
+    <table>
+      <tr><th>Component</th><th>Who configures it</th><th>What it does</th></tr>
+      <tr><td>Standard Load Balancer (internal)</td><td>Publisher</td><td>Required — the Private Link service fronts a Standard internal LB. Basic LB is not supported.</td></tr>
+      <tr><td>Private Link service resource</td><td>Publisher</td><td>Created in the publisher's VNet, attached to the frontend IP of the internal LB</td></tr>
+      <tr><td>Private Endpoint</td><td>Consumer</td><td>Created in the consumer's VNet, targets the publisher's Private Link service alias</td></tr>
+      <tr><td>Connection approval</td><td>Publisher</td><td>Publisher must approve (or auto-approve) each consumer's Private Endpoint connection request</td></tr>
+      <tr><td>NAT IP</td><td>Publisher</td><td>Publisher VNet uses NAT to translate consumer traffic — no IP overlap concerns</td></tr>
+    </table>
+    <div class="tip" style="margin-top:0.75rem;">Exam tip: Private Link service requires a <strong>Standard internal Load Balancer</strong> in the publisher's VNet. If the question asks what infrastructure the publisher needs — the answer always includes an internal Standard LB.</div>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Private Link service vs Private Endpoint — the exam distinction</h3>
+    <table>
+      <tr><th>Scenario</th><th>What you need</th></tr>
+      <tr><td>You want to privately consume an Azure PaaS service (Storage, SQL, etc.)</td><td><span class="tag tag-blue">Private Endpoint</span> in your VNet</td></tr>
+      <tr><td>You want to expose your own service privately to other customers or VNets</td><td><span class="tag tag-green">Private Link service</span> in your VNet (requires internal Standard LB)</td></tr>
+      <tr><td>A SaaS provider wants to let customers access their service without public IPs</td><td><span class="tag tag-green">Private Link service</span> on the provider side; <span class="tag tag-blue">Private Endpoint</span> on the customer side</td></tr>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Key concepts to add to your Week 3 checklist</h2>
+
+  <div class="card card-accent">
+    <ul>
+      <li>ASGs group VM NICs by role — assigned at the NIC level, not the VM level</li>
+      <li>NICs can belong to multiple ASGs; ASGs cannot span VNets</li>
+      <li>WAF on App Gateway uses OWASP CRS 3.x; WAF on Front Door uses the Microsoft Default Rule Set (DRS)</li>
+      <li>WAF Detection mode = log only; Prevention mode = actively block matched traffic</li>
+      <li>False positives are handled with per-rule exclusions — not by switching the whole policy to Detection</li>
+      <li>Publishing your own service via Private Link requires a Standard internal Load Balancer in your VNet</li>
+      <li>Publishers must approve consumer Private Endpoint connection requests (unless auto-approval is configured)</li>
+      <li>VNet flow logs capture all VNet traffic; NSG flow logs only capture traffic evaluated by a specific NSG (see Week 1 Addendum)</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <div class="nav-bar" style="margin-top:0; margin-bottom:0; padding-top:0; border-top: 1px solid var(--border); border-bottom:none; padding-bottom:0;">
+    <a href="week2.html">← Week 2</a>
+    <a href="week3.html" class="active">Week 3</a>
+    <a href="week3-addendum.html">Week 3 Addendum</a>
+    <a href="week4.html">Week 4 →</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+  </div>
+
+</body>
+</html>

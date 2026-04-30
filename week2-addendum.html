@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 — Week 2 Addendum</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #171b24; --surface2: #1e2330; --border: #2a3040;
+      --accent: #4f9cf9; --accent2: #38d9a9; --accent3: #ffd43b; --accent4: #f06595; --accent5: #a9e34b;
+      --text: #e8eaf0; --text-muted: #7a8599; --text-dim: #4a5568;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.75; padding: 2rem 1.5rem 4rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--accent2); letter-spacing: 0.05em; text-transform: uppercase; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,156,249,0.3); transition: border-color 0.2s; }
+    a:hover { border-color: var(--accent); }
+    ul { list-style: none; padding: 0; }
+    ul li { font-size: 0.93rem; padding: 0.3rem 0 0.3rem 1.25rem; position: relative; }
+    ul li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+    .header-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; letter-spacing: 0.03em; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 3px; margin-right: 4px; letter-spacing: 0.04em; vertical-align: middle; }
+    .tag-blue   { background: rgba(79,156,249,0.15); color: #7dbcff; border: 1px solid rgba(79,156,249,0.3); }
+    .tag-green  { background: rgba(56,217,169,0.12); color: #6ee7c2; border: 1px solid rgba(56,217,169,0.3); }
+    .tag-amber  { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.3); }
+    .tag-gray   { background: rgba(122,133,153,0.15); color: #9aa3b4; border: 1px solid rgba(122,133,153,0.3); }
+    .tag-red    { background: rgba(240,101,149,0.12); color: #f48fb1; border: 1px solid rgba(240,101,149,0.3); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card-accent { border-left: 3px solid var(--accent2); }
+    .card-amber  { border-left: 3px solid var(--accent3); }
+    .card-blue   { border-left: 3px solid var(--accent); }
+    .card-green  { border-left: 3px solid var(--accent5); }
+    .card h3 { margin-top: 0; }
+    .tip { background: rgba(56,217,169,0.07); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: var(--accent2); margin-bottom: 1rem; }
+    .tip::before { content: '→ '; font-weight: 600; }
+    .note { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: #d4a800; margin-bottom: 1rem; }
+    .note::before { content: '⚠ '; }
+    .addendum-banner { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.25); border-radius: 8px; padding: 0.85rem 1.25rem; margin-bottom: 2rem; font-family: var(--mono); font-size: 0.78rem; color: #d4a800; }
+    .addendum-banner strong { color: var(--accent3); }
+    .nav-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-bar a { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: all 0.2s; }
+    .nav-bar a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-bar a.active { color: var(--accent2); border-color: var(--accent2); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 1.25rem; }
+    th { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    td { padding: 8px 10px; border-bottom: 1px solid rgba(42,48,64,0.7); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="week1.html">Week 1</a>
+    <a class="active" href="week2.html">Week 2</a>
+    <a href="week3.html">Week 3</a>
+    <a href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+  <h1>Week 2 Addendum — Gap Topics</h1>
+  <div class="header-meta">Supplement to Week 2 &nbsp;·&nbsp; Based on January 2026 skills measured update &nbsp;·&nbsp; AZ-700 Study Plan</div>
+
+  <div class="addendum-banner"><strong>What this is:</strong> Four topics explicitly listed in the January 21, 2026 skills measured update that are absent or underrepresented in the main Week 2 guide — Always On VPN, Azure Extended Network, Azure Network Adapter, and Virtual WAN gateway scale units.</div>
+
+  <div class="tip">Always On VPN and Extended Network are low-frequency topics that most study guides skip. That makes them exactly the kind of thing that shows up as an unexpected question. One bullet each is enough — you don't need deep mastery, just recognition.</div>
+
+  <h2>Topic 1 — Always On VPN</h2>
+
+  <div class="card card-blue">
+    <h3>What it is</h3>
+    <p>Always On VPN is a Windows 10/11 client-side feature (managed via Intune or Group Policy) that keeps a VPN connection active at all times — reconnecting automatically after network interruptions without user interaction. It replaces the older DirectAccess technology.</p>
+    <p>From an Azure perspective, the exam tests whether you know the Azure-side requirements to support an Always On VPN client deployment — not the client configuration itself.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-always-on-user-tunnel" target="_blank">Configure an Always On VPN user tunnel</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-howto-always-on-device-tunnel" target="_blank">Configure an Always On VPN device tunnel</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Azure requirements for Always On VPN — exam decision points</h3>
+    <table>
+      <tr><th>Requirement</th><th>Detail</th></tr>
+      <tr><td>VPN Gateway SKU</td><td>VpnGw1 or higher — Basic SKU is not supported</td></tr>
+      <tr><td>Tunnel type</td><td>IKEv2 — required for device tunnels; IKEv2 or SSTP for user tunnels</td></tr>
+      <tr><td>Authentication</td><td>Certificate-based or Microsoft Entra ID (for user tunnels)</td></tr>
+      <tr><td>Two tunnel types</td><td><strong>Device tunnel</strong> — connects before user login, uses machine certificate; <strong>User tunnel</strong> — connects after user login, uses user credentials</td></tr>
+      <tr><td>Always On vs standard P2S</td><td>Always On is automatic and persistent; standard P2S requires manual connection initiation</td></tr>
+    </table>
+    <div class="tip" style="margin-top:0.75rem;">Exam tip: the distinguishing keyword is "always connected" or "automatic reconnect without user action." That points to Always On VPN, not standard P2S.</div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Topic 2 — Azure Extended Network &amp; Azure Network Adapter</h2>
+
+  <div class="card card-blue">
+    <h3>Azure Extended Network</h3>
+    <p>Azure Extended Network stretches an on-premises subnet directly into an Azure VNet — VMs on both sides share the same IP subnet and can communicate as if they are on the same Layer 2 network. This is used specifically when you need to lift-and-shift VMs to Azure without changing their IP addresses.</p>
+    <p>It works by creating an IPsec tunnel between an on-premises Windows Server (acting as the extended network appliance) and an Azure VM acting as the other endpoint. From the perspective of VMs on both sides, the network appears flat.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/extended-network/overview" target="_blank">Azure Extended Network overview</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Azure Network Adapter</h3>
+    <p>Azure Network Adapter creates a P2S VPN connection from an on-premises Windows Server directly to an Azure VNet — managed through Windows Admin Center rather than the Azure portal. It is designed for scenarios where a server (not a full site) needs connectivity to Azure resources without configuring a full S2S VPN gateway.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-azure-network-adapter" target="_blank">Azure Network Adapter overview</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Extended Network vs Network Adapter vs S2S VPN — the exam distinction</h3>
+    <table>
+      <tr><th>Scenario</th><th>Right answer</th></tr>
+      <tr><td>Lift-and-shift VMs to Azure without changing IP addresses — same subnet on both sides</td><td><span class="tag tag-blue">Azure Extended Network</span></td></tr>
+      <tr><td>Single on-premises server needs connectivity to Azure VNet — no site-wide VPN needed</td><td><span class="tag tag-blue">Azure Network Adapter</span> (P2S via Windows Admin Center)</td></tr>
+      <tr><td>Full site-to-site connectivity for all on-premises devices</td><td><span class="tag tag-blue">S2S VPN Gateway</span></td></tr>
+      <tr><td>Remote user needs VPN access to Azure from their laptop</td><td><span class="tag tag-blue">P2S VPN</span></td></tr>
+    </table>
+    <div class="note" style="margin-top:0.75rem;">These are niche features. If you see them on the exam, the scenario wording will be distinctive — "same IP addresses," "without changing subnet," or "single server connectivity via Windows Admin Center." You do not need deep implementation knowledge.</div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Topic 3 — Virtual WAN gateway scale units</h2>
+
+  <div class="card card-blue">
+    <h3>What scale units are</h3>
+    <p>When deploying gateways inside a Virtual WAN hub (S2S VPN, P2S VPN, or ExpressRoute), you do not choose a SKU name like VpnGw1 or VpnGw2. Instead, you specify a <strong>scale unit</strong> — a number that determines the aggregate throughput of that gateway. Each scale unit maps to a fixed throughput increment.</p>
+    <p>The official skills measured objective is: <em>"Choose an appropriate scale unit for each gateway type."</em></p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-scale-units" target="_blank">About Virtual WAN scale units</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Scale unit reference — exam-relevant values</h3>
+    <table>
+      <tr><th>Gateway type</th><th>Scale unit</th><th>Aggregate throughput</th></tr>
+      <tr><td>S2S VPN</td><td>1</td><td>500 Mbps</td></tr>
+      <tr><td>S2S VPN</td><td>2</td><td>1 Gbps</td></tr>
+      <tr><td>S2S VPN</td><td>10</td><td>5 Gbps (max)</td></tr>
+      <tr><td>P2S VPN (User VPN)</td><td>1</td><td>500 Mbps / 500 users</td></tr>
+      <tr><td>P2S VPN (User VPN)</td><td>5</td><td>2.5 Gbps / 5,000 users</td></tr>
+      <tr><td>ExpressRoute</td><td>1</td><td>2 Gbps</td></tr>
+      <tr><td>ExpressRoute</td><td>10</td><td>20 Gbps (max)</td></tr>
+    </table>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Scale units — exam decision points</h3>
+    <table>
+      <tr><th>Scenario</th><th>Answer</th></tr>
+      <tr><td>VWAN S2S VPN needs 800 Mbps aggregate throughput</td><td>Scale unit 2 (1 Gbps) — scale unit 1 only provides 500 Mbps</td></tr>
+      <tr><td>VWAN P2S VPN needs to support 3,000 concurrent users</td><td>Scale unit 5 (5,000 users) — scale unit 1 only supports 500</td></tr>
+      <tr><td>How does VWAN scale unit selection differ from standalone VPN Gateway SKU selection?</td><td>VWAN uses numeric scale units (1, 2, 5, 10…); standalone VPN Gateway uses named SKUs (VpnGw1, VpnGw2…). They are different models.</td></tr>
+    </table>
+    <div class="tip" style="margin-top:0.75rem;">Exam tip: if the question mentions Virtual WAN and asks how to size the gateway for a given throughput or user count — the answer involves scale units, not SKU names.</div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Key concepts to add to your Week 2 checklist</h2>
+
+  <div class="card card-accent">
+    <ul>
+      <li>Always On VPN requires VpnGw1+, IKEv2, and either certificates or Entra ID — it is persistent and automatic, unlike standard P2S</li>
+      <li>Device tunnel connects before login (machine cert); user tunnel connects after login (user credential)</li>
+      <li>Azure Extended Network stretches an on-premises subnet into Azure — same IPs on both sides, L2-like behavior over IPsec</li>
+      <li>Azure Network Adapter provides P2S connectivity for a single on-premises server via Windows Admin Center — no site-wide VPN needed</li>
+      <li>Virtual WAN gateways are sized with scale units (numeric), not SKU names — S2S VPN scale unit 1 = 500 Mbps, scale unit 2 = 1 Gbps</li>
+      <li>P2S VPN scale units in VWAN also determine max concurrent user count, not just throughput</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <div class="nav-bar" style="margin-top:0; margin-bottom:0; padding-top:0; border-top: 1px solid var(--border); border-bottom:none; padding-bottom:0;">
+    <a href="week1.html">← Week 1</a>
+    <a href="week2.html" class="active">Week 2</a>
+    <a href="week2-addendum.html">Week 2 Addendum</a>
+    <a href="week3.html">Week 3 →</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 — Week 2: Connectivity Services</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #171b24; --surface2: #1e2330; --border: #2a3040;
+      --accent: #4f9cf9; --accent2: #38d9a9; --accent3: #ffd43b; --accent4: #f06595; --accent5: #a9e34b;
+      --text: #e8eaf0; --text-muted: #7a8599; --text-dim: #4a5568;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.75; padding: 2rem 1.5rem 4rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--accent2); letter-spacing: 0.05em; text-transform: uppercase; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,156,249,0.3); transition: border-color 0.2s; }
+    a:hover { border-color: var(--accent); }
+    ul { list-style: none; padding: 0; }
+    ul li { font-size: 0.93rem; padding: 0.3rem 0 0.3rem 1.25rem; position: relative; }
+    ul li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+    .header-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; letter-spacing: 0.03em; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 3px; margin-right: 4px; letter-spacing: 0.04em; vertical-align: middle; }
+    .tag-blue   { background: rgba(79,156,249,0.15); color: #7dbcff; border: 1px solid rgba(79,156,249,0.3); }
+    .tag-green  { background: rgba(56,217,169,0.12); color: #6ee7c2; border: 1px solid rgba(56,217,169,0.3); }
+    .tag-amber  { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.3); }
+    .tag-red    { background: rgba(240,101,149,0.12); color: #f48fb1; border: 1px solid rgba(240,101,149,0.3); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card-accent { border-left: 3px solid var(--accent2); }
+    .card-amber  { border-left: 3px solid var(--accent3); }
+    .card-blue   { border-left: 3px solid var(--accent); }
+    .card-green  { border-left: 3px solid var(--accent5); }
+    .card-red    { border-left: 3px solid var(--accent4); }
+    .card h3 { margin-top: 0; }
+    .tip { background: rgba(56,217,169,0.07); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: var(--accent2); margin-bottom: 1rem; }
+    .tip::before { content: '→ '; font-weight: 600; }
+    .note { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: #d4a800; margin-bottom: 1rem; }
+    .note::before { content: '⚠ '; }
+    .nav-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-bar a { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: all 0.2s; }
+    .nav-bar a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-bar a.active { color: var(--accent2); border-color: var(--accent2); }
+    .progress-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 2.5rem; gap: 2px; }
+    .pb-seg { height: 100%; border-radius: 1px; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 1.25rem; }
+    th { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    td { padding: 8px 10px; border-bottom: 1px solid rgba(42,48,64,0.7); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="week1.html">Week 1</a>
+    <a class="active" href="week2.html">Week 2</a>
+    <a href="week3.html">Week 3</a>
+    <a href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+  <h1>Week 2 — Connectivity Services</h1>
+  <div class="header-meta">Mar 25–31 &nbsp;·&nbsp; Domain weight: 20–25% &nbsp;·&nbsp; AZ-700 Study Plan</div>
+
+  <div class="progress-bar">
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--accent2);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:0.5; background:var(--border);"></div>
+  </div>
+
+  <div class="tip">This is the SKU-heaviest week on the exam. VPN Gateway, ExpressRoute, and Virtual WAN each have distinct SKU families with specific capability gates. Budget extra time for the SKU tables — see the dedicated cheat sheet for the full breakdown.</div>
+
+  <h2>Required reading — Microsoft Learn</h2>
+
+  <div class="card card-blue">
+    <h3>VPN Gateway — Site-to-Site &amp; Point-to-Site</h3>
+    <p>Covers S2S design including high availability, policy-based vs route-based VPN, IPsec/IKE policy, local network gateways, and P2S tunnel types (SSTP, IKEv2, OpenVPN) with authentication methods (RADIUS, certificates, Entra ID).</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-hybrid-networking/" target="_blank">Training module — Design and implement hybrid networking</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-vpngateways" target="_blank">VPN Gateway overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus" target="_blank">About gateway SKUs</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/point-to-site-about" target="_blank">About Point-to-Site VPN</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-highlyavailable" target="_blank">Highly available cross-premises and VNet-to-VNet connectivity</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-compliance-crypto" target="_blank">About cryptographic requirements and Azure VPN gateways</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Azure ExpressRoute</h3>
+    <p>Connectivity models, circuit SKUs and tiers (Local / Standard / Premium / Direct), Global Reach, FastPath, private peering vs Microsoft peering, ExpressRoute gateway SKUs, encryption over ExpressRoute, BFD.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-azure-expressroute/" target="_blank">Training module — Design and implement Azure ExpressRoute</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction" target="_blank">ExpressRoute overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/expressroute/expressroute-erdirect-about" target="_blank">About ExpressRoute Direct</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/expressroute/expressroute-global-reach" target="_blank">ExpressRoute Global Reach</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/expressroute/about-fastpath" target="_blank">ExpressRoute FastPath</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/expressroute/expressroute-faqs#expressroute-premium" target="_blank">ExpressRoute Premium FAQ</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/expressroute/expressroute-circuit-peerings" target="_blank">ExpressRoute circuits and peering</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-encryption" target="_blank">Encryption over ExpressRoute</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Azure Virtual WAN</h3>
+    <p>Basic vs Standard SKU, hub types, gateway scale units, virtual hub routing, NVA integration.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-about" target="_blank">Azure Virtual WAN overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-faq" target="_blank">Virtual WAN FAQ (SKU differences clearly listed)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-wan/hub-hub-inspect-traffic-firewall" target="_blank">Virtual hub routing concepts</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-site-to-site-portal" target="_blank">Virtual WAN S2S portal tutorial</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Critical SKU decision points</h2>
+  <p>The exam will present scenarios and ask you to select the correct SKU. Memorize these gates:</p>
+
+  <div class="card card-amber">
+    <h3>VPN Gateway — the rules</h3>
+    <table>
+      <tr><th>Scenario</th><th>Minimum SKU</th></tr>
+      <tr><td>ExpressRoute + VPN coexistence</td><td><span class="tag tag-blue">VpnGw1</span> — Basic cannot coexist</td></tr>
+      <tr><td>Zone redundancy required</td><td><span class="tag tag-blue">VpnGw1AZ</span> or higher AZ variant</td></tr>
+      <tr><td>RADIUS authentication</td><td>Any VpnGw SKU — <span class="tag tag-red">NOT Basic</span></td></tr>
+      <tr><td>IPv6 support</td><td>Any VpnGw SKU — <span class="tag tag-red">NOT Basic</span></td></tr>
+      <tr><td>Dev/test, cost-minimized, no HA</td><td><span class="tag tag-amber">Basic</span> (but note: cannot upgrade — must delete &amp; rebuild)</td></tr>
+    </table>
+  </div>
+
+  <div class="card card-amber">
+    <h3>ExpressRoute — the rules</h3>
+    <table>
+      <tr><th>Scenario</th><th>Answer</th></tr>
+      <tr><td>Same metro area, minimize cost, unlimited data</td><td><span class="tag tag-blue">Local</span></td></tr>
+      <tr><td>Standard multi-region, metered or unlimited</td><td><span class="tag tag-blue">Standard</span></td></tr>
+      <tr><td>Global routing across geopolitical regions, or 10,000+ routes</td><td><span class="tag tag-green">Premium</span></td></tr>
+      <tr><td>Direct physical port to Microsoft edge, MACsec, 10G or 100G</td><td><span class="tag tag-amber">Direct</span></td></tr>
+      <tr><td>Connect on-premises sites to each other via Microsoft backbone</td><td><span class="tag tag-green">Global Reach</span> (Premium required)</td></tr>
+      <tr><td>Bypass VNet gateway for ultra-low latency</td><td><span class="tag tag-green">FastPath</span> (UltraPerformance or ErGw3AZ gateway required)</td></tr>
+    </table>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Virtual WAN — the rules</h3>
+    <table>
+      <tr><th>Feature needed</th><th>Required SKU</th></tr>
+      <tr><td>ExpressRoute connectivity</td><td><span class="tag tag-green">Standard</span></td></tr>
+      <tr><td>Point-to-Site (P2S) User VPN</td><td><span class="tag tag-green">Standard</span></td></tr>
+      <tr><td>Inter-hub or VNet-to-VNet transitive routing</td><td><span class="tag tag-green">Standard</span></td></tr>
+      <tr><td>Azure Firewall in the hub (Secured Hub)</td><td><span class="tag tag-green">Standard</span></td></tr>
+      <tr><td>S2S VPN only, basic connectivity</td><td><span class="tag tag-amber">Basic</span> (but consider if you'll ever need the above)</td></tr>
+    </table>
+    <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem; margin-bottom:0;">Cannot upgrade Basic to Standard — must redeploy.</p>
+  </div>
+
+  <hr class="divider">
+
+  <h2>ExpressRoute peering — know the difference</h2>
+
+  <div class="card">
+    <table>
+      <tr><th>Peering type</th><th>Connects to</th><th>Use case</th><th>Status</th></tr>
+      <tr><td><strong>Private peering</strong></td><td>Azure VNets via private IPs</td><td>IaaS workloads, VMs, internal services</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td><strong>Microsoft peering</strong></td><td>Azure PaaS, Microsoft 365</td><td>Public-facing Azure services, M365 (Exchange, SharePoint, Teams)</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td><strong>Public peering</strong></td><td>Azure public IPs</td><td>Legacy — deprecated for new circuits</td><td><span class="tag tag-red">Deprecated</span></td></tr>
+    </table>
+    <div class="tip" style="margin-bottom:0;">Exam tip: if you see a question about connecting to Azure Storage or SQL via ExpressRoute, the answer is Microsoft peering, not private peering. Private peering is for VNet-based resources.</div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Hands-on labs</h2>
+  <p>All labs from the <a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions" target="_blank">Microsoft Learning AZ-700 GitHub repository</a>.</p>
+
+  <div class="card card-green">
+    <h3>Exercise 4 — Create and configure a Virtual Network Gateway</h3>
+    <p>Deploy a VPN Gateway, configure a local network gateway and S2S connection. Understand the GatewaySubnet requirement.</p>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M02-Unit%203%20Create%20and%20configure%20a%20virtual%20network%20gateway.md" target="_blank">Exercise 4 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-green">
+    <h3>Exercise 5 — Create a Virtual WAN by using Azure Portal</h3>
+    <p>Deploy a Virtual WAN, create a hub, configure S2S connectivity. Observe the difference between Basic and Standard capabilities.</p>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M02-Unit%207%20Create%20a%20Virtual%20WAN%20by%20using%20Azure%20Portal.md" target="_blank">Exercise 5 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-green">
+    <h3>Exercise 6 — Configure an ExpressRoute Gateway</h3>
+    <p>Create an ExpressRoute virtual network gateway, link it to a VNet. Understand gateway SKU selection for ExpressRoute.</p>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M03-Unit%204%20Configure%20an%20ExpressRoute%20Gateway.md" target="_blank">Exercise 6 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-green">
+    <h3>Exercise 7 — Provision an ExpressRoute circuit</h3>
+    <p>Walk through the circuit provisioning workflow, understand provider vs customer steps, and review peering configuration options.</p>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M03-Unit%206%20Configure%20ExpressRoute%20circuits%20and%20peering.md" target="_blank">Exercise 7 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Key concepts to own by end of week</h2>
+
+  <div class="card card-accent">
+    <ul>
+      <li>Policy-based VPN = static, single tunnel, IKEv1 only, for legacy devices</li>
+      <li>Route-based VPN = dynamic, multiple tunnels, IKEv2, required for P2S and coexistence with ER</li>
+      <li>You cannot upgrade from Basic VPN Gateway — must delete and redeploy</li>
+      <li>ExpressRoute Local is cheapest but only works if your on-prem peering location matches the Azure region metro</li>
+      <li>ExpressRoute Direct skips the connectivity provider entirely — you get a physical port at the Microsoft edge</li>
+      <li>FastPath bypasses the VNet gateway data plane for ultra-low latency — requires Ultra Performance or ErGw3AZ gateway SKU</li>
+      <li>Virtual WAN Basic cannot do ExpressRoute, P2S, inter-hub transit, or Azure Firewall integration</li>
+      <li>Active-active VPN gateway mode vs active-standby — know when each is appropriate</li>
+      <li>BFD (Bidirectional Forwarding Detection) enables faster failover on ExpressRoute</li>
+    </ul>
+  </div>
+
+  <div class="note">This week has the highest density of scenario-based SKU questions on the exam. If you can nail the decision tables above without looking, you're in good shape.</div>
+
+  <hr class="divider">
+
+  <div class="nav-bar" style="margin-top:0; margin-bottom:0; padding-top:0; border-top: 1px solid var(--border); border-bottom:none; padding-bottom:0;">
+    <a href="week1.html">← Week 1</a>
+    <a href="week2.html" class="active">Week 2</a>
+    <a href="week3.html">Week 3 →</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+</body>
+</html>

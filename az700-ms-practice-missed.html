@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 Microsoft Practice Assessment — Missed Questions</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b10;--surface:#0e1320;--surface2:#141b2d;--border:#1e2a40;--border2:#273347;--accent:#00d4ff;--green:#00e5a0;--amber:#ffcc44;--red:#ff4d6d;--text:#dde5f0;--text-muted:#5d7a9a;--text-dim:#3a4f6a;--mono:"JetBrains Mono",monospace;--sans:"Sora",sans-serif;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);padding:2rem 1.5rem 4rem;max-width:880px;margin:0 auto;}
+    h1{font-family:var(--mono);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.2rem;}
+    .sub{font-size:0.78rem;color:var(--text-muted);margin-bottom:1.5rem;font-family:var(--mono);}
+    .score-row{display:flex;gap:1.25rem;margin-bottom:2rem;flex-wrap:wrap;}
+    .score-box{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:0.85rem 1.25rem;flex:1;min-width:140px;}
+    .score-num{font-family:var(--mono);font-size:2rem;font-weight:700;line-height:1;}
+    .score-label{font-size:0.72rem;color:var(--text-muted);margin-top:0.2rem;font-family:var(--mono);}
+    .section-label{font-family:var(--mono);font-size:0.63rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;margin-top:1.75rem;padding-bottom:0.4rem;border-bottom:1px solid var(--border);}
+    .qcard{background:var(--surface);border:1px solid var(--border2);border-left:3px solid var(--red);border-radius:11px;padding:1rem 1.25rem;margin-bottom:0.85rem;}
+    .qcard-top{display:flex;gap:0.6rem;align-items:center;margin-bottom:0.55rem;flex-wrap:wrap;}
+    .num-tag{font-family:var(--mono);font-size:0.65rem;color:var(--text-dim);}
+    .cat-tag{font-family:var(--mono);font-size:0.62rem;font-weight:700;padding:2px 8px;border-radius:3px;background:rgba(255,77,109,0.1);color:var(--red);border:1px solid rgba(255,77,109,0.3);}
+    .q-text{font-size:0.86rem;color:#eef2f8;line-height:1.65;margin-bottom:0.6rem;font-weight:500;}
+    .ans-row{display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:0.6rem;}
+    @media(max-width:600px){.ans-row{grid-template-columns:1fr;}}
+    .ans-box{border-radius:7px;padding:0.5rem 0.75rem;font-size:0.78rem;line-height:1.55;}
+    .ans-wrong{background:rgba(255,77,109,0.07);border:1px solid rgba(255,77,109,0.25);color:#ffaab8;}
+    .ans-right{background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.25);color:#9de8c8;}
+    .ans-label{font-family:var(--mono);font-size:0.6rem;font-weight:700;display:block;margin-bottom:0.2rem;}
+    .ans-wrong .ans-label{color:var(--red);}
+    .ans-right .ans-label{color:var(--green);}
+    .key-box{background:rgba(255,204,68,0.05);border:1px solid rgba(255,204,68,0.2);border-radius:7px;padding:0.6rem 0.85rem;font-size:0.8rem;color:#d4c57a;line-height:1.68;margin-bottom:0.55rem;}
+    .links{display:flex;flex-direction:column;gap:0.3rem;}
+    .link-item{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.4rem 0.75rem;}
+    .link-item a{font-family:var(--mono);font-size:0.68rem;color:#7dbcff;text-decoration:none;}
+    .link-item a:hover{text-decoration:underline;}
+  </style>
+</head>
+<body>
+<h1>Microsoft Practice Assessment — Missed Questions</h1>
+<p class="sub">April 13, 2026 &middot; Exam Thursday April 16 &middot; Study these topics</p>
+<div class="score-row">
+  <div class="score-box"><div class="score-num" style="color:var(--amber)">70%</div><div class="score-label">Score (35/50)</div></div>
+  <div class="score-box"><div class="score-num" style="color:var(--red)">15</div><div class="score-label">Missed</div></div>
+  <div class="score-box"><div class="score-num" style="color:var(--green)">35</div><div class="score-label">Correct</div></div>
+</div>
+<div class="section-label">Missed Questions — Topics to Study</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q4</span>
+    <span class="cat-tag">VNet / BYOIP</span>
+  </div>
+  <div class="q-text">BYOIP custom IP prefix: which two tasks must be completed BEFORE provisioning?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>Create the custom IP prefix in the Azure portal</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>Create a self-signed certificate AND ensure the prefix is registered with a RIR under your ownership</div>
+  </div>
+  <div class="key-box">Portal configuration is a deployment step, not a prerequisite. Before you can deploy: (1) ensure the prefix is registered with a routing internet registry (ARIN, RIPE, etc.) under your ownership, and (2) create a self-signed certificate to authorize Microsoft to associate the IP range with your subscription.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/virtual-network/ip-services/create-custom-ip-address-prefix-portal" target="_blank">Create a custom IPv4 address prefix - Azure portal</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q8</span>
+    <span class="cat-tag">Routing Precedence</span>
+  </div>
+  <div class="q-text">VM on a subnet has: NAT Gateway, public Standard LB with outbound rules, ExpressRoute circuit advertising a default route (0.0.0.0/0). Which resource handles outbound traffic to microsoft.com?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>NAT Gateway</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>ExpressRoute1</div>
+  </div>
+  <div class="key-box">When ExpressRoute advertises a default route (0.0.0.0/0) via BGP and BGP propagation is enabled on the subnet, that default route is injected into the VM's effective routes and takes precedence over NAT Gateway and LB outbound rules. BGP-based forced tunneling via ExpressRoute wins over all subnet-level outbound mechanisms.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/" target="_blank">Introduction to Azure Virtual Networks - Training</a></div><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/nat-gateway/nat-overview" target="_blank">What is Azure NAT Gateway?</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q13</span>
+    <span class="cat-tag">Network Watcher</span>
+  </div>
+  <div class="q-text">Point-in-time connectivity test from VM1 to VM2 on TCP 3389, need to identify the NSG rule allowing or denying. Which Network Watcher tool?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>Packet capture</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>Connection troubleshoot</div>
+  </div>
+  <div class="key-box">Connection Troubleshoot performs an on-demand connectivity test between two endpoints and reports whether traffic is allowed or blocked including the specific NSG rule responsible. Packet capture records raw traffic but does not interpret NSG rules. IP Flow Verify tests hypothetical flows against current rules but does not perform an actual connection test.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/intro-to-azure-network-watcher/" target="_blank">What is Azure Network Watcher? - Training</a></div><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview" target="_blank">When to use Azure Network Watcher</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q14</span>
+    <span class="cat-tag">VPN Gateway SKU</span>
+  </div>
+  <div class="q-text">VPN gateway requirements: use IKEv2, support max 10 S2S connections. Which SKU?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>VpnGw1 route-based</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>Basic route-based</div>
+  </div>
+  <div class="key-box">Basic route-based VPN Gateway supports IKEv2 for S2S connections and supports up to 10 S2S tunnels. VpnGw1 supports 30 S2S tunnels — overkill for this requirement and more expensive. The IKEv2 restriction on Basic applies to P2S only, not S2S. Policy-based only supports 1 tunnel.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-hybrid-networking/" target="_blank">Design and implement hybrid networking - Training</a></div><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-connect-multiple-policybased-rm-ps" target="_blank">Connect VPN gateways to multiple on-premises policy-based VPN devices</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q21</span>
+    <span class="cat-tag">ExpressRoute</span>
+  </div>
+  <div class="q-text">ExpressRoute requirement: lowest latency, 10 Gbps connection, minimize cost. Which configuration?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>Premium with FastPath</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>Standard with FastPath</div>
+  </div>
+  <div class="key-box">FastPath is available on both Standard and Premium tiers — you do not need Premium just for FastPath. Premium adds global routing and higher route limits, neither of which is required here. Standard with FastPath satisfies all three requirements at lower cost.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-azure-expressroute/" target="_blank">Design and implement Azure ExpressRoute - Training</a></div><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/expressroute/about-fastpath" target="_blank">About Azure ExpressRoute FastPath</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q23</span>
+    <span class="cat-tag">ExpressRoute Encryption</span>
+  </div>
+  <div class="q-text">Two solutions to enable encryption over an existing ExpressRoute circuit?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>NVA configured through private peering (incorrect choice)</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>(1) VPN gateway with private IP addresses over private peering, (2) Azure Virtual WAN with ER gateway and VPN gateway</div>
+  </div>
+  <div class="key-box">IPsec over ExpressRoute is achieved by running a VPN gateway using private IP addresses over the ExpressRoute private peering. VWAN also supports this pattern. An NVA does not provide IPsec encryption over the ER circuit itself.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/site-to-site-vpn-private-peering" target="_blank">Site-to-Site VPN connections over ExpressRoute private peering</a></div><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/virtual-wan/vpn-over-expressroute" target="_blank">Configure ExpressRoute encryption: IPsec over ExpressRoute for Azure Virtual WAN</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q24</span>
+    <span class="cat-tag">Virtual WAN Scale Units</span>
+  </div>
+  <div class="q-text">VWAN hub P2S requirement: 2 Gbps of point-to-site traffic. How many scale units?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>2</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>4</div>
+  </div>
+  <div class="key-box">P2S VPN scale units in VWAN are in 500 Mbps increments. To reach 2 Gbps: 2,000 Mbps ÷ 500 Mbps = 4 scale units. Each scale unit adds 500 Mbps of P2S throughput capacity.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-faq#for-user-vpn-point-to-site--how-many-clients-are-supported" target="_blank">Azure Virtual WAN FAQ</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q25</span>
+    <span class="cat-tag">Load Balancer SNAT Ports</span>
+  </div>
+  <div class="q-text">LB with single frontend IP, backend pool of 500 VMs, default outbound port allocation. Max simultaneous outbound connections per VM?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>256</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>64</div>
+  </div>
+  <div class="key-box">Default SNAT port allocation is based on backend pool size. For 401–800 VMs: 64 ports per VM. The full table: 1–50 VMs = 1,024 ports; 51–100 = 512; 101–200 = 256; 201–400 = 128; 401–800 = 64; 801–1,000 = 32. 500 VMs falls in the 401–800 range = 64 ports.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-outbound-connections#preallocatedports" target="_blank">SNAT for outbound connections - Azure Load Balancer</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q31</span>
+    <span class="cat-tag">Application Gateway</span>
+  </div>
+  <div class="q-text">AppGW routing to App Service at contoso.azurewebsites.net. Two actions to configure HTTP settings correctly?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>Override with new host name = Yes + Host name override = 'Override with specific domain name' (wrong second choice)</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>Override with new host name = Yes + Host name override = 'Pick host name from backend target'</div>
+  </div>
+  <div class="key-box">'Pick host name from backend target' automatically uses the App Service's hostname (contoso.azurewebsites.net) as the Host header — required for App Service to accept the request. 'Override with specific domain name' requires manually entering the FQDN; 'Pick host name from backend target' is the correct low-effort option for App Service backends.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/application-gateway/configure-web-app" target="_blank">Manage traffic to App Service - Azure Application Gateway</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q32</span>
+    <span class="cat-tag">Application Gateway Health</span>
+  </div>
+  <div class="q-text">App Gateway intermittent connectivity — need to route traffic only to healthy backend servers. What to configure?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>Enable connection draining</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>Custom health probes with HTTP response code criteria</div>
+  </div>
+  <div class="key-box">Custom health probes with specific HTTP response code criteria accurately determine server health. Connection draining handles graceful removal during planned maintenance but does not detect or respond to server health. Default probes may not catch all failure conditions — custom probes with defined success codes are the correct solution.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Load balance HTTP(S) traffic in Azure - Training</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q36</span>
+    <span class="cat-tag">Private Endpoints</span>
+  </div>
+  <div class="q-text">Private endpoint named Private1 in West Europe region. Which VNets can it connect to, and which services can it target?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>VNet1 and storage1 only</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>VNet1 AND (storage1 OR SQL1)</div>
+  </div>
+  <div class="key-box">Private endpoints must be in the same region as their virtual network. Private1 is in West Europe so it must connect to VNet1 (West Europe). However, a Private Endpoint can target a resource in ANY region — not just the same region. So Private1 can target storage1 (West Europe) OR SQL1 (UK West). The VNet must match the region; the target resource does not.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview" target="_blank">What is a private endpoint? - Azure Private Link</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q37</span>
+    <span class="cat-tag">Private Endpoints</span>
+  </div>
+  <div class="q-text">Premium page blobs storage account. Minimum number of private endpoints to connect to all object types?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>1</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>2</div>
+  </div>
+  <div class="key-box">When creating a Private Endpoint for a premium page blobs storage account, you must specify the target sub-resource type: either 'blob' or 'web'. To cover all object types in a premium page blobs account, you need one Private Endpoint per sub-resource type — minimum 2 private endpoints.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/private-link/availability" target="_blank">Azure Private Link availability</a></div><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/connect-storage-account-private-endpoint/" target="_blank">Tutorial: Connect to a storage account using Azure Private Endpoint - Training</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q39</span>
+    <span class="cat-tag">Service Endpoints</span>
+  </div>
+  <div class="q-text">Subnet with forced tunneling UDR to NVA. Need to restrict stg1 to only Subnet1 VMs, traffic must stay on Azure backbone and NOT be affected by forced tunneling. What to do?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>Create a Private Endpoint and disable public access</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>Enable Microsoft.Storage service endpoint on Subnet1 and add a VNet rule on stg1 for VNet1/Subnet1</div>
+  </div>
+  <div class="key-box">Service endpoints are specifically designed for this scenario: they route traffic to Azure services directly over the Microsoft backbone and are NOT affected by UDRs (including forced tunneling routes). Private Endpoints use private IPs and would be affected by the NVA routing. The question explicitly states traffic must NOT be affected by the forced-tunneling route — this is the service endpoint use case.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/secure-and-isolate-with-nsg-and-service-endpoints/" target="_blank">Azure virtual network service endpoints - Training</a></div><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/secure-network-access-with-service-endpoints/" target="_blank">Secure network access to PaaS services with virtual network service endpoints - Training</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q43</span>
+    <span class="cat-tag">Azure Firewall FQDN Tags</span>
+  </div>
+  <div class="q-text">Windows Update failing on 50 VMs behind Azure Firewall. Create an application rule with minimum administrative effort.</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>FQDN rule</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>FQDN tag</div>
+  </div>
+  <div class="key-box">Azure Firewall FQDN tags are pre-built, Microsoft-maintained groups of FQDNs for well-known Azure services. The 'WindowsUpdate' FQDN tag includes all required Microsoft Update URLs — no manual URL lookup needed. A custom FQDN rule would require finding and maintaining all the individual Windows Update URLs manually.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/firewall/fqdn-tags" target="_blank">FQDN tags overview for Azure Firewall</a></div><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-network-security-monitoring/" target="_blank">Design and implement network security - Training</a></div></div>
+</div>
+<div class="qcard">
+  <div class="qcard-top">
+    <span class="num-tag">Q47</span>
+    <span class="cat-tag">WAF Custom Rules</span>
+  </div>
+  <div class="q-text">WAF v2 Prevention mode. Three requirements: block >1000 connections/min, deny all traffic from a region, log all traffic. Minimum rules and conditions?</div>
+  <div class="ans-row">
+    <div class="ans-box ans-wrong"><span class="ans-label">✗ YOUR ANSWER</span>One rule with three conditions</div>
+    <div class="ans-box ans-right"><span class="ans-label">✓ CORRECT ANSWER</span>Three custom rules with one condition each</div>
+  </div>
+  <div class="key-box">Each WAF requirement maps to a distinct rule type with its own condition: (1) rate limiting rule for connections per minute, (2) geo-match rule for region blocking, (3) log rule for all traffic. WAF custom rules cannot combine these different action types into a single rule — each requires its own rule with its specific condition type.</div>
+  <div class="links"><div class="link-item"><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview" target="_blank">What is Azure web application firewall on Azure Front Door?</a></div><div class="link-item"><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-network-security-monitoring/" target="_blank">Design and implement network security - Training</a></div></div>
+</div>
+</body>
+</html>

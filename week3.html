@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 — Week 3: App Delivery, Security &amp; Private Access</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #171b24; --surface2: #1e2330; --border: #2a3040;
+      --accent: #4f9cf9; --accent2: #38d9a9; --accent3: #ffd43b; --accent4: #f06595; --accent5: #a9e34b;
+      --text: #e8eaf0; --text-muted: #7a8599; --text-dim: #4a5568;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.75; padding: 2rem 1.5rem 4rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--accent2); letter-spacing: 0.05em; text-transform: uppercase; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,156,249,0.3); transition: border-color 0.2s; }
+    a:hover { border-color: var(--accent); }
+    ul { list-style: none; padding: 0; }
+    ul li { font-size: 0.93rem; padding: 0.3rem 0 0.3rem 1.25rem; position: relative; }
+    ul li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+    .header-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; letter-spacing: 0.03em; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 3px; margin-right: 4px; letter-spacing: 0.04em; vertical-align: middle; }
+    .tag-blue   { background: rgba(79,156,249,0.15); color: #7dbcff; border: 1px solid rgba(79,156,249,0.3); }
+    .tag-green  { background: rgba(56,217,169,0.12); color: #6ee7c2; border: 1px solid rgba(56,217,169,0.3); }
+    .tag-amber  { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.3); }
+    .tag-red    { background: rgba(240,101,149,0.12); color: #f48fb1; border: 1px solid rgba(240,101,149,0.3); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card-accent { border-left: 3px solid var(--accent2); }
+    .card-amber  { border-left: 3px solid var(--accent3); }
+    .card-blue   { border-left: 3px solid var(--accent); }
+    .card-green  { border-left: 3px solid var(--accent5); }
+    .card-red    { border-left: 3px solid var(--accent4); }
+    .card h3 { margin-top: 0; }
+    .tip { background: rgba(56,217,169,0.07); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: var(--accent2); margin-bottom: 1rem; }
+    .tip::before { content: '→ '; font-weight: 600; }
+    .note { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: #d4a800; margin-bottom: 1rem; }
+    .note::before { content: '⚠ '; }
+    .nav-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-bar a { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: all 0.2s; }
+    .nav-bar a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-bar a.active { color: var(--accent2); border-color: var(--accent2); }
+    .progress-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 2.5rem; gap: 2px; }
+    .pb-seg { height: 100%; border-radius: 1px; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 1.25rem; }
+    th { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    td { padding: 8px 10px; border-bottom: 1px solid rgba(42,48,64,0.7); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="week1.html">Week 1</a>
+    <a href="week2.html">Week 2</a>
+    <a class="active" href="week3.html">Week 3</a>
+    <a href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+  <h1>Week 3 — App Delivery, Security &amp; Private Access</h1>
+  <div class="header-meta">Apr 1–7 &nbsp;·&nbsp; Domains: App Delivery 15–20% · Security 15–20% · Private Access 10–15% &nbsp;·&nbsp; AZ-700 Study Plan</div>
+
+  <div class="progress-bar">
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--accent2);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:0.5; background:var(--border);"></div>
+  </div>
+
+  <div class="tip">Three domains in one week — none are individually as heavy as connectivity services, but together they cover ~40–50% of the exam. The biggest exam traps are: mixing up Load Balancer vs App Gateway use cases, Front Door Standard vs Premium (Private Link), and forgetting when to use Private Endpoint vs Service Endpoint.</div>
+
+  <h2>Application delivery — required reading</h2>
+
+  <div class="card card-blue">
+    <h3>Azure Load Balancer &amp; Traffic Manager</h3>
+    <p>Basic vs Standard SKU, regional vs global load balancer, Gateway Load Balancer, load balancing rules, inbound NAT rules, explicit outbound rules and SNAT, Traffic Manager routing methods.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-non-https-traffic-azure/" target="_blank">Training module — Load balance non-HTTP(S) traffic in Azure</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview" target="_blank">Azure Load Balancer overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/load-balancer/skus" target="_blank">Azure Load Balancer SKU comparison</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/load-balancer/cross-region-overview" target="_blank">Cross-region (global) Load Balancer overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/load-balancer/gateway-overview" target="_blank">Gateway Load Balancer overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/traffic-manager/traffic-manager-overview" target="_blank">Azure Traffic Manager overview</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Azure Application Gateway</h3>
+    <p>v1 vs v2 SKU, WAF v1 vs WAF v2, autoscaling, zone redundancy, backend pools, health probes, listeners, routing rules, TLS termination, URL rewrite, HTTP settings.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Training module — Load balance HTTP(S) traffic in Azure</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/application-gateway/overview" target="_blank">Azure Application Gateway overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-autoscaling-zone-redundant#differences-from-v1-sku" target="_blank">Feature comparison: v1 SKU vs v2 SKU</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-faq" target="_blank">Application Gateway FAQ</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Azure Front Door</h3>
+    <p>Standard vs Premium tier, WAF integration, Private Link origins, caching, SSL termination, routing rules, URL rewrite and redirect, traffic acceleration.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/frontdoor/front-door-overview" target="_blank">Azure Front Door overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/overview" target="_blank">Front Door Standard vs Premium — feature comparison</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/frontdoor/private-link" target="_blank">Secure origins with Private Link in Front Door</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Network security — required reading</h2>
+
+  <div class="card card-red">
+    <h3>NSGs &amp; Application Security Groups</h3>
+    <p>NSG rule priority, default rules, inbound/outbound, associating NSGs to subnets and NICs, ASGs as source/destination, VNet flow logs, IP flow verify.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-network-security-monitoring/" target="_blank">Training module — Design and implement network security</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/network-security-groups-overview" target="_blank">NSG overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/application-security-groups" target="_blank">Application Security Groups overview</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-red">
+    <h3>Azure Firewall</h3>
+    <p>Basic vs Standard vs Premium SKU, DNAT rules, network rules, application rules, Firewall Manager, Firewall Policy, forced tunneling, TLS inspection (Premium only), IDPS (Premium only), URL filtering (Premium only).</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/firewall/overview" target="_blank">Azure Firewall overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/firewall/choose-firewall-sku" target="_blank">Choose the right Azure Firewall SKU</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/firewall/premium-features" target="_blank">Azure Firewall Premium features</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/firewall-manager/overview" target="_blank">Azure Firewall Manager overview</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-red">
+    <h3>Web Application Firewall (WAF)</h3>
+    <p>WAF on Application Gateway vs Front Door vs Azure CDN. OWASP rulesets, detection vs prevention mode, custom rules, exclusions.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/overview" target="_blank">WAF overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/ag/ag-overview" target="_blank">WAF on Application Gateway</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview" target="_blank">WAF on Azure Front Door</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Private access — required reading</h2>
+
+  <div class="card card-blue">
+    <h3>Private Link &amp; Private Endpoints</h3>
+    <p>Private Endpoint vs Service Endpoint — when to use each, Private Link service (publisher side), DNS integration with Private Endpoints, on-premises client integration.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-private-access-to-azure-services/" target="_blank">Training module — Design and implement private access to Azure Services</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/private-link/private-link-overview" target="_blank">Azure Private Link overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview" target="_blank">Azure Private Endpoint overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-dns" target="_blank">Private Endpoint DNS configuration</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview" target="_blank">Service Endpoints overview</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-amber">
+    <h3>Private Endpoint vs Service Endpoint — the exam decision</h3>
+    <table>
+      <tr><th>Criteria</th><th>Service Endpoint</th><th>Private Endpoint</th></tr>
+      <tr><td>Traffic path</td><td>Stays on Azure backbone, but exits via public IP of service</td><td>Truly private — service gets a private IP in your VNet</td></tr>
+      <tr><td>Accessible from on-premises</td><td>No (VNet-bound only)</td><td>Yes (via VPN or ExpressRoute)</td></tr>
+      <tr><td>DNS resolution</td><td>No change needed</td><td>Requires private DNS zone + link</td></tr>
+      <tr><td>Cost</td><td>Free</td><td>Charged per endpoint per hour</td></tr>
+      <tr><td>Exam "private access" = which?</td><td>—</td><td>Almost always Private Endpoint</td></tr>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Load balancing decision tree</h2>
+
+  <div class="card">
+    <table>
+      <tr><th>Requirement</th><th>Use this</th></tr>
+      <tr><td>L4 (TCP/UDP), internal or internet-facing, single region</td><td><span class="tag tag-blue">Azure Load Balancer Standard</span></td></tr>
+      <tr><td>L4, global / cross-region</td><td><span class="tag tag-blue">Azure Load Balancer (global tier)</span></td></tr>
+      <tr><td>L7 (HTTP/S), SSL termination, URL routing, WAF in one region</td><td><span class="tag tag-blue">Application Gateway</span></td></tr>
+      <tr><td>L7, global HTTP/S, CDN, WAF, multi-region failover</td><td><span class="tag tag-green">Azure Front Door</span></td></tr>
+      <tr><td>DNS-based routing, non-HTTP, geographic or performance routing</td><td><span class="tag tag-amber">Traffic Manager</span></td></tr>
+      <tr><td>NVA (firewall/IDS) insertion in traffic path</td><td><span class="tag tag-blue">Gateway Load Balancer</span></td></tr>
+    </table>
+    <div class="tip" style="margin-bottom:0;">The most common exam trap: Application Gateway is regional L7. Front Door is global L7. If the question mentions multiple regions or CDN, it's Front Door, not App Gateway.</div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Hands-on labs</h2>
+  <p>All labs from the <a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions" target="_blank">Microsoft Learning AZ-700 GitHub repository</a>.</p>
+
+  <div class="card card-green">
+    <h3>Exercise 8 — Create and configure an Azure Load Balancer</h3>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M04-Unit%204%20Create%20and%20configure%20an%20Azure%20load%20balancer.md" target="_blank">Exercise 8 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-green">
+    <h3>Exercise 9 — Create a Traffic Manager profile using the Azure Portal</h3>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M04-Unit%206%20Create%20a%20Traffic%20Manager%20profile%20using%20the%20Azure%20Portal.md" target="_blank">Exercise 9 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-green">
+    <h3>Exercise 10 — Deploy Azure Application Gateway</h3>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M05-Unit%206%20Create%20a%20front%20door%20for%20a%20highly%20available%20web%20application%20using%20the%20Azure%20portal.md" target="_blank">Exercise 10 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Supplemental resource</h2>
+  <div class="card">
+    <p><a href="https://charbelnemnom.com/az-700-exam-study-guide/" target="_blank">Charbel Nemnom's AZ-700 Study Guide</a> — regularly maintained community resource with direct links to all exam objectives and labs. Good cross-reference for anything unclear from the Microsoft Learn modules.</p>
+  </div>
+
+  <h2>Key concepts to own by end of week</h2>
+
+  <div class="card card-accent">
+    <ul>
+      <li>Load Balancer Standard is the only SKU with SLA, AZ support, and outbound rules</li>
+      <li>Application Gateway v2 and WAF v2 support autoscaling and zone redundancy — v1 does not</li>
+      <li>Front Door Premium is required any time origins are behind Private Link</li>
+      <li>Azure Firewall Premium is required for TLS inspection and IDPS</li>
+      <li>NSG rules are evaluated by priority number — lower number = higher priority</li>
+      <li>You can associate an NSG to a subnet OR a NIC — subnet association applies to all VMs in that subnet</li>
+      <li>Private Endpoint puts a private IP from your VNet space on the Azure service — requires DNS zone</li>
+      <li>Service Endpoint extends your VNet identity to the service but does not give it a private IP</li>
+      <li>WAF can run in Detection mode (log only) or Prevention mode (block) — this is a common exam scenario</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <div class="nav-bar" style="margin-top:0; margin-bottom:0; padding-top:0; border-top: 1px solid var(--border); border-bottom:none; padding-bottom:0;">
+    <a href="week2.html">← Week 2</a>
+    <a href="week3.html" class="active">Week 3</a>
+    <a href="week4.html">Week 4 →</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+</body>
+</html>

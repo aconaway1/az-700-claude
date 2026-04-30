@@ -1,0 +1,254 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 Practice Assessment — April 15 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b10;--surface:#0e1320;--surface2:#141b2d;--border:#1e2a40;--border2:#273347;--accent:#00d4ff;--green:#00e5a0;--amber:#ffcc44;--red:#ff4d6d;--text:#dde5f0;--text-muted:#5d7a9a;--text-dim:#3a4f6a;--mono:"JetBrains Mono",monospace;--sans:"Sora",sans-serif;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);padding:2rem 1.5rem 4rem;max-width:880px;margin:0 auto;}
+    h1{font-family:var(--mono);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.2rem;}
+    .sub{font-size:0.78rem;color:var(--text-muted);margin-bottom:1.5rem;font-family:var(--mono);}
+    .score-row{display:flex;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+    .score-box{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:0.85rem 1.25rem;flex:1;min-width:120px;}
+    .score-num{font-family:var(--mono);font-size:2rem;font-weight:700;line-height:1;}
+    .score-label{font-size:0.7rem;color:var(--text-muted);margin-top:0.2rem;font-family:var(--mono);}
+    .trend{background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.2);border-radius:8px;padding:0.65rem 1rem;font-size:0.8rem;color:#9de8c8;margin-bottom:1.5rem;line-height:1.65;}
+    .section-label{font-family:var(--mono);font-size:0.63rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;margin-top:1.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--border);}
+    .qcard{background:var(--surface);border:1px solid var(--border2);border-radius:11px;padding:1rem 1.25rem;margin-bottom:0.7rem;}
+    .qcard.missed{border-left:3px solid var(--red);}
+    .qcard.good{border-left:3px solid var(--green);}
+    .qcard-top{display:flex;gap:0.55rem;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;}
+    .qnum{font-family:var(--mono);font-size:0.65rem;color:var(--text-dim);}
+    .qcat{font-family:var(--mono);font-size:0.62rem;font-weight:700;padding:2px 8px;border-radius:3px;}
+    .missed .qcat{background:rgba(255,77,109,0.1);color:var(--red);border:1px solid rgba(255,77,109,0.25);}
+    .good .qcat{background:rgba(0,229,160,0.1);color:var(--green);border:1px solid rgba(0,229,160,0.25);}
+    .qtext{font-size:0.85rem;color:#eef2f8;line-height:1.6;margin-bottom:0.5rem;font-weight:500;}
+    .ans-row{display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.5rem;}
+    @media(max-width:560px){.ans-row{grid-template-columns:1fr;}}
+    .ans{border-radius:7px;padding:0.45rem 0.75rem;font-size:0.77rem;line-height:1.5;}
+    .ans-w{background:rgba(255,77,109,0.07);border:1px solid rgba(255,77,109,0.22);color:#ffaab8;}
+    .ans-r{background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.22);color:#9de8c8;}
+    .alabel{font-family:var(--mono);font-size:0.58rem;font-weight:700;display:block;margin-bottom:0.2rem;}
+    .ans-w .alabel{color:var(--red);}
+    .ans-r .alabel{color:var(--green);}
+    .keybox{background:rgba(255,204,68,0.05);border:1px solid rgba(255,204,68,0.18);border-radius:7px;padding:0.55rem 0.85rem;font-size:0.79rem;color:#d4c57a;line-height:1.68;margin-bottom:0.45rem;}
+    .notetext{font-size:0.81rem;color:var(--text-muted);line-height:1.65;}
+    .links{display:flex;flex-direction:column;gap:0.28rem;}
+    .lnk{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.33rem 0.75rem;}
+    .lnk a{font-family:var(--mono);font-size:0.67rem;color:#7dbcff;text-decoration:none;}
+    .lnk a:hover{text-decoration:underline;}
+    .perf{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:0.9rem 1.1rem;margin-bottom:0.7rem;}
+    .perf-title{font-family:var(--mono);font-size:0.65rem;color:var(--text-muted);text-transform:uppercase;letter-spacing:0.06em;margin-bottom:0.5rem;}
+    .bar-row{display:flex;align-items:center;gap:0.6rem;margin-bottom:0.35rem;}
+    .bar-label{font-family:var(--mono);font-size:0.68rem;color:var(--text-muted);width:220px;flex-shrink:0;}
+    .bar-bg{flex:1;height:6px;background:var(--border2);border-radius:3px;overflow:hidden;}
+    .bar-fill{height:100%;border-radius:3px;}
+    .bar-score{font-family:var(--mono);font-size:0.65rem;color:var(--text-muted);width:30px;text-align:right;}
+    .study-box{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:0.9rem 1.1rem;margin-top:1.5rem;}
+    .study-box h3{font-family:var(--mono);font-size:0.65rem;color:var(--accent);text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.65rem;}
+  </style>
+</head>
+<body>
+<h1>Microsoft Practice Assessment — April 15, 2026</h1>
+<p class="sub">AZ-700 &middot; Exam Thursday April 17 at 1:30pm CT</p>
+
+<div class="score-row">
+  <div class="score-box">
+    <div class="score-num" style="color:var(--amber)">76%</div>
+    <div class="score-label">Score (38/50)</div>
+  </div>
+  <div class="score-box">
+    <div class="score-num" style="color:var(--red)">12</div>
+    <div class="score-label">Missed</div>
+  </div>
+  <div class="score-box">
+    <div class="score-num" style="color:var(--green)">+6 pts</div>
+    <div class="score-label">vs April 13 (70%)</div>
+  </div>
+  <div class="score-box">
+    <div class="score-num" style="color:var(--text-muted)">4 min</div>
+    <div class="score-label">Completion time</div>
+  </div>
+</div>
+
+<div class="trend">
+  ↑ Up 6 points from last attempt. Now correct on: BYOIP prereqs, ExpressRoute Standard + FastPath, SNAT port table (500 VMs = 64 ports), Private Endpoint region rules, ExpressRoute encryption, VWAN Standard only, WAF Log action, Front Door Private Link. Remaining gaps concentrated in Application Delivery and Service Endpoints.
+</div>
+
+<div class="section-label">Performance by Domain</div>
+<div class="perf">
+  <div class="perf-title">Microsoft reported lower-scoring areas</div>
+  <div class="bar-row"><span class="bar-label">Design and implement application delivery</span><div class="bar-bg"><div class="bar-fill" style="width:58%;background:var(--amber)"></div></div><span class="bar-score">↓</span></div>
+  <div class="bar-row"><span class="bar-label">Design and implement private access</span><div class="bar-bg"><div class="bar-fill" style="width:60%;background:var(--amber)"></div></div><span class="bar-score">↓</span></div>
+  <div class="bar-row"><span class="bar-label">Core networking infrastructure</span><div class="bar-bg"><div class="bar-fill" style="width:88%;background:var(--green)"></div></div><span class="bar-score">✓</span></div>
+  <div class="bar-row"><span class="bar-label">Connectivity services</span><div class="bar-bg"><div class="bar-fill" style="width:85%;background:var(--green)"></div></div><span class="bar-score">✓</span></div>
+  <div class="bar-row"><span class="bar-label">Network security services</span><div class="bar-bg"><div class="bar-fill" style="width:82%;background:var(--green)"></div></div><span class="bar-score">✓</span></div>
+</div>
+
+<div class="section-label">Missed Questions (12)</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q2</span><span class="qcat">Subnets</span></div>
+  <div class="qtext">50 VMs, Azure Firewall Premium, AKS, Bastion Standard, Standard LB — minimum subnets?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>4</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>3</div>
+  </div>
+  <div class="keybox">AKS, VMs, and Standard LB can share one subnet. Only Azure Firewall (AzureFirewallSubnet) and Azure Bastion (AzureBastionSubnet) each need their own dedicated subnet. Three total.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/bastion/configuration-settings" target="_blank">About Azure Bastion configuration settings</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/firewall/tutorial-firewall-deploy-portal" target="_blank">Tutorial: Deploy Azure Firewall and policy</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q3</span><span class="qcat">Bastion Subnet</span></div>
+  <div class="qtext">Minimum subnet size for Azure Bastion Standard SKU with host scaling?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>/27</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>/26</div>
+  </div>
+  <div class="keybox">AzureBastionSubnet must be at least /26 for Standard SKU with scaling. /27 is insufficient.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/bastion/configuration-settings#subnet" target="_blank">About Azure Bastion configuration settings — subnet</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q18</span><span class="qcat">P2S Authentication</span></div>
+  <div class="qtext">P2S VPN — authenticate using on-premises AD DS credentials, no certificates to individual users, centralized management.</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Microsoft Entra authentication</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>RADIUS authentication</div>
+  </div>
+  <div class="keybox">RADIUS authenticates P2S users against on-premises AD DS via a RADIUS server — no per-user certificates needed. Entra ID uses cloud identities, not on-premises AD DS. Certificate auth requires distributing certs to every user.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/intro-to-azure-vpn-gateway/" target="_blank">About Point-to-Site VPN - Training</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/vpn-gateway-about-point-to-site-connection-requirements" target="_blank">How are P2S VPN clients authenticated?</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q23</span><span class="qcat">Virtual WAN</span></div>
+  <div class="qtext">Toronto (ExpressRoute) + New York (S2S VPN) + Sydney (P2S VPN) — minimize costs, one VWAN?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>one Basic + one Standard VWAN</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>one Standard VWAN only</div>
+  </div>
+  <div class="keybox">Basic VWAN supports S2S VPN only. Toronto needs ExpressRoute, which requires Standard. Since Standard handles all three connection types, one Standard VWAN covers everything at minimum cost.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-global-transit-network-architecture" target="_blank">Global transit network architecture - Azure Virtual WAN</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q26</span><span class="qcat">Load Balancer</span></div>
+  <div class="qtext">3 VMs in different zones, East US 2, private connectivity via ExpressRoute — need HA across zone failure.</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Azure Gateway Load Balancer</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Azure Standard Load Balancer</div>
+  </div>
+  <div class="keybox">Gateway LB is for NVA chaining scenarios only. Cross-region LB is public-only. Standard LB with zone-redundant frontend is the correct answer for zone resilience with private ExpressRoute connectivity.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-standard-availability-zones" target="_blank">Azure Load Balancer and Availability Zones</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-non-https-traffic-azure/" target="_blank">Load balance non-HTTP(S) traffic in Azure - Training</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q27</span><span class="qcat">Application Gateway</span></div>
+  <div class="qtext">Redirect HTTP (listener1) to HTTPS listener (listener2) on Application Gateway — which redirection type?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>path-based redirection</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>global redirection</div>
+  </div>
+  <div class="keybox">Global (listener) redirection redirects all traffic from one listener to another — the correct option for HTTP→HTTPS. Path-based redirection acts on URL path patterns within a single listener. This is a full listener-to-listener redirect.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/application-gateway/redirect-overview" target="_blank">Redirect overview for Azure Application Gateway</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Configure Azure Application Gateway - Training</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q29</span><span class="qcat">Application Gateway</span></div>
+  <div class="qtext">End-to-end TLS encryption on Application Gateway — which two actions?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Basic listener with wildcard cert + custom TLS policy</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Set backend protocol to HTTPS + upload trusted root certificate</div>
+  </div>
+  <div class="keybox">End-to-end TLS requires: (1) backend HTTP settings protocol = HTTPS, and (2) the backend server's CA certificate uploaded to App Gateway as a trusted root cert. A wildcard cert on the listener handles client-to-gateway TLS only. Custom TLS policy sets cipher suites but does not implement end-to-end encryption.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview#end-to-end-tls-encryption" target="_blank">End-to-end TLS with Application Gateway</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Design Azure Application Gateway - Training</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q31</span><span class="qcat">Azure Front Door</span></div>
+  <div class="qtext">Multiple web apps on Front Door — two configurations to implement?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Enable caching for all apps (wrong) + WAF policies (correct)</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>WAF policies + routing rules based on URL paths</div>
+  </div>
+  <div class="keybox">URL path-based routing rules direct traffic to the correct backend per application. WAF policies protect each app. Enabling caching globally for all apps without per-app management can serve stale content — caching must be configured selectively.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Load balance HTTP(S) traffic in Azure - Training</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q32</span><span class="qcat">Load Balancing</span></div>
+  <div class="qtext">SSL offload + service-based caching across multiple Azure regions — which two services?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Front Door + Azure Load Balancer</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Front Door + Application Gateway v2</div>
+  </div>
+  <div class="keybox">Front Door handles global routing and edge caching. Application Gateway v2 handles regional SSL offload and service-based caching. Azure Load Balancer is Layer 4 only — no SSL offload, no caching.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/architecture/guide/technology-choices/load-balancing-overview" target="_blank">Load-balancing options - Azure Architecture Center</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q38</span><span class="qcat">Service Endpoints</span></div>
+  <div class="qtext">VMs on VNet1 need access to storage1 AND KeyVault1 over backbone. Minimum service endpoints on VNet1?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>3</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>2</div>
+  </div>
+  <div class="keybox">One service endpoint per service TYPE covers all instances of that type. Microsoft.Storage covers all storage accounts; Microsoft.KeyVault covers all key vaults. Two service endpoints total — not one per resource instance.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview" target="_blank">Azure virtual network service endpoints</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q40</span><span class="qcat">Service Endpoints vs Private Endpoints</span></div>
+  <div class="qtext">Forced-tunneling UDR to NVA on subnet. Storage access over backbone, traffic must NOT be affected by forced tunnel.</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Private endpoint + disable public access</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Service endpoint on Subnet1 + VNet rule on storage account</div>
+  </div>
+  <div class="keybox">Service endpoints bypass UDRs including forced tunneling — they inject more-specific routes that take precedence. Private endpoints use private IPs and follow the UDR to the NVA. The question explicitly requires traffic to be unaffected by the forced-tunneling route — that is the service endpoint use case.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/secure-and-isolate-with-nsg-and-service-endpoints/" target="_blank">Azure virtual network service endpoints - Training</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/secure-network-access-with-service-endpoints/" target="_blank">Secure network access to PaaS services - Training</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q43</span><span class="qcat">Azure Firewall SKU</span></div>
+  <div class="qtext">Need: threat intelligence filtering + FQDN filtering + web content filtering. Minimize cost.</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Azure Firewall Premium</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Azure Firewall Standard</div>
+  </div>
+  <div class="keybox">All three features are available in Standard. Web content filtering (limited categories) is supported in Standard — Premium adds TLS inspection and IDPS, neither of which is required here. Standard meets all requirements at lower cost.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/firewall/choose-firewall-sku" target="_blank">Choosing the right Azure Firewall SKU</a></div></div>
+</div>
+<div class="section-label">Notable Correct Answers — Lock These In</div>
+<div class="qcard good">
+  <div class="qcard-top"><span class="qnum">Q4</span><span class="qcat">Correct ✓</span></div>
+  <div class="notetext">BYOIP prereqs: (1) RIR registration under your ownership, (2) self-signed certificate — portal config comes after</div>
+</div>
+<div class="qcard good">
+  <div class="qcard-top"><span class="qnum">Q6</span><span class="qcat">Correct ✓</span></div>
+  <div class="notetext">DNS Private Resolver: resolves zones linked to the VNet containing its inbound endpoint — not the VNet it was deployed to if different</div>
+</div>
+<div class="qcard good">
+  <div class="qcard-top"><span class="qnum">Q8</span><span class="qcat">Correct ✓</span></div>
+  <div class="notetext">ExpressRoute advertising 0.0.0.0/0 takes highest routing precedence — beats NAT Gateway, LB outbound rules, instance-level PIPs</div>
+</div>
+<div class="qcard good">
+  <div class="qcard-top"><span class="qnum">Q20</span><span class="qcat">Correct ✓</span></div>
+  <div class="notetext">FastPath available on Standard AND Premium — Premium not required just for FastPath</div>
+</div>
+<div class="qcard good">
+  <div class="qcard-top"><span class="qnum">Q25</span><span class="qcat">Correct ✓</span></div>
+  <div class="notetext">500 VMs in LB backend pool = 64 default SNAT ports per VM (401–800 range)</div>
+</div>
+<div class="qcard good">
+  <div class="qcard-top"><span class="qnum">Q36</span><span class="qcat">Correct ✓</span></div>
+  <div class="notetext">Private Endpoint VNet must match region; target resource can be ANY region</div>
+</div>
+<div class="qcard good">
+  <div class="qcard-top"><span class="qnum">Q49</span><span class="qcat">Correct ✓</span></div>
+  <div class="notetext">WAF Log action = traffic allowed but logged — use Log to test rules before switching to Block</div>
+</div>
+
+<div class="study-box">
+  <h3>Microsoft recommended modules — study before exam</h3>
+  <div class="links">
+    <div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Load balance HTTP(S) traffic in Azure — 42 min (App Delivery)</a></div>
+    <div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-private-access-to-azure-services/" target="_blank">Design and implement private access to Azure Services — 42 min (Private Access)</a></div>
+    <div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/application-gateway/redirect-overview" target="_blank">Redirect overview for Azure Application Gateway</a></div>
+    <div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview#end-to-end-tls-encryption" target="_blank">End-to-end TLS with Application Gateway</a></div>
+    <div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview" target="_blank">Azure virtual network service endpoints overview</a></div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 — Exam Info &amp; Quick Reference</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #171b24; --surface2: #1e2330; --border: #2a3040;
+      --accent: #4f9cf9; --accent2: #38d9a9; --accent3: #ffd43b; --accent4: #f06595; --accent5: #a9e34b;
+      --text: #e8eaf0; --text-muted: #7a8599; --text-dim: #4a5568;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.75; padding: 2rem 1.5rem 4rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--accent2); letter-spacing: 0.05em; text-transform: uppercase; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,156,249,0.3); transition: border-color 0.2s; }
+    a:hover { border-color: var(--accent); }
+    ul { list-style: none; padding: 0; }
+    ul li { font-size: 0.93rem; padding: 0.3rem 0 0.3rem 1.25rem; position: relative; }
+    ul li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+    .header-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; letter-spacing: 0.03em; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 3px; margin-right: 4px; letter-spacing: 0.04em; vertical-align: middle; }
+    .tag-blue   { background: rgba(79,156,249,0.15); color: #7dbcff; border: 1px solid rgba(79,156,249,0.3); }
+    .tag-green  { background: rgba(56,217,169,0.12); color: #6ee7c2; border: 1px solid rgba(56,217,169,0.3); }
+    .tag-amber  { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.3); }
+    .tag-red    { background: rgba(240,101,149,0.12); color: #f48fb1; border: 1px solid rgba(240,101,149,0.3); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card-accent { border-left: 3px solid var(--accent2); }
+    .card-amber  { border-left: 3px solid var(--accent3); }
+    .card-blue   { border-left: 3px solid var(--accent); }
+    .card-green  { border-left: 3px solid var(--accent5); }
+    .card-red    { border-left: 3px solid var(--accent4); }
+    .card h3 { margin-top: 0; }
+    .tip { background: rgba(56,217,169,0.07); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: var(--accent2); margin-bottom: 1rem; }
+    .tip::before { content: '→ '; font-weight: 600; }
+    .note { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: #d4a800; margin-bottom: 1rem; }
+    .note::before { content: '⚠ '; }
+    .nav-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-bar a { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: all 0.2s; }
+    .nav-bar a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-bar a.active { color: var(--accent2); border-color: var(--accent2); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .stat-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1rem; margin-bottom: 1.5rem; }
+    .stat-card { background: var(--surface2); border: 1px solid var(--border); border-radius: 8px; padding: 1rem 1.25rem; text-align: center; }
+    .stat-value { font-family: var(--mono); font-size: 2rem; font-weight: 600; color: var(--accent); line-height: 1; }
+    .stat-label { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem; letter-spacing: 0.04em; }
+    .domain-row { display: flex; align-items: center; gap: 1rem; margin-bottom: 0.6rem; }
+    .domain-name { font-size: 0.9rem; min-width: 0; flex: 1; }
+    .domain-bar-wrap { flex: 2; background: var(--surface2); border-radius: 3px; height: 8px; overflow: hidden; }
+    .domain-bar { height: 100%; border-radius: 3px; }
+    .domain-pct { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); min-width: 60px; text-align: right; }
+    @media (max-width: 600px) { .stat-grid { grid-template-columns: 1fr 1fr; } }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin-bottom: 1rem; }
+    th { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    td { padding: 8px 10px; border-bottom: 1px solid rgba(42,48,64,0.6); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="week1.html">Week 1</a>
+    <a href="week2.html">Week 2</a>
+    <a href="week3.html">Week 3</a>
+    <a href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a class="active" href="exam-info.html">Exam Info</a>
+  </div>
+
+  <h1>Exam Info &amp; Quick Reference</h1>
+  <div class="header-meta">AZ-700: Designing and Implementing Microsoft Azure Networking Solutions &nbsp;·&nbsp; Target: Week of Apr 19</div>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="stat-value">700</div>
+      <div class="stat-label">passing score / 1000</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">100</div>
+      <div class="stat-label">minutes (exam only)</div>
+    </div>
+    <div class="stat-card">
+      <div class="stat-value">40–60</div>
+      <div class="stat-label">typical questions</div>
+    </div>
+  </div>
+
+  <h2>Domain weights</h2>
+
+  <div class="card">
+    <div class="domain-row">
+      <span class="domain-name">Core networking infrastructure</span>
+      <div class="domain-bar-wrap"><div class="domain-bar" style="width:27.5%; background:var(--accent);"></div></div>
+      <span class="domain-pct">25–30%</span>
+    </div>
+    <div class="domain-row">
+      <span class="domain-name">Connectivity services</span>
+      <div class="domain-bar-wrap"><div class="domain-bar" style="width:22.5%; background:var(--accent2);"></div></div>
+      <span class="domain-pct">20–25%</span>
+    </div>
+    <div class="domain-row">
+      <span class="domain-name">Application delivery services</span>
+      <div class="domain-bar-wrap"><div class="domain-bar" style="width:17.5%; background:var(--accent3);"></div></div>
+      <span class="domain-pct">15–20%</span>
+    </div>
+    <div class="domain-row">
+      <span class="domain-name">Azure network security services</span>
+      <div class="domain-bar-wrap"><div class="domain-bar" style="width:17.5%; background:var(--accent4);"></div></div>
+      <span class="domain-pct">15–20%</span>
+    </div>
+    <div class="domain-row">
+      <span class="domain-name">Private access to Azure services</span>
+      <div class="domain-bar-wrap"><div class="domain-bar" style="width:12.5%; background:var(--accent5);"></div></div>
+      <span class="domain-pct">10–15%</span>
+    </div>
+  </div>
+
+  <h2>Exam format</h2>
+
+  <div class="card">
+    <table>
+      <tr><th>Element</th><th>Details</th></tr>
+      <tr><td>Question types</td><td>Multiple choice (single &amp; multiple answer), drag-and-drop, hot area (click a region in a diagram), case studies, possibly lab tasks (performance-based)</td></tr>
+      <tr><td>Duration</td><td>100 minutes for the exam. Total seat time is longer — allow extra for check-in, instructions, and optional survey</td></tr>
+      <tr><td>Passing score</td><td>700 out of 1000</td></tr>
+      <tr><td>Flagging</td><td>You can flag questions and return to them before final submission</td></tr>
+      <tr><td>GA features</td><td>Most questions target Generally Available (GA) features. Preview features may appear if commonly used</td></tr>
+      <tr><td>Certification renewal</td><td>Annual — renewed by free online assessment on Microsoft Learn (no re-exam required)</td></tr>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <h2>SKU scenario tip triggers</h2>
+  <p>On scenario questions, scan for these keywords — they point directly to the correct SKU or feature.</p>
+
+  <div class="card card-amber">
+    <h3>Keyword → Answer mapping</h3>
+    <table>
+      <tr><th>If you see this…</th><th>The answer involves…</th></tr>
+      <tr><td>"Zone redundancy" / "high availability across zones"</td><td>Standard SKUs (LB, App GW v2, VPN GW AZ variants, ErGwAZ)</td></tr>
+      <tr><td>"Minimize cost" — read the constraints first</td><td>Lowest SKU that still meets ALL stated requirements (e.g., VpnGw1 for ER coexist, not Basic)</td></tr>
+      <tr><td>"Global routing" / "cross-region ExpressRoute"</td><td>ExpressRoute Premium</td></tr>
+      <tr><td>"Connect on-prem sites via Microsoft backbone"</td><td>ExpressRoute Global Reach (requires Premium)</td></tr>
+      <tr><td>"Bypass VNet gateway" / "ultra-low latency ExpressRoute"</td><td>ExpressRoute FastPath (UltraPerformance or ErGw3AZ gateway)</td></tr>
+      <tr><td>"Same metro" / "same peering location" / "unlimited data included"</td><td>ExpressRoute Local</td></tr>
+      <tr><td>"Direct physical port" / "MACsec" / "no provider"</td><td>ExpressRoute Direct</td></tr>
+      <tr><td>"TLS inspection" or "IDPS"</td><td>Azure Firewall Premium</td></tr>
+      <tr><td>"Private Link origins" in Front Door / "route to internal origin"</td><td>Azure Front Door Premium</td></tr>
+      <tr><td>"ExpressRoute" / "P2S" / "inter-hub transit" in Virtual WAN</td><td>Virtual WAN Standard</td></tr>
+      <tr><td>"Autoscale" / "zone redundancy" in App Gateway</td><td>Application Gateway v2 or WAF v2</td></tr>
+      <tr><td>"SLA" / "availability zones" on Load Balancer</td><td>Azure Load Balancer Standard</td></tr>
+      <tr><td>"Native RDP/SSH client" / "more than 2 sessions" in Bastion</td><td>Azure Bastion Standard or Premium</td></tr>
+      <tr><td>"Policy-based VPN" or "IKEv1 only"</td><td>VPN type = Policy-based (Basic or VpnGw1, single tunnel)</td></tr>
+      <tr><td>"P2S" / "multiple S2S" / "active-active" VPN</td><td>Route-based VPN, VpnGw1 or higher</td></tr>
+      <tr><td>"Cannot use RADIUS" / "no IPv6" VPN</td><td>You're describing Basic — probably a wrong answer</td></tr>
+    </table>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Primary sources &amp; official links</h2>
+
+  <div class="card card-blue">
+    <h3>Microsoft official</h3>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/resources/study-guides/az-700" target="_blank">AZ-700 Official Study Guide — skills measured (January 2026)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/azure-network-engineer-associate/" target="_blank">AZ-700 Certification page — scheduling, renewal, requirements</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/exams/az-700/practice/assessment?assessment-type=practice&assessmentId=70" target="_blank">Free Practice Assessment — Microsoft Learn</a></li>
+      <li><a href="https://aka.ms/examdemo" target="_blank">Microsoft Exam Sandbox — interface familiarization</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/exam-scoring-reports" target="_blank">Exam scoring and score reports</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/credentials/certifications/renew-your-microsoft-certification" target="_blank">Certification renewal (free annual assessment)</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Microsoft Learn — official training modules</h3>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/" target="_blank">Introduction to Azure Virtual Networks</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-hybrid-networking/" target="_blank">Design and implement hybrid networking (VPN Gateway)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-azure-expressroute/" target="_blank">Design and implement Azure ExpressRoute</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-non-https-traffic-azure/" target="_blank">Load balance non-HTTP(S) traffic in Azure (Azure Load Balancer, Traffic Manager)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Load balance HTTP(S) traffic in Azure (App Gateway, Front Door)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-network-security-monitoring/" target="_blank">Design and implement network security (NSG, Firewall, WAF)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-private-access-to-azure-services/" target="_blank">Design and implement private access to Azure Services</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Labs &amp; hands-on</h3>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions" target="_blank">Microsoft Learning AZ-700 GitHub — all lab exercises</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Practice questions &amp; community</h3>
+    <ul>
+      <li><a href="https://www.examtopics.com/exams/microsoft/az-700/" target="_blank">ExamTopics AZ-700 — free community questions with discussion</a></li>
+      <li><a href="https://charbelnemnom.com/az-700-exam-study-guide/" target="_blank">Charbel Nemnom AZ-700 Study Guide — maintained community reference</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Key product documentation (for targeted review)</h3>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/about-gateway-skus" target="_blank">VPN Gateway SKUs</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/expressroute/expressroute-introduction" target="_blank">ExpressRoute overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-wan/virtual-wan-faq" target="_blank">Virtual WAN FAQ (SKU comparison)</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/load-balancer/skus" target="_blank">Azure Load Balancer SKUs</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/application-gateway/application-gateway-autoscaling-zone-redundant#differences-from-v1-sku" target="_blank">Application Gateway v1 vs v2 differences</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/frontdoor/standard-premium/overview" target="_blank">Front Door Standard vs Premium comparison</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/firewall/choose-firewall-sku" target="_blank">Azure Firewall SKU selection guide</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/private-link/private-endpoint-overview" target="_blank">Azure Private Endpoint overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-service-endpoints-overview" target="_blank">Service Endpoints overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview" target="_blank">Azure DNS Private Resolver</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/route-server/overview" target="_blank">Azure Route Server overview</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <div class="nav-bar" style="margin-top:0; margin-bottom:0; padding-top:0; border-top: 1px solid var(--border); border-bottom:none; padding-bottom:0;">
+    <a href="week1.html">← Week 1</a>
+    <a href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html" class="active">Exam Info</a>
+  </div>
+
+</body>
+</html>

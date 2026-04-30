@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 — Week 4 Addendum</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #171b24; --surface2: #1e2330; --border: #2a3040;
+      --accent: #4f9cf9; --accent2: #38d9a9; --accent3: #ffd43b; --accent4: #f06595; --accent5: #a9e34b;
+      --text: #e8eaf0; --text-muted: #7a8599; --text-dim: #4a5568;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.75; padding: 2rem 1.5rem 4rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--accent2); letter-spacing: 0.05em; text-transform: uppercase; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,156,249,0.3); transition: border-color 0.2s; }
+    a:hover { border-color: var(--accent); }
+    ul { list-style: none; padding: 0; }
+    ul li { font-size: 0.93rem; padding: 0.3rem 0 0.3rem 1.25rem; position: relative; }
+    ul li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+    .header-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; letter-spacing: 0.03em; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 3px; margin-right: 4px; letter-spacing: 0.04em; vertical-align: middle; }
+    .tag-blue   { background: rgba(79,156,249,0.15); color: #7dbcff; border: 1px solid rgba(79,156,249,0.3); }
+    .tag-green  { background: rgba(56,217,169,0.12); color: #6ee7c2; border: 1px solid rgba(56,217,169,0.3); }
+    .tag-amber  { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.3); }
+    .tag-gray   { background: rgba(122,133,153,0.15); color: #9aa3b4; border: 1px solid rgba(122,133,153,0.3); }
+    .tag-red    { background: rgba(240,101,149,0.12); color: #f48fb1; border: 1px solid rgba(240,101,149,0.3); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card-accent { border-left: 3px solid var(--accent2); }
+    .card-amber  { border-left: 3px solid var(--accent3); }
+    .card-blue   { border-left: 3px solid var(--accent); }
+    .card-green  { border-left: 3px solid var(--accent5); }
+    .card-red    { border-left: 3px solid var(--accent4); }
+    .card h3 { margin-top: 0; }
+    .tip { background: rgba(56,217,169,0.07); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: var(--accent2); margin-bottom: 1rem; }
+    .tip::before { content: '→ '; font-weight: 600; }
+    .note { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: #d4a800; margin-bottom: 1rem; }
+    .note::before { content: '⚠ '; }
+    .addendum-banner { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.25); border-radius: 8px; padding: 0.85rem 1.25rem; margin-bottom: 2rem; font-family: var(--mono); font-size: 0.78rem; color: #d4a800; }
+    .addendum-banner strong { color: var(--accent3); }
+    .nav-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-bar a { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: all 0.2s; }
+    .nav-bar a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-bar a.active { color: var(--accent2); border-color: var(--accent2); }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .checklist-item { display: flex; align-items: flex-start; gap: 0.75rem; padding: 0.6rem 0; border-bottom: 1px solid rgba(42,48,64,0.5); font-size: 0.9rem; }
+    .checklist-item:last-child { border-bottom: none; }
+    .check-box { font-family: var(--mono); font-size: 0.75rem; color: var(--text-dim); background: var(--surface2); border: 1px solid var(--border); border-radius: 3px; padding: 1px 6px; flex-shrink: 0; margin-top: 2px; }
+    .check-box.done { color: var(--accent2); border-color: rgba(56,217,169,0.3); background: rgba(56,217,169,0.07); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.85rem; margin-bottom: 1.25rem; }
+    th { font-family: var(--mono); font-size: 0.7rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 8px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    td { padding: 8px 10px; border-bottom: 1px solid rgba(42,48,64,0.7); vertical-align: top; }
+    tr:last-child td { border-bottom: none; }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="week1.html">Week 1</a>
+    <a href="week2.html">Week 2</a>
+    <a href="week3.html">Week 3</a>
+    <a class="active" href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+  <h1>Week 4 Addendum — Gap Review &amp; Exam Update Notes</h1>
+  <div class="header-meta">Supplement to Week 4 &nbsp;·&nbsp; Skills measured verified against January 21, 2026 update &nbsp;·&nbsp; AZ-700 Study Plan</div>
+
+  <div class="addendum-banner"><strong>What this is:</strong> A consolidated review checklist for all gap topics identified across the three weekly addenda, plus notes on the January 2026 skills measured update that affect what to expect on exam day. Read this during your Week 5 targeted review days.</div>
+
+  <hr class="divider">
+
+  <h2>January 2026 skills measured update — what changed</h2>
+
+  <div class="card card-amber">
+    <h3>Confirmed current domain weights</h3>
+    <p>The January 21, 2026 update confirms the following weights — these match your existing guides and are current as of the time this addendum was written.</p>
+    <table>
+      <tr><th>Domain</th><th>Weight</th><th>Your week</th></tr>
+      <tr><td>Design and implement core networking infrastructure</td><td>25–30%</td><td>Week 1</td></tr>
+      <tr><td>Design, implement, and manage connectivity services</td><td>20–25%</td><td>Week 2</td></tr>
+      <tr><td>Design and implement application delivery services</td><td>15–20%</td><td>Week 3</td></tr>
+      <tr><td>Design and implement private access to Azure services</td><td>10–15%</td><td>Week 3</td></tr>
+      <tr><td>Design and implement Azure network security services</td><td>15–20%</td><td>Week 3</td></tr>
+    </table>
+    <div class="tip" style="margin-top:0.75rem;">These weights are correct as of January 2026. The single largest domain is still core networking infrastructure at 25–30% — your Week 1 foundation matters most.</div>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Objectives added or clarified in the January 2026 update</h3>
+    <p>These are the items the addendum guides address. They were either new or more explicit in the January 2026 revision compared to the previous version.</p>
+    <ul>
+      <li>Public IP address prefixes — create, plan, and choose when to use</li>
+      <li>Custom public IP address prefix (Bring Your Own IP / BYOIP)</li>
+      <li>Virtual network flow logs — distinct from NSG flow logs, now explicitly named</li>
+      <li>Always On VPN — Azure-side requirements (device tunnel vs user tunnel)</li>
+      <li>Azure Extended Network — subnet stretching to Azure without IP change</li>
+      <li>Azure Network Adapter — single-server P2S via Windows Admin Center</li>
+      <li>Virtual WAN gateway scale units — separate from SKU naming</li>
+      <li>WAF rule sets on Front Door vs Application Gateway — explicitly separated as two objectives</li>
+      <li>Private Link service (publisher side) — create a Private Link service resource</li>
+      <li>Application Security Groups — associate an ASG to a NIC (explicitly called out)</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Addendum quick-reference links</h2>
+
+  <div class="card">
+    <h3>All addenda by week</h3>
+    <ul>
+      <li><a href="week1-addendum.html">Week 1 Addendum</a> — Public IP prefixes, BYOIP, VNet flow logs vs NSG flow logs</li>
+      <li><a href="week2-addendum.html">Week 2 Addendum</a> — Always On VPN, Azure Extended Network, Azure Network Adapter, VWAN scale units</li>
+      <li><a href="week3-addendum.html">Week 3 Addendum</a> — ASGs in depth, WAF rule sets (AFD vs App Gateway), Private Link service publisher side, Exercise 10 lab link correction</li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Pre-exam gap topic checklist</h2>
+
+  <div class="tip">Use this list during your Day 5 targeted review. Each item is from the addenda — topics not covered in the main weekly guides. If any makes you pause, click through to the addendum and re-read that section.</div>
+
+  <div class="card">
+    <h3>Week 1 gaps</h3>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>I can explain what a public IP prefix is and why you'd use one instead of individual IPs</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>I know BYOIP is for bringing a customer-owned range to Azure (/24 min), not for getting an Azure-assigned range</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>I can distinguish VNet flow logs (VNet-scoped, NSG-independent) from NSG flow logs (NSG-scoped)</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>I know that VNet flow logs are the right answer when the scenario asks for VNet-wide traffic visibility</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Week 2 gaps</h3>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>Always On VPN requires VpnGw1+, IKEv2, and either certificates or Entra ID authentication</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>Device tunnel = connects before user login (machine cert); User tunnel = connects after login (user credential)</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>Azure Extended Network stretches an on-premises subnet into Azure — same IPs on both sides — for lift-and-shift without renumbering</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>Azure Network Adapter = P2S for a single on-premises server, managed through Windows Admin Center</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>Virtual WAN gateway sizing uses scale units (numbers), not SKU names — S2S scale unit 1 = 500 Mbps, scale unit 2 = 1 Gbps</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>P2S VPN scale units in VWAN control both throughput and max concurrent user count</span></div>
+  </div>
+
+  <div class="card">
+    <h3>Week 3 gaps</h3>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>ASGs are associated with NICs (not VMs), group NICs by role, and can span multiple ASG memberships per NIC</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>ASGs cannot span VNets — all NICs in an ASG must be in the same VNet</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>WAF on App Gateway uses OWASP CRS 3.x; WAF on Front Door uses the Microsoft Default Rule Set (DRS)</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>WAF Detection = log only; Prevention = actively block. New deployments start in Detection, then switch to Prevention after tuning.</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>False positives = add a per-rule exclusion, not switch the whole policy to Detection mode</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>Publishing your own service via Private Link requires a Standard internal Load Balancer in your VNet</span></div>
+    <div class="checklist-item"><span class="check-box">[ ]</span><span>Publishers must approve consumer Private Endpoint connection requests (unless auto-approval is configured)</span></div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Expanded SKU pattern — addendum topics added</h2>
+
+  <div class="card">
+    <p>Additions to the existing "SKU pattern quick mental rehearsal" from the main Week 4 guide:</p>
+    <ul>
+      <li>Always On VPN requires what minimum gateway SKU? <span class="tag tag-blue">VpnGw1</span> — Basic is not supported</li>
+      <li>Always On VPN device tunnel authentication method? <span class="tag tag-blue">Machine certificate</span></li>
+      <li>Always On VPN user tunnel authentication methods? <span class="tag tag-blue">Certificate or Entra ID</span></li>
+      <li>Stretch on-premises subnet to Azure without changing IPs? <span class="tag tag-blue">Azure Extended Network</span></li>
+      <li>Single on-premises server needs Azure VNet access without site VPN? <span class="tag tag-blue">Azure Network Adapter</span></li>
+      <li>VWAN S2S gateway at 1 Gbps = which scale unit? <span class="tag tag-green">Scale unit 2</span></li>
+      <li>Private Link service (publisher side) requires which Azure resource? <span class="tag tag-green">Standard internal Load Balancer</span></li>
+      <li>WAF false positive fix = ? <span class="tag tag-amber">Per-rule exclusion</span> — not switching to Detection mode</li>
+      <li>ASGs are associated with which Azure resource? <span class="tag tag-blue">NICs</span> — not VMs, not subnets</li>
+      <li>Bring a customer-owned IP range to Azure (/24 min) = ? <span class="tag tag-green">BYOIP / Custom public IP prefix</span></li>
+    </ul>
+  </div>
+
+  <div class="note">If any item above made you pause, open the relevant addendum and re-read that section before exam day. The addenda are short — none takes more than 10 minutes to read.</div>
+
+  <hr class="divider">
+
+  <div class="nav-bar" style="margin-top:0; margin-bottom:0; padding-top:0; border-top: 1px solid var(--border); border-bottom:none; padding-bottom:0;">
+    <a href="week3.html">← Week 3</a>
+    <a href="week4.html" class="active">Week 4</a>
+    <a href="week4-addendum.html">Week 4 Addendum</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet →</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+</body>
+</html>

@@ -1,0 +1,159 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 Practice Assessment — April 18 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b10;--surface:#0e1320;--surface2:#141b2d;--border:#1e2a40;--border2:#273347;--accent:#00d4ff;--green:#00e5a0;--amber:#ffcc44;--red:#ff4d6d;--text:#dde5f0;--text-muted:#5d7a9a;--text-dim:#3a4f6a;--mono:"JetBrains Mono",monospace;--sans:"Sora",sans-serif;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);padding:2rem 1.5rem 4rem;max-width:880px;margin:0 auto;}
+    h1{font-family:var(--mono);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.2rem;}
+    .sub{font-size:0.78rem;color:var(--text-muted);margin-bottom:1.5rem;font-family:var(--mono);}
+    .score-row{display:flex;gap:1rem;margin-bottom:1.25rem;flex-wrap:wrap;}
+    .score-box{background:var(--surface);border:1px solid var(--border2);border-radius:10px;padding:0.85rem 1.25rem;flex:1;min-width:120px;}
+    .score-num{font-family:var(--mono);font-size:2rem;font-weight:700;line-height:1;}
+    .score-label{font-size:0.7rem;color:var(--text-muted);margin-top:0.2rem;font-family:var(--mono);}
+    .trend{background:rgba(0,229,160,0.08);border:1px solid rgba(0,229,160,0.25);border-radius:8px;padding:0.75rem 1rem;font-size:0.8rem;color:#9de8c8;margin-bottom:1.5rem;line-height:1.7;}
+    .section-label{font-family:var(--mono);font-size:0.63rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;margin-top:1.75rem;padding-bottom:0.35rem;border-bottom:1px solid var(--border);}
+    .qcard{background:var(--surface);border:1px solid var(--border2);border-radius:11px;padding:1rem 1.25rem;margin-bottom:0.7rem;}
+    .qcard.missed{border-left:3px solid var(--red);}
+    .qcard.flagged{border-left:3px solid var(--amber);}
+    .qcard-top{display:flex;gap:0.55rem;align-items:center;margin-bottom:0.5rem;flex-wrap:wrap;}
+    .qnum{font-family:var(--mono);font-size:0.65rem;color:var(--text-dim);}
+    .qcat{font-family:var(--mono);font-size:0.62rem;font-weight:700;padding:2px 8px;border-radius:3px;}
+    .missed .qcat{background:rgba(255,77,109,0.1);color:var(--red);border:1px solid rgba(255,77,109,0.25);}
+    .flagged .qcat{background:rgba(255,204,68,0.1);color:var(--amber);border:1px solid rgba(255,204,68,0.25);}
+    .qresult{font-family:var(--mono);font-size:0.6rem;padding:2px 7px;border-radius:3px;}
+    .qresult.correct{background:rgba(0,229,160,0.1);color:var(--green);border:1px solid rgba(0,229,160,0.25);}
+    .qtext{font-size:0.85rem;color:#eef2f8;line-height:1.6;margin-bottom:0.5rem;font-weight:500;}
+    .ans-row{display:grid;grid-template-columns:1fr 1fr;gap:0.45rem;margin-bottom:0.5rem;}
+    @media(max-width:560px){.ans-row{grid-template-columns:1fr;}}
+    .ans{border-radius:7px;padding:0.45rem 0.75rem;font-size:0.77rem;line-height:1.55;}
+    .ans-w{background:rgba(255,77,109,0.07);border:1px solid rgba(255,77,109,0.22);color:#ffaab8;}
+    .ans-r{background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.22);color:#9de8c8;}
+    .ans-full{background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.22);color:#9de8c8;border-radius:7px;padding:0.45rem 0.75rem;font-size:0.77rem;line-height:1.55;margin-bottom:0.5rem;}
+    .alabel{font-family:var(--mono);font-size:0.58rem;font-weight:700;display:block;margin-bottom:0.2rem;}
+    .ans-w .alabel{color:var(--red);}
+    .ans-r .alabel,.ans-full .alabel{color:var(--green);}
+    .keybox{background:rgba(255,204,68,0.05);border:1px solid rgba(255,204,68,0.18);border-radius:7px;padding:0.55rem 0.85rem;font-size:0.79rem;color:#d4c57a;line-height:1.68;margin-bottom:0.45rem;}
+    .links{display:flex;flex-direction:column;gap:0.28rem;}
+    .lnk{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.33rem 0.75rem;}
+    .lnk a{font-family:var(--mono);font-size:0.67rem;color:#7dbcff;text-decoration:none;}
+    .lnk a:hover{text-decoration:underline;}
+  </style>
+</head>
+<body>
+<h1>Microsoft Practice Assessment — April 18, 2026</h1>
+<p class="sub">AZ-700 &middot; Exam Wednesday April 23 at 1:30pm CT</p>
+
+<div class="score-row">
+  <div class="score-box"><div class="score-num" style="color:var(--green)">86%</div><div class="score-label">Score (43/50)</div></div>
+  <div class="score-box"><div class="score-num" style="color:var(--red)">7</div><div class="score-label">Missed</div></div>
+  <div class="score-box"><div class="score-num" style="color:var(--green)">+10 pts</div><div class="score-label">vs Apr 15 (76%)</div></div>
+  <div class="score-box"><div class="score-num" style="color:var(--green)">+16 pts</div><div class="score-label">vs Apr 13 (70%)</div></div>
+</div>
+
+<div class="trend">
+  ✓ Passed all five sections — Microsoft says you're ready to schedule. 86% clears the 82% target.<br>
+  ✓ Now correct on: Bastion subnet /26, VWAN one Standard only, S2S active-active with 4 tunnels, ER FastPath Standard not Premium, WAF per-URI policy, WAF Log action, service endpoint policies (Storage only), Private Endpoint region rules, FQDN tags, App Gateway E2E TLS (3 actions), P2S Entra + Conditional Access.<br>
+  ↓ Remaining gaps: DDoS cost math (IP Protection vs Network Protection break-even), Arc agent for on-prem monitoring, ER Gateway FastPath + AZ SKU selection, LB vs App Gateway for Layer 4, Front Door traffic acceleration, Private Link flow (customer creates PE, provider approves), WAF 3-rules-not-1.
+</div>
+<div class="section-label">Missed Questions (7)</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q11</span><span class="qcat">DDoS Protection</span></div>
+  <div class="qtext">75 public IP resources across Azure subscription. Recommend a DDoS strategy that minimizes costs.</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Azure DDoS IP Protection</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Azure DDoS Network Protection plan — applied at the virtual network level</div>
+  </div>
+  <div class="keybox">DDoS IP Protection costs ~$199/month per IP. For 75 IPs that's ~$14,925/month. DDoS Network Protection plan costs ~$2,944/month and covers up to 100 public IPs across all linked VNets. Network Protection is dramatically cheaper at scale and is applied at the VNet level — not per IP.</div>
+  <div class="links"><div class="lnk"><a href="https://azure.microsoft.com/en-us/pricing/details/ddos-protection/" target="_blank">Azure DDoS Protection pricing</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/ddos-protection/manage-ddos-protection" target="_blank">Quickstart: Create Azure DDoS Network Protection</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q12</span><span class="qcat">Network Monitoring</span></div>
+  <div class="qtext">On-premises Hyper-V VM (VM1) connected to Azure VM (VM2) via ExpressRoute. Need to use Azure Network Monitor to monitor connectivity. What to install on VM1 first?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Azure Monitor Agent</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Azure Connected Machine agent</div>
+  </div>
+  <div class="keybox">The Azure Monitor Agent works on Azure VMs. For on-premises machines, they must first be onboarded to Azure Arc using the Azure Connected Machine agent. Arc makes the on-premises VM visible to Azure Monitor as an Arc-enabled server. Only then can monitoring agents be installed and Network Monitor used for connectivity testing.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/network-watcher/connection-monitor-connected-machine-agent" target="_blank">Monitor network connectivity using Azure Monitor Agent</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-network-monitoring/" target="_blank">Design and implement network monitoring - Training</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q22</span><span class="qcat">ExpressRoute Gateway SKU</span></div>
+  <div class="qtext">ER gateway requirements: supports AZs, supports FastPath, allows 5 Gbps throughput, minimizes costs.</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>ErGW2Az</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>ErGW3Az</div>
+  </div>
+  <div class="keybox">ErGW2Az supports 2 Gbps and does NOT support FastPath. FastPath is only available on UltraPerformance and ErGW3Az. ErGW3Az provides 10 Gbps, zone redundancy, AND FastPath — it is the minimum SKU satisfying all three requirements. ErGW2Az fails on both FastPath and throughput.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/expressroute/expressroute-about-virtual-network-gateways" target="_blank">About ExpressRoute virtual network gateways</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/expressroute/about-fastpath" target="_blank">About Azure ExpressRoute FastPath</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q25</span><span class="qcat">Load Balancer</span></div>
+  <div class="qtext">Three VMs distributing SQL Database traffic. Need a service that supports availability zones.</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Azure Application Gateway Standard</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Azure Standard Load Balancer</div>
+  </div>
+  <div class="keybox">SQL traffic is TCP (Layer 4) — Application Gateway only handles HTTP/HTTPS (Layer 7). Standard Load Balancer is the correct Layer 4 load balancer and supports availability zones. Application Gateway v2 supports AZs but cannot route TCP-only SQL traffic.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/load-balancer/load-balancer-overview" target="_blank">Azure Load Balancer concepts</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-non-https-traffic-azure/" target="_blank">Load balance non-HTTP(S) traffic in Azure - Training</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q34</span><span class="qcat">Azure Front Door</span></div>
+  <div class="qtext">Front Door for global web app. Two configs to optimize performance and reliability during traffic surges.</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Configure custom routing rules (wrong second pick)</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Enable caching for static content + Enable traffic acceleration</div>
+  </div>
+  <div class="keybox">Caching at edge PoPs reduces origin load and latency for static assets — directly addresses traffic surges. Traffic acceleration (anycast routing + TCP optimization) improves data transfer speeds globally. Custom routing rules control request direction but do not reduce load or improve performance. Session stickiness makes load distribution uneven and hurts performance under surge.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/frontdoor/front-door-caching" target="_blank">Azure Front Door caching</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Load balance HTTP(S) traffic in Azure - Training</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q36</span><span class="qcat">Private Link</span></div>
+  <div class="qtext">Private Link service created, ID shared with customer. Two actions to complete configuration for customer access.</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>Enable a service endpoint in the customer's VNet (wrong second pick)</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Create a private endpoint with the Private Link service ID in the customer's subscription + Approve the private endpoint request</div>
+  </div>
+  <div class="keybox">Service endpoints are completely unrelated to Private Link service — they are a different connectivity mechanism. The correct flow: (1) customer creates a Private Endpoint in their own subscription targeting the Private Link service ID you shared, (2) you approve the pending connection request from your side. Both sides must act — customer creates, provider approves.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/private-link/private-link-service-overview" target="_blank">What is Azure Private Link service?</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-private-access-to-azure-services/" target="_blank">Design and implement private access to Azure Services - Training</a></div></div>
+</div>
+<div class="qcard missed">
+  <div class="qcard-top"><span class="qnum">Q46</span><span class="qcat">WAF</span></div>
+  <div class="qtext">WAF v2 Prevention mode — three requirements: block >1000 connections/min, deny all from a region, log all traffic. Minimum rules and conditions?</div>
+  <div class="ans-row">
+    <div class="ans ans-w"><span class="alabel">✗ YOUR ANSWER</span>One rule with three conditions</div>
+    <div class="ans ans-r"><span class="alabel">✓ CORRECT</span>Three custom rules, one condition each</div>
+  </div>
+  <div class="keybox">Each WAF requirement uses a different rule type with a distinct condition: (1) rate-limiting rule for connection count, (2) geo-match rule for region blocking, (3) log-action rule for all traffic. These cannot be combined into a single rule — WAF custom rules match one condition type and apply one action. Three separate rules are the minimum.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/web-application-firewall/afds/afds-overview" target="_blank">What is Azure web application firewall on Azure Front Door?</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-network-security-monitoring/" target="_blank">Design and implement network security - Training</a></div></div>
+</div>
+<div class="section-label">Flagged for Review — Correct but Study Anyway</div>
+<div class="qcard flagged">
+  <div class="qcard-top"><span class="qnum">Q28</span><span class="qcat">App Gateway — End-to-End TLS</span><span class="qresult correct">✓ Correct</span></div>
+  <div class="qtext">Configure Application Gateway for end-to-end TLS encryption — which THREE actions?</div>
+  <div class="ans-full"><span class="alabel">✓ CORRECT ANSWER</span>Configure the listener with a certificate + Set backend HTTP protocol to HTTPS + Upload the backend server's root certificate</div>
+  <div class="keybox">Three distinct components: (1) Listener certificate handles TLS termination at the gateway (client→gateway leg). (2) Backend protocol HTTPS re-encrypts traffic from gateway to backend (gateway→backend leg). (3) Backend root certificate establishes trust — App Gateway validates the backend's TLS cert against this root. All three are required for true end-to-end encryption. Custom TLS policy sets cipher suites but does not implement E2E TLS. Wildcard certs and HTTP→HTTPS redirect are frontend concerns only.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/application-gateway/ssl-overview#end-to-end-tls-encryption" target="_blank">End-to-end TLS with Application Gateway</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Design Azure Application Gateway - Training</a></div></div>
+</div>
+<div class="qcard flagged">
+  <div class="qcard-top"><span class="qnum">Q45</span><span class="qcat">Entra ID auth with P2S VPN</span><span class="qresult correct">✓ Correct</span></div>
+  <div class="qtext">P2S VPN on GW1 — ensure all users connect via hybrid Entra joined device AND use MFA.</div>
+  <div class="ans-full"><span class="alabel">✓ CORRECT ANSWER</span>Configure a Conditional Access policy</div>
+  <div class="keybox">Conditional Access is the only mechanism that can enforce BOTH conditions simultaneously: 'Hybrid Entra joined device' (device compliance condition) AND MFA (grant control). Certificate auth can verify device identity but cannot enforce MFA. Entra Domain Services is for on-premises AD DS compatibility, not P2S VPN auth policy. Conditional Access evaluates both conditions before granting the VPN token.</div>
+  <div class="links"><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/openvpn-azure-ad-mfa" target="_blank">Enable MFA for VPN users: Azure AD authentication</a></div><div class="lnk"><a href="https://learn.microsoft.com/en-us/azure/vpn-gateway/openvpn-azure-ad-mfa#conditional" target="_blank">P2S VPN Conditional Access</a></div></div>
+</div>
+
+<div class="section-label">Microsoft Recommended Study Modules</div>
+<div class="qcard" style="border-left:3px solid var(--accent)">
+  <div class="links">
+    <div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Load balance HTTP(S) traffic in Azure — 42 min · covers App Gateway, Front Door, WAF, redirection types, E2E TLS</a></div>
+    <div class="lnk"><a href="https://learn.microsoft.com/en-us/training/modules/design-implement-private-access-to-azure-services/" target="_blank">Design and implement private access to Azure Services — 42 min · covers Private Link, Private Endpoints, service endpoints, service endpoint policies</a></div>
+  </div>
+</div>
+
+</body>
+</html>

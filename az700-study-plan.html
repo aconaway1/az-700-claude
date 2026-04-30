@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 Pre-Exam Study Plan — April 21 2026</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b10;--surface:#0e1320;--surface2:#141b2d;--border:#1e2a40;--border2:#273347;--accent:#00d4ff;--green:#00e5a0;--amber:#ffcc44;--red:#ff4d6d;--purple:#a78bfa;--text:#dde5f0;--text-muted:#5d7a9a;--text-dim:#3a4f6a;--mono:"JetBrains Mono",monospace;--sans:"Sora",sans-serif;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);padding:2rem 1.5rem 4rem;max-width:820px;margin:0 auto;}
+    h1{font-family:var(--mono);font-size:1.2rem;font-weight:700;color:#fff;margin-bottom:0.2rem;}
+    .sub{font-size:0.78rem;color:var(--text-muted);margin-bottom:2rem;font-family:var(--mono);}
+    .context{background:rgba(0,229,160,0.07);border:1px solid rgba(0,229,160,0.2);border-radius:8px;padding:0.75rem 1rem;font-size:0.8rem;color:#9de8c8;margin-bottom:2rem;line-height:1.7;}
+    .block{background:var(--surface);border:1px solid var(--border2);border-radius:12px;padding:1.25rem 1.4rem;margin-bottom:1rem;position:relative;overflow:hidden;}
+    .block::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;}
+    .block.h1::before{background:var(--accent);}
+    .block.h2::before{background:var(--purple);}
+    .block.extra::before{background:var(--amber);}
+    .block.skip::before{background:var(--border2);}
+    .block-header{display:flex;align-items:center;gap:0.75rem;margin-bottom:0.85rem;}
+    .time-badge{font-family:var(--mono);font-size:0.62rem;font-weight:700;padding:3px 10px;border-radius:4px;flex-shrink:0;}
+    .h1 .time-badge{background:rgba(0,212,255,0.12);color:var(--accent);border:1px solid rgba(0,212,255,0.3);}
+    .h2 .time-badge{background:rgba(167,139,250,0.12);color:var(--purple);border:1px solid rgba(167,139,250,0.3);}
+    .extra .time-badge{background:rgba(255,204,68,0.12);color:var(--amber);border:1px solid rgba(255,204,68,0.3);}
+    .skip .time-badge{background:rgba(30,42,64,0.5);color:var(--text-dim);border:1px solid var(--border);}
+    .block-title{font-size:0.95rem;font-weight:600;color:#fff;}
+    .skip .block-title{color:var(--text-muted);}
+    .domain-tag{font-family:var(--mono);font-size:0.6rem;color:var(--text-dim);margin-bottom:0.6rem;}
+    .why{font-size:0.81rem;color:var(--text-muted);line-height:1.68;margin-bottom:0.85rem;}
+    .skip .why{font-size:0.79rem;}
+    .links{display:flex;flex-direction:column;gap:0.3rem;}
+    .lnk{background:var(--surface2);border:1px solid var(--border);border-radius:6px;padding:0.4rem 0.85rem;display:flex;flex-direction:column;gap:0.1rem;}
+    .lnk-label{font-family:var(--mono);font-size:0.6rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.06em;}
+    .lnk a{font-size:0.76rem;color:#7dbcff;text-decoration:none;line-height:1.5;}
+    .lnk a:hover{text-decoration:underline;}
+    .topics{margin-top:0.65rem;display:flex;flex-wrap:wrap;gap:0.35rem;}
+    .topic{font-family:var(--mono);font-size:0.62rem;padding:2px 8px;border-radius:3px;background:rgba(255,255,255,0.04);border:1px solid var(--border2);color:var(--text-muted);}
+    .topic.miss{background:rgba(255,77,109,0.08);border-color:rgba(255,77,109,0.25);color:#ffaab8;}
+    .divider{border:none;border-top:1px solid var(--border);margin:1.5rem 0;}
+    .section-label{font-family:var(--mono);font-size:0.63rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.75rem;}
+  </style>
+</head>
+<body>
+<h1>AZ-700 Pre-Exam Study Plan</h1>
+<p class="sub">2-hour reading session · Exam Wednesday April 23 at 1:30pm CT</p>
+
+<div class="context">
+  Current status: 86% on Apr 18 Microsoft practice assessment (43/50). Passed all five domains. Persistent misses concentrated in private access and application delivery. Routing, connectivity, and security fundamentals are solid — do not re-study those.
+</div>
+
+<div class="section-label">Priority Reading — Do These in Order</div>
+
+<div class="block h1">
+  <div class="block-header">
+    <span class="time-badge">HOUR 1</span>
+    <span class="block-title">Design and implement private access to Azure Services</span>
+  </div>
+  <div class="domain-tag">DOMAIN: Design and implement private access to Azure services</div>
+  <div class="why">Your most consistent weak domain across all three assessments. Missed questions on service endpoint policies (Storage-only), service endpoints bypassing forced tunneling, Private Link consumer/provider flow, and private endpoint region rules. This module uses Microsoft's own framing — the same framing the exam tests against.</div>
+  <div class="links">
+    <div class="lnk">
+      <span class="lnk-label">Microsoft Learn Module · 42 min</span>
+      <a href="https://learn.microsoft.com/en-us/training/modules/design-implement-private-access-to-azure-services/" target="_blank">Design and implement private access to Azure Services</a>
+    </div>
+  </div>
+  <div class="topics">
+    <span class="topic miss">Service endpoints bypass UDRs/forced tunneling</span>
+    <span class="topic miss">Service endpoint policies = Storage only</span>
+    <span class="topic miss">Private Link: customer creates PE, provider approves</span>
+    <span class="topic miss">Private Endpoint: VNet region must match, target resource any region</span>
+    <span class="topic">Private DNS zone configuration</span>
+    <span class="topic">PE vs service endpoint decision criteria</span>
+  </div>
+</div>
+
+<div class="block h2">
+  <div class="block-header">
+    <span class="time-badge">HOUR 2</span>
+    <span class="block-title">Load balance HTTP(S) traffic in Azure</span>
+  </div>
+  <div class="domain-tag">DOMAIN: Design and implement application delivery services</div>
+  <div class="why">Second most consistent weak domain. Missed App Gateway redirection types, end-to-end TLS setup, Front Door caching vs traffic acceleration, WAF 3-rules-not-1, WAF per-rule exclusions, and per-listener WAF policies. Front Door + App Gateway pairing for SSL offload + caching came up twice.</div>
+  <div class="links">
+    <div class="lnk">
+      <span class="lnk-label">Microsoft Learn Module · 42 min</span>
+      <a href="https://learn.microsoft.com/en-us/training/modules/load-balancing-https-traffic-azure/" target="_blank">Load balance HTTP(S) traffic in Azure</a>
+    </div>
+  </div>
+  <div class="topics">
+    <span class="topic miss">App Gateway: global vs path-based redirection</span>
+    <span class="topic miss">App Gateway: end-to-end TLS — listener cert + backend HTTPS + root cert</span>
+    <span class="topic miss">Front Door: caching vs traffic acceleration</span>
+    <span class="topic miss">WAF: 3 separate rules, not 1 rule with 3 conditions</span>
+    <span class="topic miss">WAF: per-rule exclusions scoped to rule + variable + selector</span>
+    <span class="topic miss">WAF: per-listener policy for multi-site App Gateway</span>
+    <span class="topic">App Service backend: Pick host name from backend target</span>
+    <span class="topic">Front Door Premium + Private Link for private origins</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="section-label">If You Finish Early</div>
+
+<div class="block extra">
+  <div class="block-header">
+    <span class="time-badge">BONUS</span>
+    <span class="block-title">Azure Firewall FAQ</span>
+  </div>
+  <div class="domain-tag">DOMAIN: Design and implement Azure network security services</div>
+  <div class="why">Not a training module — just the FAQ page. Covers the service endpoint + Firewall pattern (enable on AzureFirewallSubnet, disable on spoke), FQDN tags vs FQDN rules, forced tunneling management subnet, and threat intelligence evaluation order. All in plain language with the exact framing the exam uses. 15 minutes.</div>
+  <div class="links">
+    <div class="lnk">
+      <span class="lnk-label">Microsoft Learn · FAQ page</span>
+      <a href="https://learn.microsoft.com/en-us/azure/firewall/firewall-faq" target="_blank">Azure Firewall FAQ</a>
+    </div>
+  </div>
+  <div class="topics">
+    <span class="topic">Service endpoint + Firewall: enable on AzureFirewallSubnet</span>
+    <span class="topic">FQDN tags vs FQDN rules — WindowsUpdate tag</span>
+    <span class="topic">TI evaluated before all rules</span>
+    <span class="topic">Forced tunneling management subnet</span>
+  </div>
+</div>
+
+<div class="divider"></div>
+<div class="section-label">Do Not Study — Already Solid</div>
+
+<div class="block skip">
+  <div class="block-header">
+    <span class="time-badge">SKIP</span>
+    <span class="block-title">Routing, NSGs, Connectivity, ExpressRoute fundamentals</span>
+  </div>
+  <div class="why">Consistent correct answers across all three assessments on: longest-prefix match, NSG evaluation order, ER circuit tiers, VWAN Standard-only, P2S Conditional Access, BYOIP prereqs, active-active VPN, BGP fundamentals, forced tunneling, NAT Gateway precedence, outbound NAT order. Reviewing these would be time wasted.</div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 — Week 1: Core Networking Infrastructure</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #171b24; --surface2: #1e2330; --border: #2a3040;
+      --accent: #4f9cf9; --accent2: #38d9a9; --accent3: #ffd43b; --accent4: #f06595; --accent5: #a9e34b;
+      --text: #e8eaf0; --text-muted: #7a8599; --text-dim: #4a5568;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.75; padding: 2rem 1.5rem 4rem; max-width: 900px; margin: 0 auto; }
+    h1 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--accent2); letter-spacing: 0.05em; text-transform: uppercase; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 0.75rem; font-size: 0.95rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,156,249,0.3); transition: border-color 0.2s; }
+    a:hover { border-color: var(--accent); }
+    ul { list-style: none; padding: 0; }
+    ul li { font-size: 0.93rem; padding: 0.3rem 0 0.3rem 1.25rem; position: relative; }
+    ul li::before { content: '—'; position: absolute; left: 0; color: var(--text-dim); }
+    .header-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; letter-spacing: 0.03em; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.7rem; font-weight: 600; padding: 2px 8px; border-radius: 3px; margin-right: 4px; letter-spacing: 0.04em; vertical-align: middle; }
+    .tag-blue   { background: rgba(79,156,249,0.15); color: #7dbcff; border: 1px solid rgba(79,156,249,0.3); }
+    .tag-green  { background: rgba(56,217,169,0.12); color: #6ee7c2; border: 1px solid rgba(56,217,169,0.3); }
+    .tag-amber  { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.3); }
+    .tag-gray   { background: rgba(122,133,153,0.15); color: #9aa3b4; border: 1px solid rgba(122,133,153,0.3); }
+    .card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1rem; }
+    .card-accent { border-left: 3px solid var(--accent2); }
+    .card-amber  { border-left: 3px solid var(--accent3); }
+    .card-blue   { border-left: 3px solid var(--accent); }
+    .card-green  { border-left: 3px solid var(--accent5); }
+    .card h3 { margin-top: 0; }
+    .tip { background: rgba(56,217,169,0.07); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: var(--accent2); margin-bottom: 1rem; }
+    .tip::before { content: '→ '; font-weight: 600; }
+    .note { background: rgba(255,212,59,0.07); border: 1px solid rgba(255,212,59,0.2); border-radius: 6px; padding: 0.75rem 1rem; font-size: 0.88rem; color: #d4a800; margin-bottom: 1rem; }
+    .note::before { content: '⚠ '; }
+    .nav-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-bar a { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: all 0.2s; }
+    .nav-bar a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-bar a.active { color: var(--accent2); border-color: var(--accent2); }
+    .progress-bar { display: flex; height: 6px; border-radius: 3px; overflow: hidden; margin-bottom: 2.5rem; gap: 2px; }
+    .pb-seg { height: 100%; border-radius: 1px; }
+    .week-label { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); margin-top: 0.3rem; display: flex; gap: 2px; }
+    .week-label span { flex: 1; text-align: center; font-size: 0.65rem; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .grid2 { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+    @media (max-width: 640px) { .grid2 { grid-template-columns: 1fr; } }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a class="active" href="week1.html">Week 1</a>
+    <a href="week2.html">Week 2</a>
+    <a href="week3.html">Week 3</a>
+    <a href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+  <h1>Week 1 — Core Networking Infrastructure</h1>
+  <div class="header-meta">Mar 18–24 &nbsp;·&nbsp; Domain weight: 25–30% &nbsp;·&nbsp; AZ-700 Study Plan</div>
+
+  <div class="progress-bar">
+    <div class="pb-seg" style="flex:1; background:var(--accent2);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:1; background:var(--border);"></div>
+    <div class="pb-seg" style="flex:0.5; background:var(--border);"></div>
+  </div>
+
+  <div class="tip">With 25 years of networking behind you, move briskly through fundamentals. Focus energy on Azure-specific vocabulary, DNS Private Resolver, Route Server, and VNET Manager — these are the gaps most experienced networkers have.</div>
+
+  <h2>Required reading — Microsoft Learn</h2>
+
+  <div class="card card-blue">
+    <h3>Introduction to Azure Virtual Networks</h3>
+    <p>Covers VNet design, IP addressing, subnets, peering (regional and global), UDRs, NAT Gateway, and subnet delegation.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/training/modules/introduction-to-azure-virtual-networks/" target="_blank">Training module — Introduction to Azure Virtual Networks</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-overview" target="_blank">Azure Virtual Network documentation overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-network-peering-overview" target="_blank">VNet peering overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/nat-gateway/nat-overview" target="_blank">NAT Gateway documentation</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>Name Resolution (Azure DNS)</h3>
+    <p>Azure DNS public and private zones, Private DNS Resolver (new-ish and exam-relevant), hybrid DNS patterns, VNet DNS settings.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/dns/dns-overview" target="_blank">Azure DNS overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/dns/private-dns-overview" target="_blank">Azure Private DNS overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/dns/dns-private-resolver-overview" target="_blank">Azure DNS Private Resolver overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-name-resolution-for-vms-and-role-instances" target="_blank">Name resolution for VMs and role instances</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-blue">
+    <h3>VNet Connectivity, Routing &amp; Network Monitoring</h3>
+    <p>User-defined routes, forced tunneling, Route Server, VNET Manager, Network Watcher, Connection Monitor, NSG flow logs, IP flow verify, Network Insights.</p>
+    <ul>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network/virtual-networks-udr-overview" target="_blank">User-defined routes (UDR) overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/route-server/overview" target="_blank">Azure Route Server overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/virtual-network-manager/overview" target="_blank">Azure Virtual Network Manager overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/network-watcher/network-watcher-overview" target="_blank">Azure Network Watcher overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/network-watcher/connection-monitor-overview" target="_blank">Connection Monitor overview</a></li>
+      <li><a href="https://learn.microsoft.com/en-us/azure/defender-for-cloud/concept-attack-path" target="_blank">Microsoft Defender for Cloud — Attack Path Analysis</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Focus areas</h2>
+
+  <div class="grid2">
+    <div class="card">
+      <h3><span class="tag tag-gray">SKIM</span> Already know this</h3>
+      <ul>
+        <li>IP subnetting &amp; CIDR</li>
+        <li>BGP fundamentals</li>
+        <li>DNS basics (A, CNAME, PTR, SOA)</li>
+        <li>Static vs dynamic routing</li>
+        <li>NAT concepts</li>
+      </ul>
+    </div>
+    <div class="card">
+      <h3><span class="tag tag-amber">STUDY HARD</span> Azure-specific</h3>
+      <ul>
+        <li>Azure DNS Private Resolver inbound/outbound endpoints</li>
+        <li>Azure Route Server — BGP peering with NVAs</li>
+        <li>Virtual Network Manager — network groups, configs</li>
+        <li>Forced tunneling mechanics and caveats</li>
+        <li>Subnet delegation (which services need it)</li>
+        <li>GatewaySubnet naming requirement</li>
+        <li>Service chaining and gateway transit</li>
+        <li>DDoS Basic (free, always-on) vs Network Protection</li>
+        <li>Defender for Cloud — Secure Score, Attack Path, Security Explorer</li>
+      </ul>
+    </div>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Hands-on labs</h2>
+  <p>All labs are from the official <a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions" target="_blank">Microsoft Learning AZ-700 GitHub repository</a>. You will need an Azure subscription (free tier works for most exercises).</p>
+
+  <div class="card card-green">
+    <h3>Exercise 1 — Design and implement a Virtual Network in Azure</h3>
+    <p>Create VNets, subnets, configure address spaces. Covers subnet planning including GatewaySubnet and AzureBastionSubnet requirements.</p>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M01-Unit%203%20Design%20and%20implement%20a%20virtual%20network%20in%20Azure.md" target="_blank">Exercise 1 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-green">
+    <h3>Exercise 2 — Configure DNS settings in Azure</h3>
+    <p>Create public and private DNS zones, configure records, link private zones to VNets, test name resolution.</p>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M01-Unit%206%20Configure%20DNS%20settings%20in%20Azure.md" target="_blank">Exercise 2 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <div class="card card-green">
+    <h3>Exercise 3 — Connect two Azure VNets using global VNet peering</h3>
+    <p>Configure bidirectional peering between VNets in different regions. Verify connectivity and understand transit routing behavior.</p>
+    <ul>
+      <li><a href="https://github.com/MicrosoftLearning/AZ-700-Designing-and-Implementing-Microsoft-Azure-Networking-Solutions/blob/master/Instructions/Exercises/M01-Unit%208%20Connect%20two%20Azure%20Virtual%20Networks%20using%20global%20virtual%20network%20peering.md" target="_blank">Exercise 3 instructions on GitHub</a></li>
+    </ul>
+  </div>
+
+  <hr class="divider">
+
+  <h2>Key concepts to own by end of week</h2>
+
+  <div class="card card-accent">
+    <ul>
+      <li>The difference between Azure-provided DNS, custom DNS, and Private DNS zones</li>
+      <li>When you need Azure DNS Private Resolver vs just linking a private zone to a VNet</li>
+      <li>How Route Server eliminates the need to manually update UDRs when NVA routes change</li>
+      <li>What Gateway Transit enables in VNet peering (remote gateway use)</li>
+      <li>The difference between system routes, UDRs, and BGP-advertised routes — and precedence order</li>
+      <li>What Network Watcher tools exist and what each one diagnoses</li>
+      <li>What subnet delegation means and which PaaS services require it</li>
+      <li>NAT Gateway vs SNAT — when each applies for outbound connectivity</li>
+    </ul>
+  </div>
+
+  <div class="note">Before moving to Week 2, verify you can explain each concept above without referring to notes. The connectivity services domain builds directly on routing knowledge from this week.</div>
+
+  <hr class="divider">
+
+  <div class="nav-bar" style="margin-top:0; margin-bottom:0; padding-top:0; border-top: 1px solid var(--border); border-bottom:none; padding-bottom:0;">
+    <a href="week1.html" class="active">← Week 1</a>
+    <a href="week2.html">Week 2 →</a>
+    <a href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+</body>
+</html>

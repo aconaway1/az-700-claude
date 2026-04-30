@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 — SKU Cheat Sheet</title>
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;600&family=IBM+Plex+Sans:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #0f1117; --surface: #171b24; --surface2: #1e2330; --border: #2a3040;
+      --accent: #4f9cf9; --accent2: #38d9a9; --accent3: #ffd43b; --accent4: #f06595; --accent5: #a9e34b;
+      --text: #e8eaf0; --text-muted: #7a8599; --text-dim: #4a5568;
+      --mono: 'IBM Plex Mono', monospace; --sans: 'IBM Plex Sans', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body { background: var(--bg); color: var(--text); font-family: var(--sans); font-weight: 300; line-height: 1.75; padding: 2rem 1.5rem 4rem; max-width: 960px; margin: 0 auto; }
+    h1 { font-family: var(--mono); font-size: 1.5rem; font-weight: 600; color: var(--accent); letter-spacing: -0.02em; line-height: 1.2; margin-bottom: 0.25rem; }
+    h2 { font-family: var(--mono); font-size: 0.9rem; font-weight: 600; color: var(--accent2); letter-spacing: 0.05em; text-transform: uppercase; margin: 2.5rem 0 1rem; padding-bottom: 0.5rem; border-bottom: 1px solid var(--border); }
+    h3 { font-family: var(--sans); font-size: 0.95rem; font-weight: 600; color: var(--text); margin: 1.25rem 0 0.4rem; }
+    p { margin-bottom: 0.6rem; font-size: 0.93rem; }
+    a { color: var(--accent); text-decoration: none; border-bottom: 1px solid rgba(79,156,249,0.3); }
+    a:hover { border-color: var(--accent); }
+    .header-meta { font-family: var(--mono); font-size: 0.78rem; color: var(--text-muted); margin-bottom: 2rem; letter-spacing: 0.03em; }
+    .tag { display: inline-block; font-family: var(--mono); font-size: 0.68rem; font-weight: 600; padding: 2px 7px; border-radius: 3px; letter-spacing: 0.04em; vertical-align: middle; white-space: nowrap; }
+    .tag-blue   { background: rgba(79,156,249,0.15); color: #7dbcff; border: 1px solid rgba(79,156,249,0.3); }
+    .tag-green  { background: rgba(56,217,169,0.12); color: #6ee7c2; border: 1px solid rgba(56,217,169,0.3); }
+    .tag-amber  { background: rgba(255,212,59,0.12); color: #ffd43b; border: 1px solid rgba(255,212,59,0.3); }
+    .tag-red    { background: rgba(240,101,149,0.12); color: #f48fb1; border: 1px solid rgba(240,101,149,0.3); }
+    .tag-gray   { background: rgba(122,133,153,0.15); color: #9aa3b4; border: 1px solid rgba(122,133,153,0.3); }
+    .nav-bar { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 2.5rem; padding-bottom: 1.5rem; border-bottom: 1px solid var(--border); }
+    .nav-bar a { font-family: var(--mono); font-size: 0.72rem; color: var(--text-muted); border: 1px solid var(--border); padding: 4px 10px; border-radius: 4px; transition: all 0.2s; }
+    .nav-bar a:hover { color: var(--accent); border-color: var(--accent); }
+    .nav-bar a.active { color: var(--accent2); border-color: var(--accent2); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.84rem; margin-bottom: 0.5rem; }
+    th { font-family: var(--mono); font-size: 0.68rem; font-weight: 600; text-transform: uppercase; letter-spacing: 0.05em; color: var(--text-muted); padding: 7px 10px; border-bottom: 1px solid var(--border); text-align: left; }
+    td { padding: 7px 10px; border-bottom: 1px solid rgba(42,48,64,0.6); vertical-align: top; line-height: 1.5; }
+    tr:last-child td { border-bottom: none; }
+    .section { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 1.25rem 1.5rem; margin-bottom: 1.25rem; }
+    .section-header { display: flex; align-items: center; gap: 0.75rem; margin-bottom: 1rem; }
+    .section-num { font-family: var(--mono); font-size: 0.7rem; color: var(--text-muted); background: var(--surface2); border: 1px solid var(--border); padding: 2px 8px; border-radius: 3px; }
+    .tip { background: rgba(56,217,169,0.07); border: 1px solid rgba(56,217,169,0.2); border-radius: 6px; padding: 0.6rem 1rem; font-size: 0.85rem; color: var(--accent2); margin-top: 0.75rem; }
+    .tip::before { content: 'Exam tip: '; font-weight: 600; }
+    .divider { border: none; border-top: 1px solid var(--border); margin: 2rem 0; }
+    .yes { color: #6ee7c2; font-family: var(--mono); font-size: 0.8rem; }
+    .no  { color: var(--text-dim); font-family: var(--mono); font-size: 0.8rem; }
+    .partial { color: #ffd43b; font-family: var(--mono); font-size: 0.8rem; }
+    td strong { font-weight: 600; color: var(--text); }
+  </style>
+</head>
+<body>
+
+  <div class="nav-bar">
+    <a href="week1.html">Week 1</a>
+    <a href="week2.html">Week 2</a>
+    <a href="week3.html">Week 3</a>
+    <a href="week4.html">Week 4</a>
+    <a class="active" href="sku-cheatsheet.html">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info</a>
+  </div>
+
+  <h1>SKU Cheat Sheet</h1>
+  <div class="header-meta">AZ-700 — All SKU comparison tables &nbsp;·&nbsp; Review daily in exam week</div>
+
+  <!-- VPN Gateway -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">01</span>
+      <h2 style="margin:0; border:none; padding:0;">VPN Gateway SKUs</h2>
+    </div>
+    <table>
+      <tr><th>SKU</th><th>Max S2S</th><th>Max P2S</th><th>Throughput</th><th>AZ support</th><th>Notes</th></tr>
+      <tr><td><span class="tag tag-amber">Basic</span></td><td>10</td><td>128 SSTP</td><td>100 Mbps</td><td class="no">No</td><td>Dev/test only. No RADIUS. No IPv6. No ER coexistence. Cannot upgrade — delete &amp; rebuild.</td></tr>
+      <tr><td><span class="tag tag-blue">VpnGw1</span></td><td>30</td><td>250</td><td>650 Mbps</td><td class="no">No</td><td>Minimum for ER+VPN coexistence. Route-based only.</td></tr>
+      <tr><td><span class="tag tag-blue">VpnGw1AZ</span></td><td>30</td><td>250</td><td>650 Mbps</td><td class="yes">Yes</td><td>Zone-redundant version of VpnGw1.</td></tr>
+      <tr><td><span class="tag tag-blue">VpnGw2</span></td><td>30</td><td>500</td><td>1 Gbps</td><td class="no">No</td><td></td></tr>
+      <tr><td><span class="tag tag-blue">VpnGw3</span></td><td>30</td><td>1,000</td><td>1.25 Gbps</td><td class="no">No</td><td></td></tr>
+      <tr><td><span class="tag tag-green">VpnGw4</span></td><td>100</td><td>5,000</td><td>5 Gbps</td><td class="no">No</td><td>High-scale scenarios.</td></tr>
+      <tr><td><span class="tag tag-green">VpnGw5</span></td><td>100</td><td>10,000</td><td>10 Gbps</td><td class="no">No</td><td>Highest throughput.</td></tr>
+    </table>
+    <p style="font-size:0.82rem; color:var(--text-muted);">All VpnGw1–5 have AZ variants (suffix AZ). Connection limits: SSTP and IKEv2 limits are independent — e.g. VpnGw1 supports 128 SSTP and 250 IKEv2 simultaneously.</p>
+    <div class="tip">Policy-based VPN = static, IKEv1, single tunnel, legacy devices only. Route-based = IKEv2, dynamic, required for P2S and ER coexistence. Basic SKU cannot coexist with ExpressRoute.</div>
+  </div>
+
+  <!-- ExpressRoute -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">02</span>
+      <h2 style="margin:0; border:none; padding:0;">ExpressRoute Circuit SKUs &amp; Tiers</h2>
+    </div>
+    <table>
+      <tr><th>SKU / Tier</th><th>Bandwidth options</th><th>Routing scope</th><th>Key differentiator</th></tr>
+      <tr><td><span class="tag tag-blue">Local</span></td><td>1 Gbps, 2 Gbps, 5 Gbps, 10 Gbps</td><td>Single metro peering location only</td><td><strong>Unlimited egress included.</strong> Cheapest. Only valid if your Azure region is in the same metro as the peering location.</td></tr>
+      <tr><td><span class="tag tag-blue">Standard</span></td><td>50 Mbps – 10 Gbps</td><td>Geopolitical region</td><td>Metered or Unlimited data plan. Default for most deployments.</td></tr>
+      <tr><td><span class="tag tag-green">Premium</span></td><td>50 Mbps – 10 Gbps</td><td>Global (cross-geopolitical)</td><td>Required for: global routing, 10K+ routes, connecting regions across geopolitical boundaries. Also required for Global Reach.</td></tr>
+      <tr><td><span class="tag tag-amber">Direct</span></td><td>10 Gbps or 100 Gbps</td><td>Global</td><td>Physical port directly at Microsoft edge — no provider needed. Supports MACsec encryption. Can be billed as Local, Standard, or Premium.</td></tr>
+    </table>
+
+    <h3>ExpressRoute add-ons &amp; features</h3>
+    <table>
+      <tr><th>Feature</th><th>Requirement</th><th>What it does</th></tr>
+      <tr><td><strong>Global Reach</strong></td><td>Premium circuit required</td><td>Connects on-premises sites to each other via Microsoft backbone (site A ↔ Microsoft ↔ site B)</td></tr>
+      <tr><td><strong>FastPath</strong></td><td>UltraPerformance or ErGw3AZ gateway</td><td>Bypasses VNet gateway data plane for ultra-low latency — traffic goes directly to VMs</td></tr>
+      <tr><td><strong>BFD</strong></td><td>Supported on all circuits</td><td>Bidirectional Forwarding Detection — enables sub-second failover detection</td></tr>
+      <tr><td><strong>MACsec</strong></td><td>ExpressRoute Direct only</td><td>Layer 2 encryption on the physical port between your equipment and Microsoft edge</td></tr>
+    </table>
+
+    <h3>Peering types</h3>
+    <table>
+      <tr><th>Peering</th><th>Connects to</th><th>Status</th></tr>
+      <tr><td><strong>Private peering</strong></td><td>Azure VNets (private IPs, IaaS resources)</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td><strong>Microsoft peering</strong></td><td>Azure PaaS services (Storage, SQL), Microsoft 365</td><td><span class="tag tag-green">Active</span></td></tr>
+      <tr><td><strong>Public peering</strong></td><td>Azure public IPs</td><td><span class="tag tag-red">Deprecated — new circuits only</span></td></tr>
+    </table>
+    <div class="tip">Local = same metro, unlimited egress included, cheapest. Standard = regional. Premium = global. Direct = your own physical port + MACsec. FastPath requires UltraPerformance or ErGw3AZ.</div>
+  </div>
+
+  <!-- Virtual WAN -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">03</span>
+      <h2 style="margin:0; border:none; padding:0;">Virtual WAN SKUs</h2>
+    </div>
+    <table>
+      <tr><th>Feature</th><th><span class="tag tag-amber">Basic</span></th><th><span class="tag tag-green">Standard</span></th></tr>
+      <tr><td>S2S VPN</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Point-to-Site (User VPN)</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>ExpressRoute</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>Inter-hub transit routing</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>VNet-to-VNet via hub</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>Azure Firewall in hub (Secured Hub)</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>NVA in hub</td><td class="no">No</td><td class="yes">Yes</td></tr>
+    </table>
+    <p style="font-size:0.82rem; color:var(--text-muted); margin-top:0.5rem;">Cannot upgrade Basic to Standard. Must redeploy from scratch.</p>
+    <div class="tip">Any enterprise scenario will require Standard. Basic is a dev/test or simple S2S-only use case. If you see ExpressRoute, P2S, or inter-hub routing in the question, the answer is Standard.</div>
+  </div>
+
+  <!-- Azure Load Balancer -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">04</span>
+      <h2 style="margin:0; border:none; padding:0;">Azure Load Balancer SKUs</h2>
+    </div>
+    <table>
+      <tr><th>Feature</th><th><span class="tag tag-amber">Basic</span></th><th><span class="tag tag-green">Standard</span></th></tr>
+      <tr><td>SLA</td><td class="no">None</td><td class="yes">99.99%</td></tr>
+      <tr><td>Availability Zones</td><td class="no">No</td><td class="yes">Zone-redundant &amp; zonal</td></tr>
+      <tr><td>Backend pool size</td><td>Up to 300</td><td>Up to 1,000+</td></tr>
+      <tr><td>HTTPS health probes</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>Secure by default</td><td class="no">No (open by default)</td><td class="yes">Yes (NSG required to allow traffic)</td></tr>
+      <tr><td>Global (cross-region) tier</td><td class="no">No</td><td class="yes">Yes (separate Global SKU)</td></tr>
+      <tr><td>Gateway LB chaining</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>Outbound rules (explicit SNAT)</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>Multiple front-end IPs</td><td class="partial">Limited</td><td class="yes">Yes</td></tr>
+    </table>
+    <div class="tip">Basic LB is being retired. Standard is the only production SKU. Standard LB is "secure by default" — NSG required to pass traffic. Basic was open by default.</div>
+  </div>
+
+  <!-- Application Gateway -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">05</span>
+      <h2 style="margin:0; border:none; padding:0;">Application Gateway SKUs</h2>
+    </div>
+    <table>
+      <tr><th>SKU</th><th>Autoscale</th><th>Zone redundancy</th><th>WAF</th><th>Status</th></tr>
+      <tr><td><span class="tag tag-red">Standard v1</span></td><td class="no">No (manual)</td><td class="no">No</td><td class="no">No</td><td><span class="tag tag-red">Retiring</span></td></tr>
+      <tr><td><span class="tag tag-blue">Standard v2</span></td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td><td><span class="tag tag-green">Current</span></td></tr>
+      <tr><td><span class="tag tag-red">WAF v1</span></td><td class="no">No</td><td class="no">No</td><td class="partial">OWASP 2.x/3.x</td><td><span class="tag tag-red">Retiring</span></td></tr>
+      <tr><td><span class="tag tag-green">WAF v2</span></td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">OWASP 3.x + custom rules</td><td><span class="tag tag-green">Current</span></td></tr>
+    </table>
+    <div class="tip">v1 SKUs are retiring. v2 = autoscaling + zone redundancy. WAF v2 = all v2 benefits plus WAF. Any question asking for autoscale or AZ = must be v2 SKU.</div>
+  </div>
+
+  <!-- Azure Front Door -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">06</span>
+      <h2 style="margin:0; border:none; padding:0;">Azure Front Door Tiers</h2>
+    </div>
+    <table>
+      <tr><th>Feature</th><th><span class="tag tag-blue">Standard</span></th><th><span class="tag tag-green">Premium</span></th></tr>
+      <tr><td>CDN, static + dynamic acceleration</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Global load balancing</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>SSL termination, custom domains</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>WAF (basic)</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Custom WAF rules</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Managed WAF rule sets</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Bot protection</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>Threat intelligence</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>Private Link to origins</td><td class="no">No</td><td class="yes">Yes — required</td></tr>
+      <tr><td>Advanced security reports</td><td class="no">No</td><td class="yes">Yes</td></tr>
+    </table>
+    <div class="tip">Premium is required when origins are behind Private Link (private/internal endpoints). If the question mentions routing to a private or internal origin — answer is Premium.</div>
+  </div>
+
+  <!-- Azure Firewall -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">07</span>
+      <h2 style="margin:0; border:none; padding:0;">Azure Firewall SKUs</h2>
+    </div>
+    <table>
+      <tr><th>Feature</th><th><span class="tag tag-amber">Basic</span></th><th><span class="tag tag-blue">Standard</span></th><th><span class="tag tag-green">Premium</span></th></tr>
+      <tr><td>Network &amp; application rules</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>FQDN filtering</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Threat intelligence</td><td class="partial">Alert only</td><td class="yes">Alert + deny</td><td class="yes">Alert + deny</td></tr>
+      <tr><td>DNS proxy</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Forced tunneling</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>TLS inspection</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>IDPS (signature-based)</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>URL filtering (full URLs)</td><td class="no">No</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td>Web categories</td><td class="no">No</td><td class="partial">Limited</td><td class="yes">Yes</td></tr>
+    </table>
+    <div class="tip">TLS inspection or IDPS = Premium. No exceptions. Standard = most enterprise use cases without deep packet inspection. Basic = SMB/dev-test.</div>
+  </div>
+
+  <!-- Azure Bastion -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">08</span>
+      <h2 style="margin:0; border:none; padding:0;">Azure Bastion SKUs</h2>
+    </div>
+    <table>
+      <tr><th>Feature</th><th><span class="tag tag-amber">Basic</span></th><th><span class="tag tag-blue">Standard</span></th><th><span class="tag tag-green">Premium</span></th></tr>
+      <tr><td>Concurrent sessions</td><td>2</td><td>50+</td><td>50+</td></tr>
+      <tr><td>Custom ports</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Native client (RDP/SSH apps)</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>IP-based connection</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+      <tr><td>Session recording</td><td class="no">No</td><td class="partial">Basic</td><td class="yes">Advanced</td></tr>
+      <tr><td>Shareable links</td><td class="no">No</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+    </table>
+    <div class="tip">Basic Bastion only supports 2 concurrent sessions. Any production or multi-user scenario = Standard or Premium.</div>
+  </div>
+
+  <!-- DDoS -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">09</span>
+      <h2 style="margin:0; border:none; padding:0;">DDoS Protection</h2>
+    </div>
+    <table>
+      <tr><th>Tier</th><th>Cost</th><th>Adaptive tuning</th><th>Cost protection</th><th>DRT (Rapid Response)</th><th>Coverage</th></tr>
+      <tr><td><span class="tag tag-gray">Infrastructure (Basic)</span></td><td>Free</td><td class="no">No</td><td class="no">No</td><td class="no">No</td><td>Always-on, platform-level protection for all Azure resources</td></tr>
+      <tr><td><span class="tag tag-blue">Network Protection (IP)</span></td><td>Per public IP</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="no">No</td><td>Per-IP protection with telemetry</td></tr>
+      <tr><td><span class="tag tag-green">Network Protection (Plan)</span></td><td>Per plan (~100 IPs)</td><td class="yes">Yes</td><td class="yes">Yes</td><td class="yes">Yes</td><td>Best for large deployments — covers up to 100 public IPs per plan</td></tr>
+    </table>
+    <div class="tip">DDoS Basic (infrastructure) is free and always on. The paid SKU adds per-resource adaptive policies, SLA-backed cost protection, and access to the DDoS Rapid Response team.</div>
+  </div>
+
+  <!-- ExpressRoute Gateway -->
+  <div class="section">
+    <div class="section-header">
+      <span class="section-num">10</span>
+      <h2 style="margin:0; border:none; padding:0;">ExpressRoute Gateway SKUs (VNet Gateways for ER)</h2>
+    </div>
+    <table>
+      <tr><th>SKU</th><th>Throughput</th><th>Connections</th><th>FastPath</th><th>AZ</th></tr>
+      <tr><td><span class="tag tag-amber">Standard</span></td><td>1 Gbps</td><td>4</td><td class="no">No</td><td class="no">No</td></tr>
+      <tr><td><span class="tag tag-blue">HighPerformance</span></td><td>2 Gbps</td><td>4</td><td class="no">No</td><td class="no">No</td></tr>
+      <tr><td><span class="tag tag-green">UltraPerformance</span></td><td>10 Gbps</td><td>16</td><td class="yes">Yes</td><td class="no">No</td></tr>
+      <tr><td><span class="tag tag-blue">ErGw1AZ</span></td><td>1 Gbps</td><td>4</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td><span class="tag tag-blue">ErGw2AZ</span></td><td>2 Gbps</td><td>8</td><td class="no">No</td><td class="yes">Yes</td></tr>
+      <tr><td><span class="tag tag-green">ErGw3AZ</span></td><td>10 Gbps</td><td>16</td><td class="yes">Yes</td><td class="yes">Yes</td></tr>
+    </table>
+    <div class="tip">FastPath (bypassing VNet gateway) requires UltraPerformance or ErGw3AZ. Zone-redundant ER gateways use the ErGwXAZ naming.</div>
+  </div>
+
+  <hr style="border:none; border-top:1px solid var(--border); margin:2rem 0;">
+
+  <div class="nav-bar" style="margin-top:0; margin-bottom:0; padding-top:0; border-top: 1px solid var(--border); border-bottom:none; padding-bottom:0;">
+    <a href="week1.html">← Week 1</a>
+    <a href="week4.html">Week 4</a>
+    <a href="sku-cheatsheet.html" class="active">SKU Cheat Sheet</a>
+    <a href="exam-info.html">Exam Info →</a>
+  </div>
+
+</body>
+</html>

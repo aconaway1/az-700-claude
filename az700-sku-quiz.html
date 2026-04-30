@@ -1,0 +1,833 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 SKU Quiz</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --bg: #080b10;
+      --surface: #0e1320;
+      --surface2: #141b2d;
+      --border: #1e2a40;
+      --border2: #273347;
+      --accent: #00d4ff;
+      --accent-dim: rgba(0,212,255,0.12);
+      --accent-border: rgba(0,212,255,0.3);
+      --green: #00e5a0;
+      --green-dim: rgba(0,229,160,0.1);
+      --green-border: rgba(0,229,160,0.3);
+      --red: #ff4d6d;
+      --red-dim: rgba(255,77,109,0.1);
+      --red-border: rgba(255,77,109,0.3);
+      --amber: #ffcc44;
+      --amber-dim: rgba(255,204,68,0.1);
+      --text: #dde5f0;
+      --text-muted: #5d7a9a;
+      --text-dim: #3a4f6a;
+      --mono: 'JetBrains Mono', monospace;
+      --sans: 'Sora', sans-serif;
+    }
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--sans);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 2rem 1rem 4rem;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: -200px; left: 50%; transform: translateX(-50%);
+      width: 800px; height: 400px;
+      background: radial-gradient(ellipse, rgba(0,212,255,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .header {
+      text-align: center;
+      margin-bottom: 2.5rem;
+      max-width: 640px;
+      width: 100%;
+    }
+    .header-badge {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      padding: 4px 12px;
+      border-radius: 100px;
+      display: inline-block;
+      margin-bottom: 1rem;
+    }
+    h1 {
+      font-family: var(--mono);
+      font-size: 1.5rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: -0.03em;
+      margin-bottom: 0.4rem;
+    }
+    .subtitle {
+      font-size: 0.85rem;
+      color: var(--text-muted);
+      font-weight: 300;
+    }
+
+    .stats-bar {
+      display: flex;
+      gap: 1rem;
+      justify-content: center;
+      margin-bottom: 2rem;
+      flex-wrap: wrap;
+    }
+    .stat {
+      font-family: var(--mono);
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      background: var(--surface);
+      border: 1px solid var(--border);
+      padding: 5px 14px;
+      border-radius: 6px;
+    }
+    .stat span {
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .quiz-card {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 2rem;
+      max-width: 640px;
+      width: 100%;
+      margin-bottom: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .quiz-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 2px;
+      background: linear-gradient(90deg, transparent, var(--accent), transparent);
+      opacity: 0.5;
+    }
+
+    .question-meta {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 1.25rem;
+    }
+    .q-num {
+      font-family: var(--mono);
+      font-size: 0.68rem;
+      color: var(--text-muted);
+    }
+    .q-category {
+      font-family: var(--mono);
+      font-size: 0.65rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-dim);
+      border: 1px solid var(--accent-border);
+      padding: 3px 9px;
+      border-radius: 4px;
+      letter-spacing: 0.04em;
+    }
+
+    .question-text {
+      font-size: 1rem;
+      font-weight: 400;
+      line-height: 1.7;
+      color: #eef2f8;
+      margin-bottom: 1.5rem;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+    .option {
+      background: var(--surface2);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 0.75rem 1rem;
+      cursor: pointer;
+      transition: all 0.18s ease;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.75rem;
+      font-size: 0.9rem;
+      line-height: 1.5;
+      color: var(--text);
+      text-align: left;
+      width: 100%;
+    }
+    .option:hover:not(:disabled) {
+      border-color: var(--accent);
+      background: var(--accent-dim);
+      color: #fff;
+    }
+    .option:disabled { cursor: default; }
+    .option.correct {
+      border-color: var(--green);
+      background: var(--green-dim);
+      color: #a8f5d9;
+    }
+    .option.wrong {
+      border-color: var(--red);
+      background: var(--red-dim);
+      color: #ffb3c1;
+    }
+    .option.reveal-correct {
+      border-color: var(--green);
+      background: var(--green-dim);
+      color: #a8f5d9;
+      animation: pulse-green 0.4s ease;
+    }
+    @keyframes pulse-green {
+      0% { transform: scale(1); }
+      50% { transform: scale(1.01); }
+      100% { transform: scale(1); }
+    }
+    .option-letter {
+      font-family: var(--mono);
+      font-size: 0.7rem;
+      font-weight: 700;
+      min-width: 22px;
+      height: 22px;
+      background: var(--border2);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 1px;
+      flex-shrink: 0;
+    }
+    .option.correct .option-letter { background: rgba(0,229,160,0.2); color: var(--green); }
+    .option.wrong .option-letter { background: rgba(255,77,109,0.2); color: var(--red); }
+    .option.reveal-correct .option-letter { background: rgba(0,229,160,0.2); color: var(--green); }
+
+    .result-row {
+      display: flex;
+      gap: 0.75rem;
+      margin-top: 1.25rem;
+      flex-wrap: wrap;
+    }
+    .btn {
+      font-family: var(--mono);
+      font-size: 0.75rem;
+      font-weight: 600;
+      padding: 8px 18px;
+      border-radius: 7px;
+      border: 1px solid;
+      cursor: pointer;
+      transition: all 0.18s;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+    .btn-explain {
+      background: var(--amber-dim);
+      border-color: rgba(255,204,68,0.35);
+      color: var(--amber);
+    }
+    .btn-explain:hover { background: rgba(255,204,68,0.2); }
+    .btn-next {
+      background: var(--accent-dim);
+      border-color: var(--accent-border);
+      color: var(--accent);
+    }
+    .btn-next:hover { background: rgba(0,212,255,0.2); }
+    .btn-restart {
+      background: var(--green-dim);
+      border-color: var(--green-border);
+      color: var(--green);
+    }
+    .btn-restart:hover { background: rgba(0,229,160,0.2); }
+
+    .explanation {
+      margin-top: 1rem;
+      background: rgba(255,204,68,0.05);
+      border: 1px solid rgba(255,204,68,0.2);
+      border-radius: 8px;
+      padding: 0.9rem 1.1rem;
+      font-size: 0.87rem;
+      line-height: 1.65;
+      color: #d4c57a;
+      animation: fadeIn 0.25s ease;
+    }
+    .explanation strong { color: var(--amber); }
+    @keyframes fadeIn { from { opacity: 0; transform: translateY(-4px); } to { opacity: 1; transform: translateY(0); } }
+
+    .result-feedback {
+      font-family: var(--mono);
+      font-size: 0.8rem;
+      margin-top: 1rem;
+      padding: 0.5rem 0;
+    }
+    .result-feedback.correct { color: var(--green); }
+    .result-feedback.wrong { color: var(--red); }
+
+    .session-summary {
+      background: var(--surface);
+      border: 1px solid var(--border2);
+      border-radius: 14px;
+      padding: 2.5rem 2rem;
+      max-width: 640px;
+      width: 100%;
+      text-align: center;
+    }
+    .summary-score {
+      font-family: var(--mono);
+      font-size: 3rem;
+      font-weight: 700;
+      color: var(--accent);
+      margin: 0.5rem 0;
+    }
+    .summary-label { font-size: 0.85rem; color: var(--text-muted); margin-bottom: 1.5rem; }
+    .summary-breakdown {
+      display: flex;
+      justify-content: center;
+      gap: 2rem;
+      margin-bottom: 2rem;
+    }
+    .breakdown-item { text-align: center; }
+    .breakdown-num { font-family: var(--mono); font-size: 1.5rem; font-weight: 700; }
+    .breakdown-label { font-size: 0.75rem; color: var(--text-muted); font-family: var(--mono); text-transform: uppercase; letter-spacing: 0.06em; }
+    .correct-num { color: var(--green); }
+    .wrong-num { color: var(--red); }
+
+    .progress-dots {
+      display: flex;
+      gap: 6px;
+      justify-content: center;
+      margin-bottom: 2rem;
+    }
+    .dot {
+      width: 8px; height: 8px; border-radius: 50%;
+      background: var(--border2);
+      transition: all 0.2s;
+    }
+    .dot.answered-correct { background: var(--green); }
+    .dot.answered-wrong { background: var(--red); }
+    .dot.current { background: var(--accent); box-shadow: 0 0 6px var(--accent); }
+
+    @media (max-width: 480px) {
+      .quiz-card { padding: 1.5rem; }
+      h1 { font-size: 1.2rem; }
+    }
+  </style>
+</head>
+<body>
+
+<div class="header">
+  <div class="header-badge">AZ-700 Exam Prep</div>
+  <h1>SKU Quiz</h1>
+  <p class="subtitle">5 questions per session · Shuffled from a pool of 200</p>
+</div>
+
+<div class="stats-bar" id="statsBar">
+  <div class="stat">Session: <span id="sessionStat">1</span></div>
+  <div class="stat">Lifetime correct: <span id="correctStat">0</span></div>
+  <div class="stat">Lifetime answered: <span id="answeredStat">0</span></div>
+</div>
+
+<div class="progress-dots" id="progressDots"></div>
+
+<div id="quizArea"></div>
+
+<script>
+const QUESTIONS = [
+  // VPN Gateway
+  { id:1, cat:"VPN Gateway", q:"What is the maximum S2S tunnel count for the VpnGw4 SKU?", opts:["30", "100", "10", "50"], ans:1, exp:"VpnGw4 and VpnGw5 both support up to 100 S2S tunnels, a major jump from VpnGw1–3 which cap at 30." },
+  { id:2, cat:"VPN Gateway", q:"Which VPN Gateway SKU should NEVER be used in production because it cannot be upgraded and must be deleted and rebuilt?", opts:["VpnGw2", "VpnGw1", "Basic", "VpnGw1AZ"], ans:2, exp:"Basic SKU is dev/test only. It cannot be upgraded to any other SKU — you must delete and recreate the gateway." },
+  { id:3, cat:"VPN Gateway", q:"A company needs VPN Gateway with Availability Zone support and at least 650 Mbps throughput. Which is the MINIMUM SKU that satisfies both requirements?", opts:["VpnGw2AZ", "VpnGw1AZ", "VpnGw1", "Basic"], ans:1, exp:"VpnGw1AZ is the zone-redundant version of VpnGw1 — it provides 650 Mbps throughput AND AZ support, making it the minimum qualifying SKU." },
+  { id:4, cat:"VPN Gateway", q:"Which VPN type is required for Point-to-Site (P2S) connections?", opts:["Policy-based", "Static routing", "Route-based", "Either type"], ans:2, exp:"P2S connections require Route-based VPN (IKEv2). Policy-based VPN only supports a single static tunnel and cannot be used for P2S." },
+  { id:5, cat:"VPN Gateway", q:"The Basic VPN Gateway SKU supports a maximum of how many P2S connections?", opts:["256", "128 SSTP", "250 IKEv2", "500"], ans:1, exp:"Basic supports 128 SSTP connections for P2S. It does not support IKEv2 for P2S, RADIUS, IPv6, or ExpressRoute coexistence." },
+  { id:6, cat:"VPN Gateway", q:"Which is the MINIMUM VPN Gateway SKU required for ExpressRoute + VPN coexistence?", opts:["Basic", "VpnGw1", "VpnGw2", "VpnGw4"], ans:1, exp:"VpnGw1 is the minimum SKU for ER+VPN coexistence. Basic SKU cannot coexist with ExpressRoute at all." },
+  { id:7, cat:"VPN Gateway", q:"VpnGw5 provides what maximum throughput?", opts:["2 Gbps", "5 Gbps", "10 Gbps", "1.25 Gbps"], ans:2, exp:"VpnGw5 is the highest-throughput VPN Gateway SKU at 10 Gbps, with support for up to 10,000 P2S clients." },
+  { id:8, cat:"VPN Gateway", q:"A legacy on-premises device only supports IKEv1 with a single static tunnel. Which VPN type must be used?", opts:["Both work equally", "IKEv2 route-based", "Route-based", "Policy-based"], ans:3, exp:"Policy-based VPN uses static routing and IKEv1, supporting only a single tunnel — ideal for legacy devices that don't support IKEv2." },
+  { id:9, cat:"VPN Gateway", q:"Which VPN Gateway SKUs support Availability Zones?", opts:["Only VpnGw4 and VpnGw5", "SKUs with the AZ suffix", "Only VpnGw1AZ", "All VpnGw1–5 SKUs"], ans:1, exp:"All VpnGw1–5 have AZ variants (e.g., VpnGw1AZ, VpnGw2AZ). The AZ suffix denotes zone-redundant deployment. Non-AZ SKUs do not support AZs." },
+  { id:10, cat:"VPN Gateway", q:"VpnGw3 supports a maximum of how many P2S connections?", opts:["1,000", "5,000", "250", "500"], ans:0, exp:"VpnGw3 supports 1,000 P2S connections. VpnGw1=250, VpnGw2=500, VpnGw3=1,000, VpnGw4=5,000, VpnGw5=10,000." },
+
+  // ExpressRoute Circuit
+  { id:11, cat:"ExpressRoute", q:"Which ExpressRoute circuit SKU includes unlimited egress data as part of its base pricing?", opts:["Premium", "Direct", "Standard", "Local"], ans:3, exp:"ExpressRoute Local includes unlimited egress at the cheapest price point. The catch: it only works if your Azure region is in the same metro as the peering location." },
+  { id:12, cat:"ExpressRoute", q:"A multinational company needs to connect Azure regions in Europe and Asia over a single ExpressRoute circuit. Which SKU is required?", opts:["Premium", "Standard", "Local", "Direct"], ans:0, exp:"ExpressRoute Premium is required for global (cross-geopolitical) routing. Standard is limited to a single geopolitical region." },
+  { id:13, cat:"ExpressRoute", q:"ExpressRoute Global Reach requires which circuit tier?", opts:["Premium", "Standard", "Local", "Direct"], ans:0, exp:"Global Reach (connecting on-premises sites to each other via Microsoft backbone) requires a Premium ExpressRoute circuit." },
+  { id:14, cat:"ExpressRoute", q:"Which ExpressRoute feature provides Layer 2 encryption (MACsec) on the physical port?", opts:["Global Reach", "BFD", "ExpressRoute Direct", "FastPath"], ans:2, exp:"MACsec encryption is only available with ExpressRoute Direct, which gives you a physical port directly at the Microsoft edge — no provider needed." },
+  { id:15, cat:"ExpressRoute", q:"What bandwidth options are available for ExpressRoute Direct?", opts:["10 Gbps or 100 Gbps", "50 Mbps – 10 Gbps", "1 Gbps and 2 Gbps only", "Any speed from 50 Mbps to 100 Gbps"], ans:0, exp:"ExpressRoute Direct comes in 10 Gbps or 100 Gbps port speeds. It's a physical dedicated port at the Microsoft edge." },
+  { id:16, cat:"ExpressRoute", q:"Which ExpressRoute peering type is deprecated and no longer available on new circuits?", opts:["Direct peering", "Public peering", "Microsoft peering", "Private peering"], ans:1, exp:"Public peering has been deprecated. New circuits only support Private peering (VNets/IaaS) and Microsoft peering (PaaS/M365)." },
+  { id:17, cat:"ExpressRoute", q:"You need to connect to Azure PaaS services (like Azure SQL and Storage) and Microsoft 365 over ExpressRoute. Which peering type do you use?", opts:["Private peering", "Direct peering", "Public peering", "Microsoft peering"], ans:3, exp:"Microsoft peering connects to Azure PaaS services and Microsoft 365. Private peering is for VNets and IaaS resources." },
+  { id:18, cat:"ExpressRoute", q:"BFD on ExpressRoute enables which capability?", opts:["Layer 2 encryption", "Cross-geopolitical routing", "Unlimited egress", "Sub-second failover detection"], ans:3, exp:"Bidirectional Forwarding Detection (BFD) enables sub-second link failure detection, allowing faster failover between redundant ER circuits." },
+  { id:19, cat:"ExpressRoute", q:"ExpressRoute Standard supports bandwidth options starting from:", opts:["100 Mbps", "1 Gbps", "50 Mbps", "10 Gbps"], ans:2, exp:"ExpressRoute Standard (and Premium) support circuits from 50 Mbps up to 10 Gbps. Local starts at 1 Gbps." },
+  { id:20, cat:"ExpressRoute", q:"A customer wants ExpressRoute but cannot route traffic through a connectivity provider. What is the correct solution?", opts:["ExpressRoute Direct", "ExpressRoute Standard", "ExpressRoute Local", "ExpressRoute Premium"], ans:0, exp:"ExpressRoute Direct provides a physical port directly at the Microsoft edge, eliminating the need for a service provider." },
+
+  // ExpressRoute Gateway
+  { id:21, cat:"ER Gateway", q:"Which ExpressRoute gateway SKU supports FastPath (bypassing the gateway data plane)?", opts:["ErGw1AZ", "HighPerformance", "UltraPerformance", "Standard"], ans:2, exp:"FastPath requires UltraPerformance or ErGw3AZ. It sends traffic directly to VMs, bypassing the VNet gateway for ultra-low latency." },
+  { id:22, cat:"ER Gateway", q:"What is the throughput of the ErGw2AZ ExpressRoute gateway?", opts:["1 Gbps", "5 Gbps", "10 Gbps", "2 Gbps"], ans:3, exp:"ErGw2AZ provides 2 Gbps throughput with zone redundancy (AZ support) and supports 8 circuit connections." },
+  { id:23, cat:"ER Gateway", q:"You need a zone-redundant ExpressRoute gateway with FastPath support. Which SKU should you choose?", opts:["ErGw3AZ", "UltraPerformance", "ErGw1AZ", "ErGw2AZ"], ans:0, exp:"ErGw3AZ is the only zone-redundant ER gateway that supports FastPath, along with 10 Gbps throughput and 16 connections." },
+  { id:24, cat:"ER Gateway", q:"How many ExpressRoute circuit connections does the Standard ER gateway SKU support?", opts:["16", "2", "8", "4"], ans:3, exp:"Standard/ErGw1AZ = 4 VNet connections. HighPerformance/ErGw2AZ = 8. UltraPerformance/ErGw3AZ = 16." },
+  { id:25, cat:"ER Gateway", q:"Which ER gateway SKU provides 10 Gbps throughput WITHOUT zone redundancy?", opts:["ErGw2AZ", "HighPerformance", "UltraPerformance", "ErGw3AZ"], ans:2, exp:"UltraPerformance provides 10 Gbps and FastPath support but is not zone-redundant. ErGw3AZ is the AZ equivalent." },
+
+  // Virtual WAN
+  { id:26, cat:"Virtual WAN", q:"Which Virtual WAN SKU supports Point-to-Site (User VPN) connectivity?", opts:["Both", "Standard", "Basic", "Neither"], ans:1, exp:"Only Virtual WAN Standard supports P2S/User VPN. Basic only supports S2S VPN." },
+  { id:27, cat:"Virtual WAN", q:"A customer needs to route traffic between two Virtual WAN hubs (inter-hub transit). Which SKU is required?", opts:["Premium", "Basic", "Standard", "Either SKU"], ans:2, exp:"Inter-hub transit routing requires Virtual WAN Standard. Basic only supports S2S VPN and has no hub-to-hub or VNet-to-VNet routing." },
+  { id:28, cat:"Virtual WAN", q:"You need to deploy Azure Firewall inside a Virtual WAN hub (Secured Hub). Which SKU is required?", opts:["No SKU requirement", "Either", "Basic", "Standard"], ans:3, exp:"A Secured Hub (Azure Firewall in a VWAN hub) requires Virtual WAN Standard. Basic does not support Azure Firewall in the hub." },
+  { id:29, cat:"Virtual WAN", q:"What happens when you need to upgrade a Virtual WAN from Basic to Standard?", opts:["Contact Microsoft support", "Delete and redeploy from scratch", "Run az network vwan update", "Use the portal upgrade wizard"], ans:1, exp:"There is no in-place upgrade from Basic to Standard Virtual WAN. You must delete and redeploy. Plan your SKU choice upfront." },
+  { id:30, cat:"Virtual WAN", q:"A customer needs Virtual WAN with only Site-to-Site VPN connectivity and no plans for ExpressRoute or inter-hub routing. Which SKU is appropriate AND most cost-effective?", opts:["Premium — required for VPN", "Either SKU works equally", "Standard — required for all VWAN deployments", "Basic — S2S VPN is the only feature needed"], ans:3, exp:"Virtual WAN Basic supports S2S VPN and is the appropriate choice when that is the only requirement. Standard adds cost for features not needed. That said, if there's any chance of future expansion (ER, P2S, inter-hub), plan for Standard from the start — there is no upgrade path." },
+
+  // Load Balancer
+  { id:31, cat:"Load Balancer", q:"A Standard Load Balancer is deployed without an NSG on the backend subnet. What happens to inbound traffic?", opts:["Traffic is rate-limited", "Traffic is blocked by default", "Traffic flows normally", "NSG is auto-created"], ans:1, exp:"Standard LB is 'secure by default' — all inbound traffic is blocked unless explicitly allowed by an NSG. Unlike Basic LB which was open by default." },
+  { id:32, cat:"Load Balancer", q:"What is the SLA for Azure Standard Load Balancer?", opts:["99.99%", "99.95%", "No SLA", "99.9%"], ans:0, exp:"Standard LB provides a 99.99% SLA. Basic LB has no SLA at all, which is one reason it's being retired." },
+  { id:33, cat:"Load Balancer", q:"Which Load Balancer SKU supports Availability Zone redundancy?", opts:["Both", "Neither", "Standard", "Basic"], ans:2, exp:"Only Standard Load Balancer supports Availability Zones (both zone-redundant and zonal configurations). Basic has no AZ support." },
+  { id:34, cat:"Load Balancer", q:"What is the maximum backend pool size for Standard Load Balancer?", opts:["1,000+", "5,000", "300", "500"], ans:0, exp:"Standard Load Balancer supports 1,000+ backend instances. Basic is capped at 300." },
+  { id:35, cat:"Load Balancer", q:"Which Load Balancer SKU supports outbound rules for explicit SNAT configuration — and which does NOT?", opts:["Both SKUs support outbound rules", "Neither SKU supports outbound rules", "Standard supports it; Basic does not", "Basic supports it; Standard does not"], ans:2, exp:"Outbound rules (explicit SNAT port configuration) are a Standard-only feature. Basic LB has no outbound rule capability — this is one of the key SKU differentiators on the exam." },
+  { id:36, cat:"Load Balancer", q:"A team needs to chain a Network Virtual Appliance (NVA) in-line with their load balancer using Gateway LB. Which SKU is required?", opts:["Global", "Either", "Basic", "Standard"], ans:3, exp:"Gateway LB chaining (to insert NVAs transparently in the traffic path) requires Standard Load Balancer." },
+  { id:37, cat:"Load Balancer", q:"Which Load Balancer SKU supports HTTPS health probes?", opts:["Both", "Basic", "Neither", "Standard"], ans:3, exp:"HTTPS health probes are a Standard-only feature. Basic only supports TCP and HTTP health probes." },
+  { id:38, cat:"Load Balancer", q:"Which Load Balancer tier supports cross-region (global) load balancing?", opts:["Standard (Regional)", "Basic", "Neither", "Standard (Global)"], ans:3, exp:"The Global tier of Standard Load Balancer enables cross-region load balancing. It's a separate tier from the regional Standard SKU." },
+
+  // Application Gateway
+  { id:39, cat:"App Gateway", q:"Which Application Gateway SKU supports autoscaling and zone redundancy?", opts:["Standard v1 — fixed instance count only, no zone redundancy", "Standard v2 — supports autoscaling and zone redundancy", "WAF v2 — supports autoscaling and zone redundancy but requires WAF", "WAF v1 — retiring SKU with fixed instance count"], ans:1, exp:"Both Standard v2 and WAF v2 support autoscaling and zone redundancy. The v1 SKUs (Standard v1 and WAF v1) are retiring and support neither. If WAF is not required, Standard v2 is the minimum SKU that meets the autoscaling and zone redundancy requirement." },
+  { id:40, cat:"App Gateway", q:"A company needs an Application Gateway with WAF and autoscaling. Which SKU should they choose?", opts:["WAF v1", "WAF v2", "Standard v1 with WAF add-on", "Standard v2"], ans:1, exp:"WAF v2 provides WAF (OWASP 3.x + custom rules) plus autoscaling and zone redundancy. WAF v1 is retiring." },
+  { id:41, cat:"App Gateway", q:"Which Application Gateway SKUs are currently retiring?", opts:["Standard v1 and WAF v1", "Standard v2 and WAF v2", "Only Standard v1", "Only WAF v1"], ans:0, exp:"Standard v1 and WAF v1 are both retiring. Migrate to Standard v2 or WAF v2 which offer autoscaling, zone redundancy, and modern WAF capabilities." },
+  { id:42, cat:"App Gateway", q:"A customer is using Application Gateway Standard v1. They want autoscaling. What must they do?", opts:["Add a WAF policy", "Enable autoscaling in portal", "Increase instance count manually", "Upgrade to Standard v2"], ans:3, exp:"Standard v1 does not support autoscaling. The customer must migrate to Standard v2 (or WAF v2), not just enable a setting." },
+  { id:43, cat:"App Gateway", q:"WAF v2 supports which OWASP rule sets?", opts:["OWASP 2.x/3.x (no custom rules)", "No OWASP — custom rules only", "OWASP 3.x + custom rules", "OWASP 2.x only"], ans:2, exp:"WAF v2 supports OWASP 3.x rule sets plus custom WAF rules. WAF v1 (retiring) supported OWASP 2.x/3.x but not custom rules." },
+
+  // Azure Front Door
+  { id:44, cat:"Front Door", q:"Which Azure Front Door tier is required when backends are behind Private Link (private/internal endpoints)?", opts:["Either tier", "Standard", "Classic", "Premium"], ans:3, exp:"Front Door Premium is required for Private Link to origins. If the question mentions private or internal origin endpoints, the answer is Premium." },
+  { id:45, cat:"Front Door", q:"Which Front Door feature is ONLY available in the Premium tier?", opts:["Bot protection", "WAF with custom rules", "SSL termination", "CDN acceleration"], ans:0, exp:"Bot protection is Premium-only. Both Standard and Premium support CDN, WAF with custom rules, managed rule sets, and SSL termination." },
+  { id:46, cat:"Front Door", q:"A company needs global load balancing, CDN, and advanced security reports from Azure Front Door. Which tier?", opts:["Standard", "Premium", "Either tier", "Classic"], ans:1, exp:"Advanced security reports (along with bot protection, threat intelligence, and Private Link) are Premium-only features." },
+  { id:47, cat:"Front Door", q:"Which Front Door tiers support WAF with managed rule sets?", opts:["Premium only", "Both Standard and Premium", "Neither — use Application Gateway WAF", "Standard only"], ans:1, exp:"Both Standard and Premium Front Door tiers support WAF with managed rule sets. The differentiator is bot protection, threat intelligence, and Private Link — all Premium-only." },
+  { id:48, cat:"Front Door", q:"Threat intelligence-based filtering in Azure Front Door is available in which tier?", opts:["Both", "Premium", "Standard", "Neither"], ans:1, exp:"Threat intelligence is a Premium-only feature in Azure Front Door, along with bot protection, advanced security reports, and Private Link to origins." },
+
+  // Azure Firewall
+  { id:49, cat:"Azure Firewall", q:"Which Azure Firewall SKU supports TLS inspection?", opts:["Standard and Premium", "Basic", "Premium", "Standard"], ans:2, exp:"TLS inspection (deep packet inspection) is Premium-only. No exceptions. Standard and Basic cannot inspect encrypted traffic." },
+  { id:50, cat:"Azure Firewall", q:"A security team requires IDPS (Intrusion Detection and Prevention System) with signature-based detection. Which Firewall SKU is required?", opts:["Basic", "Standard", "Premium", "Standard with a policy add-on"], ans:2, exp:"IDPS (signature-based) is exclusive to Azure Firewall Premium. Standard does not support IDPS." },
+  { id:51, cat:"Azure Firewall", q:"How does threat intelligence work differently between Azure Firewall Basic and Standard?", opts:["Basic is alert + deny; Standard adds IDPS", "Basic has no threat intelligence; Standard has alert + deny", "Basic is alert-only; Standard is alert + deny", "Both provide alert + deny"], ans:2, exp:"Basic Firewall only alerts on threat intelligence hits but cannot block them. Standard (and Premium) can alert AND deny based on threat intelligence." },
+  { id:52, cat:"Azure Firewall", q:"Which Azure Firewall SKU is designed for SMB and dev/test environments?", opts:["Standard", "Premium", "All SKUs are production-grade", "Basic"], ans:3, exp:"Azure Firewall Basic is designed for SMB and dev/test use cases. It lacks DNS proxy, forced tunneling, and full threat intelligence deny mode." },
+  { id:53, cat:"Azure Firewall", q:"A company needs to route all internet-bound traffic through a dedicated NVA for compliance (forced tunneling). Which Firewall SKU supports this?", opts:["Standard — advanced threat detection and centralized policy management", "Premium — TLS inspection and IDPS require the Premium tier", "Basic — SMB-focused tier with simplified rule management", "Standard or Premium — forced tunneling behavior is determined by route configuration, not tier"], ans:0, exp:"Forced tunneling is supported by Standard and Premium Azure Firewall, but NOT Basic. Basic lacks this feature." },
+  { id:54, cat:"Azure Firewall", q:"URL filtering (full URL path inspection, not just FQDN) in Azure Firewall is available in which SKU(s)?", opts:["Basic", "Standard", "Standard and Premium", "Premium"], ans:3, exp:"Full URL filtering is Premium-only. Standard only supports FQDN-based filtering, not full URL paths." },
+  { id:55, cat:"Azure Firewall", q:"Web categories filtering is 'limited' in which Azure Firewall SKU?", opts:["Basic and Standard", "Premium", "Standard", "Basic"], ans:2, exp:"Standard has limited web categories support. Premium has full web categories. Basic has none." },
+
+  // Azure Bastion
+  { id:56, cat:"Bastion", q:"How many concurrent sessions does Azure Bastion Basic support?", opts:["25", "5", "2", "10"], ans:2, exp:"Basic Bastion supports only 2 concurrent sessions. Standard and Premium support 50+ concurrent sessions, making Basic unsuitable for multi-user scenarios." },
+  { id:57, cat:"Bastion", q:"A security team requires Azure Bastion to support native RDP/SSH client connections, IP-based connections to non-Azure VMs, AND shareable links for vendor access — all simultaneously. What is the minimum SKU that satisfies all three requirements?", opts:["Any SKU — these are all default Bastion capabilities", "Premium — shareable links require Premium", "Basic — supports all three features", "Standard — all three features are Standard and Premium only; Basic supports none of them"], ans:3, exp:"All three features — native client support, IP-based connections, and shareable links — are available in Standard and Premium Bastion. None are available in Basic. Since Standard satisfies all three requirements and is less expensive than Premium, Standard is the minimum correct answer." },
+  { id:58, cat:"Bastion", q:"Which Bastion SKU supports IP-based connections (connecting to a VM by IP address rather than resource ID)?", opts:["Standard only — IP-based connections are a Standard-exclusive feature", "Basic — IP-based connections are available on all Bastion SKUs by default", "Standard and Premium — IP-based connections are not available in Basic", "Premium only — connecting by IP address requires the Premium feature tier"], ans:2, exp:"IP-based connections are available in Standard and Premium Bastion, not Basic." },
+  { id:59, cat:"Bastion", q:"Advanced session recording in Azure Bastion is available in which SKU?", opts:["Basic", "Premium", "Standard and Premium", "Standard"], ans:1, exp:"Premium Bastion offers advanced session recording. Standard has basic session recording. Basic has none." },
+  { id:60, cat:"Bastion", q:"A security team deploys Azure Bastion Basic for a vendor engagement and tries to generate a shareable link for temporary VM access. The operation fails. Why?", opts:["Shareable links require a Premium subscription at the Azure account level", "Shareable links are a Standard and Premium Bastion feature — not available in Basic", "Shareable links are available on all Bastion SKUs including Basic", "Basic Bastion supports shareable links only for VMs with public IPs assigned"], ans:1, exp:"Shareable links are a Standard and Premium Bastion feature. Basic Bastion does not support them. The security team must upgrade to at least Standard Bastion to generate a shareable link for vendor access." },
+  { id:61, cat:"Bastion", q:"Custom port configuration in Azure Bastion is available in which SKU?", opts:["Standard and Premium — custom port configuration is not available on Basic", "Standard only — Premium uses a different port configuration model", "Basic — custom ports are a default feature on all Bastion SKUs", "Premium only — custom ports require the advanced feature set in Premium"], ans:0, exp:"Custom ports (non-default RDP/SSH ports) require Standard or Premium Bastion." },
+
+  // DDoS Protection
+  { id:62, cat:"DDoS", q:"What is the cost of Azure DDoS Infrastructure Protection (Basic)?", opts:["Per subscription", "Per data processed", "Per public IP", "Free"], ans:3, exp:"DDoS Infrastructure Protection (Basic) is free and always-on for all Azure resources. It provides platform-level volumetric attack mitigation." },
+  { id:63, cat:"DDoS", q:"Which DDoS tier provides access to the DDoS Rapid Response (DRT) team during an active attack?", opts:["All paid tiers", "Network Protection (Plan)", "Infrastructure (Basic)", "Network Protection (Per IP)"], ans:1, exp:"The DRT (Rapid Response) team is only available with DDoS Network Protection Plan (the per-plan tier covering ~100 IPs). The per-IP tier does not include DRT." },
+  { id:64, cat:"DDoS", q:"A company has 80 public IP addresses and wants cost-protection guarantees plus adaptive DDoS policies. What is the most cost-effective DDoS option?", opts:["Network Protection Plan", "Per-IP Network Protection", "Infrastructure (Basic)", "Azure Firewall Premium"], ans:0, exp:"Network Protection Plan covers up to 100 public IPs per plan — more cost-effective than per-IP for large deployments. It includes adaptive tuning and cost protection." },
+  { id:65, cat:"DDoS", q:"Which DDoS protection tier provides adaptive tuning per public IP resource?", opts:["Network Protection (Per IP) and Network Protection (Plan) — both paid tiers include per-resource adaptive tuning; Infrastructure Basic does not", "Infrastructure Basic only — the free platform-level protection includes adaptive tuning for all public IPs automatically", "Network Protection (Plan) only — per-IP protection uses static thresholds; only the plan tier supports adaptive policies", "None — adaptive tuning is a manual configuration task performed during an active attack via the DRT team"], ans:0, exp:"Both paid DDoS Network Protection tiers (per-IP and per-plan) provide adaptive per-resource policies. Only the free Infrastructure tier lacks this." },
+  { id:66, cat:"DDoS", q:"SLA-backed cost protection (reimbursement for scale-out costs during a DDoS attack) is available in which tier(s)?", opts:["Network Protection Plan", "Both paid tiers", "Infrastructure Basic", "Per-IP Network Protection"], ans:1, exp:"Cost protection (SLA-backed reimbursement for scaling costs during an attack) is available in both paid DDoS tiers — per-IP and per-plan." },
+
+  // Mixed / Scenario
+  { id:67, cat:"Scenario", q:"A startup wants the cheapest VPN Gateway that supports route-based VPN and IKEv2 for P2S. Which SKU?", opts:["VpnGw1", "Basic", "VpnGw2", "VpnGw1AZ"], ans:0, exp:"VpnGw1 is the minimum route-based SKU supporting IKEv2 and P2S. Basic doesn't support IKEv2 P2S, RADIUS, or ER coexistence." },
+  { id:68, cat:"Scenario", q:"A company needs to inspect encrypted HTTPS traffic flowing through their Azure Firewall. Which SKU and feature are required?", opts:["Standard with URL filtering", "Standard with IDPS", "Premium with URL filtering", "Premium with TLS inspection"], ans:3, exp:"TLS inspection (decrypting and re-encrypting HTTPS to inspect the payload) requires Azure Firewall Premium. Standard cannot inspect encrypted traffic." },
+  { id:69, cat:"Scenario", q:"An architect needs ExpressRoute FastPath AND zone redundancy for the ER gateway. What is the only SKU that satisfies both requirements?", opts:["HighPerformance", "ErGw3AZ", "UltraPerformance", "ErGw2AZ"], ans:1, exp:"ErGw3AZ is the only ER gateway SKU that provides BOTH FastPath support AND zone redundancy (AZ). UltraPerformance has FastPath but no AZ." },
+  { id:70, cat:"Scenario", q:"A company has on-premises sites in New York and London, both connected to Azure via ExpressRoute. They want to route traffic directly between the two sites over the Microsoft backbone. What is required?", opts:["ExpressRoute Direct + MACsec", "ExpressRoute Standard + Private Peering", "ExpressRoute Premium + Global Reach", "ExpressRoute Local + Microsoft Peering"], ans:2, exp:"Global Reach connects on-premises sites to each other via the Microsoft backbone, and requires Premium ExpressRoute circuits at both ends." },
+  { id:71, cat:"Scenario", q:"A financial institution needs Virtual WAN with Azure Firewall in the hub AND ExpressRoute connectivity. Which VWAN SKU is required?", opts:["No VWAN SKU supports this", "Basic", "Standard", "Either works"], ans:2, exp:"Virtual WAN Standard is required for both ExpressRoute and Secured Hub (Azure Firewall in hub). Basic supports only S2S VPN." },
+  { id:72, cat:"Scenario", q:"A team is building a multi-user Azure Bastion deployment supporting 30 concurrent VM connections. Which is the minimum SKU?", opts:["Basic", "Bastion can't support 30 concurrent sessions", "Standard", "Premium"], ans:2, exp:"Basic Bastion only supports 2 concurrent sessions. Standard and Premium support 50+ concurrent sessions, easily handling 30 concurrent connections." },
+  { id:73, cat:"Scenario", q:"You need an Application Gateway that will automatically scale out during traffic spikes without manual intervention. Which SKU must you choose?", opts:["WAF v2 only — Standard v2 supports autoscaling but without WAF protection", "Standard v1 — autoscaling was introduced in v1 and carried forward to v2", "WAF v1 — WAF v1 includes autoscaling as part of its feature set", "Standard v2 or WAF v2 — autoscaling and zone redundancy are v2-only features; v1 SKUs require manual scaling"], ans:3, exp:"Autoscaling is a v2-only feature. Both Standard v2 and WAF v2 support autoscaling. The v1 SKUs require manual instance scaling." },
+  { id:74, cat:"Scenario", q:"A company wants the cheapest ExpressRoute option. Their Azure workloads are in the same metropolitan area as the peering location. Which SKU?", opts:["Local", "Standard with Metered", "Premium", "Direct"], ans:0, exp:"ExpressRoute Local is the cheapest option when the Azure region is in the same metro as the peering location. It includes unlimited egress." },
+  { id:75, cat:"Scenario", q:"A load balancer needs to send outbound traffic from backend VMs to the internet with explicit SNAT port configuration. Which SKU and feature?", opts:["Standard with Inbound NAT", "Basic with health probes", "Standard with Outbound rules", "Basic with NAT rules"], ans:2, exp:"Explicit outbound rules (SNAT configuration) are Standard Load Balancer-only. Basic LB has no outbound rule configuration capability." },
+  { id:76, cat:"Scenario", q:"Azure Front Door needs to route traffic to an App Service origin that has no public endpoint. Which AFD tier supports this?", opts:["Either", "Classic", "Premium", "Standard"], ans:2, exp:"Private Link to origins is exclusively a Front Door Premium feature. When AFD needs to reach a private or internal origin with no public endpoint, Premium is required." },
+  { id:77, cat:"Scenario", q:"A team wants their VPN Gateway to support both SSTP AND IKEv2 P2S simultaneously for different client types. What is the MINIMUM SKU that supports this?", opts:["Policy-based VPN — supports SSTP and IKEv2 simultaneously by default", "Basic VPN Gateway — all protocols are available at the entry tier", "VpnGw4 — dual-protocol P2S requires a high-performance SKU", "VpnGw1 — the minimum route-based SKU; Basic does not support IKEv2 or OpenVPN"], ans:3, exp:"VpnGw1 is the minimum SKU that supports both SSTP and IKEv2 simultaneously for P2S. The connection limits are independent — e.g., 128 SSTP concurrent sessions plus the IKEv2 limit for the SKU. Basic only supports SSTP and does not support IKEv2." },
+  { id:78, cat:"Scenario", q:"A healthcare company needs to capture and audit all RDP sessions to VMs accessed via Azure Bastion for compliance. Which SKU?", opts:["Any Bastion SKU supports recording", "Basic", "Premium", "Standard"], ans:2, exp:"Advanced session recording for compliance auditing requires Azure Bastion Premium. Standard has only basic recording." },
+  { id:79, cat:"Scenario", q:"After a network upgrade, a company discovers their VPN Gateway Basic SKU cannot meet their new requirements. What is the upgrade path?", opts:["Delete the gateway and deploy a new SKU", "Upgrade via portal", "Run PowerShell upgrade script", "Submit a support ticket to upgrade"], ans:0, exp:"VPN Gateway Basic cannot be upgraded. You must delete and rebuild with the required SKU. Plan ahead — downtime is required." },
+  { id:80, cat:"Scenario", q:"A company needs DDoS protection for exactly 3 public IP addresses with adaptive tuning. What is the most cost-effective option?", opts:["Per-IP Network Protection (3 IPs)", "Network Protection Plan", "Azure Firewall Premium", "Infrastructure Basic"], ans:0, exp:"For a small number of IPs (like 3), per-IP Network Protection is more cost-effective than a full plan. The plan covers ~100 IPs and is better for large deployments." },
+
+  // More VPN Gateway
+  { id:81, cat:"VPN Gateway", q:"A company needs P2S VPN for exactly 500 simultaneous remote workers. What is the minimum VPN Gateway SKU that meets this requirement?", opts:["VpnGw1 — entry-level route-based SKU supporting IKEv2 and OpenVPN for P2S", "VpnGw3 — mid-to-high tier SKU supporting BGP, active-active, and ER coexistence", "VpnGw2 — mid-tier route-based SKU supporting BGP, active-active, and ER coexistence", "VpnGw4 — higher-tier SKU with a larger S2S tunnel capacity"], ans:2, exp:"P2S connection limits by SKU: VpnGw1=250, VpnGw2=500, VpnGw3=1,000, VpnGw4=5,000, VpnGw5=10,000. VpnGw2 is the minimum SKU that supports exactly 500 P2S connections." },
+  { id:82, cat:"VPN Gateway", q:"Which VPN Gateway SKUs are NOT zone-redundant by default and require the AZ variant for zone support?", opts:["All SKUs are zone-redundant", "Only VpnGw4 and VpnGw5", "VpnGw1 through VpnGw5 (non-AZ)", "Only Basic"], ans:2, exp:"VpnGw1 through VpnGw5 without the AZ suffix are NOT zone-redundant. You must explicitly choose the AZ variant (e.g., VpnGw2AZ) for zone redundancy." },
+  { id:83, cat:"VPN Gateway", q:"VpnGw4 supports a maximum of how many P2S client connections?", opts:["5,000", "10,000", "2,500", "1,000"], ans:0, exp:"VpnGw4 supports 5,000 P2S connections. VpnGw5 supports 10,000 — these are the high-scale SKUs." },
+
+  // More ExpressRoute
+  { id:84, cat:"ExpressRoute", q:"Which ExpressRoute SKU can be billed using Local, Standard, OR Premium billing models?", opts:["Premium circuit", "ExpressRoute Local", "Standard circuit", "ExpressRoute Direct"], ans:3, exp:"ExpressRoute Direct is a physical port that can be provisioned with Local, Standard, or Premium circuit billing. It's flexible — the billing model is applied to circuits on top of the port." },
+  { id:85, cat:"ExpressRoute", q:"ExpressRoute Local circuit bandwidth starts at:", opts:["1 Gbps", "100 Mbps", "50 Mbps", "500 Mbps"], ans:0, exp:"Unlike Standard and Premium which start at 50 Mbps, ExpressRoute Local is only available at 1 Gbps, 2 Gbps, 5 Gbps, and 10 Gbps." },
+  { id:86, cat:"ExpressRoute", q:"Which ExpressRoute circuit tier would you need for more than 10,000 BGP routes?", opts:["Direct", "Premium", "Local", "Standard"], ans:1, exp:"Premium is required for more than 10,000 routes. Standard and Local are limited to fewer routes. Premium also provides global routing." },
+
+  // More Azure Firewall
+  { id:87, cat:"Azure Firewall", q:"Does Azure Firewall Basic support DNS proxy?", opts:["No", "Only in Premium mode", "Only with a Firewall Policy", "Yes"], ans:0, exp:"DNS proxy is NOT supported in Azure Firewall Basic. It is available in Standard and Premium." },
+  { id:88, cat:"Azure Firewall", q:"Which Azure Firewall SKUs support FQDN filtering?", opts:["Premium only", "Standard and Premium only", "Basic and Standard only", "All three SKUs (Basic, Standard, Premium)"], ans:3, exp:"All three Azure Firewall SKUs (Basic, Standard, Premium) support network rules, application rules, and FQDN filtering." },
+  { id:89, cat:"Azure Firewall", q:"A company wants to block users from accessing social media sites using web category rules in Azure Firewall. Which SKU provides full web category support?", opts:["Standard — web categories are configured the same way as Premium", "Basic — web category rules are a core Azure Firewall feature available at all tiers", "Premium — only Premium provides full web category support; Standard has limited coverage and Basic has none", "Any SKU — web category filtering is handled by the Firewall Policy, not the SKU"], ans:2, exp:"Full web categories filtering requires Azure Firewall Premium. Standard has limited web category support. Basic has none. If the requirement is to block entire categories like social media, Premium is the correct SKU." },
+
+  // More Load Balancer
+  { id:90, cat:"Load Balancer", q:"Basic Load Balancer is being retired. What is the recommended replacement?", opts:["Traffic Manager", "Standard Load Balancer", "Global Load Balancer", "Application Gateway"], ans:1, exp:"Standard Load Balancer is the replacement for the retiring Basic SKU. It provides SLA, AZ support, NSG-secured traffic, and all production features." },
+  { id:91, cat:"Load Balancer", q:"Which Load Balancer SKU does NOT provide an SLA?", opts:["None — all provide SLA", "Global", "Basic", "Standard"], ans:2, exp:"Basic Load Balancer has no SLA. Standard provides 99.99% SLA. This is a key exam differentiator." },
+
+  // More App Gateway
+  { id:92, cat:"App Gateway", q:"An existing Application Gateway v1 deployment needs zone redundancy. What must be done?", opts:["Migrate to v2 SKU", "Add a zone-redundant public IP", "Enable zone redundancy in the settings", "Upgrade to v1 with zone add-on"], ans:0, exp:"Zone redundancy is not available in v1 Application Gateway at all. You must migrate to Standard v2 or WAF v2 to get zone redundancy." },
+  { id:93, cat:"App Gateway", q:"What WAF capability does Application Gateway WAF v2 have that v1 does not?", opts:["Custom WAF rules", "Zone redundancy", "OWASP rule sets", "SSL termination"], ans:0, exp:"WAF v2 adds custom WAF rules on top of OWASP rule sets. WAF v1 only supported OWASP 2.x/3.x without custom rule capability." },
+
+  // More Bastion
+  { id:94, cat:"Bastion", q:"An operations team wants to connect to an on-premises VM (non-Azure) by IP address through Bastion. Which SKU and feature are required?", opts:["Not possible with Bastion", "Basic — supports any IP", "Standard — IP-based connection", "Premium — external IP required"], ans:2, exp:"IP-based connection in Standard (and Premium) Bastion allows connecting to VMs by IP address, including non-Azure VMs accessible from the VNet." },
+
+  // More Virtual WAN
+  { id:95, cat:"Virtual WAN", q:"Which Virtual WAN SKU supports VNet-to-VNet transit routing through the hub?", opts:["Standard", "Both", "Basic", "Neither"], ans:0, exp:"VNet-to-VNet transit via hub is a Standard-only capability. Basic VWAN does not support any hub-based routing beyond S2S VPN." },
+  { id:96, cat:"Virtual WAN", q:"A company deployed Virtual WAN Basic. They now need to add P2S VPN. What are their options?", opts:["Delete and redeploy as Standard", "Deploy Basic alongside P2S VPN Gateway", "Submit a support upgrade request", "Enable P2S in the portal settings"], ans:0, exp:"There is no upgrade path from Basic to Standard VWAN. The only option is to delete and redeploy the entire Virtual WAN as Standard." },
+
+  // More Scenario
+  { id:97, cat:"Scenario", q:"Which combination provides the HIGHEST throughput ExpressRoute gateway with zone redundancy?", opts:["UltraPerformance + AZ add-on", "ErGw2AZ", "HighPerformance + AZ", "ErGw3AZ"], ans:3, exp:"ErGw3AZ is the only gateway that combines 10 Gbps throughput, FastPath support, AND zone redundancy in a single SKU." },
+  { id:98, cat:"Scenario", q:"A company needs their front-end web app protected by WAF, delivered via CDN, with bot protection. The backend is a private App Service. What single service and tier handles all of this?", opts:["Azure Firewall Premium", "Front Door Premium", "Front Door Standard + App Gateway", "Application Gateway WAF v2 + CDN"], ans:1, exp:"Front Door Premium provides CDN, global load balancing, WAF with bot protection, AND Private Link to origins (required for private App Service backend)." },
+  { id:99, cat:"Scenario", q:"You need to encrypt traffic at Layer 2 between your on-premises equipment and the Microsoft edge router. What is the solution?", opts:["ExpressRoute Direct with MACsec", "VPN Gateway with IKEv2", "ExpressRoute with IPsec", "ExpressRoute with BFD"], ans:0, exp:"MACsec provides Layer 2 encryption between your equipment and the Microsoft edge, and is ONLY available with ExpressRoute Direct." },
+  { id:100, cat:"Scenario", q:"An architect needs a VPN Gateway that supports 80 S2S tunnels. What is the minimum SKU?", opts:["VpnGw2", "VpnGw3", "VpnGw5", "VpnGw4"], ans:3, exp:"VpnGw4 and VpnGw5 support up to 100 S2S tunnels. VpnGw1–3 are capped at 30. For 80 tunnels, VpnGw4 is the minimum." },
+
+  // === QUESTIONS 101–200 ===
+
+  // VPN Gateway (101–115)
+  { id:101, cat:"VPN Gateway", q:"Which VPN Gateway SKU is the minimum that supports RADIUS authentication for P2S clients?", opts:["Basic", "VpnGw2", "VpnGw4", "VpnGw1"], ans:3, exp:"RADIUS authentication for P2S is not supported on the Basic SKU. VpnGw1 and above support RADIUS, Azure AD, and certificate-based P2S authentication." },
+  { id:102, cat:"VPN Gateway", q:"A VpnGw1AZ gateway is deployed. What does the AZ suffix guarantee about its deployment?", opts:["It uses active-active mode by default across both gateway instances", "It is deployed across multiple Availability Zones for zone redundancy", "It automatically upgrades to the next tier when load increases", "It supports a higher P2S connection limit than the non-AZ variant"], ans:1, exp:"The AZ suffix means the gateway is deployed in a zone-redundant configuration across Availability Zones, protecting against zone-level failures. It does not affect P2S limits or active-active mode." },
+  { id:103, cat:"VPN Gateway", q:"What is the maximum number of S2S tunnels supported by VpnGw1 through VpnGw3?", opts:["20", "50", "30", "10"], ans:2, exp:"VpnGw1, VpnGw2, and VpnGw3 all share the same S2S tunnel limit of 30. VpnGw4 and VpnGw5 jump to 100." },
+  { id:104, cat:"VPN Gateway", q:"A company needs a VPN Gateway with 1 Gbps throughput but does NOT require zone redundancy. Which is the most cost-effective SKU?", opts:["VpnGw2AZ", "VpnGw2", "VpnGw1", "VpnGw1AZ"], ans:1, exp:"VpnGw2 provides 1 Gbps throughput without zone redundancy — more cost-effective than VpnGw2AZ, which adds AZ support at higher cost." },
+  { id:105, cat:"VPN Gateway", q:"Policy-based VPN supports a maximum of how many S2S tunnels?", opts:["100", "10", "1", "30"], ans:2, exp:"Policy-based VPN is limited to exactly 1 S2S tunnel. It uses static routing and IKEv1, designed only for legacy on-premises devices." },
+  { id:106, cat:"VPN Gateway", q:"Which VPN Gateway SKU first introduces support for IPv6 P2S clients?", opts:["All SKUs support IPv6 P2S", "Basic", "VpnGw1", "VpnGw2"], ans:2, exp:"Basic SKU does not support IPv6 or IKEv2 for P2S. VpnGw1 and above support IPv6 P2S connectivity." },
+  { id:107, cat:"VPN Gateway", q:"Which VPN Gateway SKUs support a maximum of 30 S2S tunnels, and which SKUs raise that limit to 100?", opts:["VpnGw1–5 all support 30 S2S tunnels; there is no higher limit on standard SKUs", "VpnGw1–3 support 30 S2S tunnels; VpnGw4 and VpnGw5 support up to 100 S2S tunnels", "VpnGw1–2 support 30; VpnGw3–5 support 100 S2S tunnels", "All VpnGw SKUs support 100 S2S tunnels; the Basic SKU is limited to 10"], ans:1, exp:"S2S tunnel limits: VpnGw1, VpnGw2, and VpnGw3 all cap at 30 S2S tunnels. VpnGw4 and VpnGw5 raise the limit to 100. This is a clean SKU differentiator that applies regardless of gateway generation." },
+  { id:108, cat:"VPN Gateway", q:"A VPN Gateway is needed for a dev/test environment with minimal cost. Only 5 S2S tunnels are required and no production SLA is needed. Which SKU?", opts:["VpnGw2", "Basic", "VpnGw1AZ", "VpnGw1"], ans:1, exp:"Basic SKU supports up to 10 S2S tunnels and is the cheapest option for dev/test. However, it cannot be upgraded — so only use it if requirements are truly limited to dev/test." },
+  { id:109, cat:"VPN Gateway", q:"Which statement about VpnGw1 through VpnGw5 (non-AZ) SKUs and active-active mode is correct?", opts:["Active-active is not supported on any non-AZ VPN Gateway SKU", "Active-active requires the AZ variant of the SKU", "Active-active is supported on VpnGw1 through VpnGw5", "Active-active is only available on VpnGw4 and VpnGw5"], ans:2, exp:"Active-active mode (two gateway instances each with their own public IP) is supported on VpnGw1 through VpnGw5 and their AZ variants. It is not available on the Basic SKU." },
+  { id:110, cat:"VPN Gateway", q:"What is the P2S connection limit for VpnGw2?", opts:["500", "1,000", "5,000", "250"], ans:0, exp:"VpnGw2 supports 500 P2S connections. The scale is: VpnGw1=250, VpnGw2=500, VpnGw3=1,000, VpnGw4=5,000, VpnGw5=10,000." },
+  { id:111, cat:"VPN Gateway", q:"A company is migrating from Basic VPN Gateway to VpnGw1. What must they plan for?", opts:["A rolling in-place upgrade with no downtime", "Exporting the gateway config and re-importing it", "A brief interruption while Azure upgrades the gateway", "Deleting the Basic gateway and deploying VpnGw1 from scratch"], ans:3, exp:"Basic VPN Gateway has no upgrade path. It must be deleted and a new gateway deployed. This requires planning for downtime and reconfiguration of S2S connections." },
+  { id:112, cat:"VPN Gateway", q:"A company needs P2S VPN for exactly 4,500 remote workers. Which is the MINIMUM VPN Gateway SKU that supports this requirement?", opts:["VpnGw5 — highest-tier route-based SKU with the largest S2S and P2S capacity", "VpnGw3 — mid-tier SKU supporting BGP, active-active, and zone-redundant variants", "VpnGw4 — higher-tier SKU supporting BGP, active-active, and increased S2S capacity", "VpnGw3AZ — zone-redundant variant of VpnGw3 with AZ deployment"], ans:2, exp:"VpnGw4 supports up to 5,000 P2S connections — sufficient for 4,500 users. VpnGw3 and VpnGw3AZ cap at 1,000, which is insufficient. VpnGw5 would also work but is over-provisioned and more expensive. VpnGw4 is the minimum." },
+  { id:113, cat:"VPN Gateway", q:"Which feature requires VpnGw1 or higher and is NOT available on the Basic SKU?", opts:["Single-tunnel policy-based VPN", "S2S VPN tunnels", "IKEv2 protocol support", "Static routing"], ans:2, exp:"IKEv2 support requires VpnGw1 or higher. Basic only supports IKEv1 (policy-based) and SSTP. IKEv2 is required for modern P2S clients and many S2S scenarios." },
+  { id:114, cat:"VPN Gateway", q:"A VpnGw2AZ gateway provides what throughput and zone redundancy combination?", opts:["2 Gbps, zone-redundant", "1 Gbps, zone-redundant", "1.25 Gbps, zone-redundant", "650 Mbps, zone-redundant"], ans:1, exp:"VpnGw2AZ = VpnGw2 performance (1 Gbps) with the added benefit of Availability Zone redundancy. The AZ suffix adds zone resilience without changing throughput." },
+  { id:115, cat:"VPN Gateway", q:"For a VPN Gateway supporting both SSTP and IKEv2 P2S simultaneously, the connection limits are:", opts:["Independent — e.g., VpnGw1 supports 128 SSTP AND 250 IKEv2 concurrently", "Combined — e.g., VpnGw1 total is 250 across both protocols", "SSTP only — IKEv2 replaces SSTP when enabled", "Whichever protocol is used first claims the full limit"], ans:0, exp:"SSTP and IKEv2 P2S limits are independent and additive. On VpnGw1 you can have 128 SSTP clients AND 250 IKEv2 clients simultaneously — they do not share a pool." },
+
+  // ExpressRoute (116–128)
+  { id:116, cat:"ExpressRoute", q:"Which ExpressRoute circuit SKU is required when connecting Azure regions across different geopolitical boundaries (e.g., Europe to Asia)?", opts:["Standard", "Premium", "Direct", "Local"], ans:1, exp:"ExpressRoute Premium is required for cross-geopolitical routing. Standard is limited to a single geopolitical region. Premium unlocks global routing across all Azure regions." },
+  { id:117, cat:"ExpressRoute", q:"An ExpressRoute Standard circuit has a data plan of 'Metered'. What does this mean?", opts:["Inbound data is free; outbound data is charged per GB", "Both inbound and outbound data are charged per GB", "The circuit has a fixed monthly data cap", "Bandwidth is metered and capped at the subscribed rate"], ans:0, exp:"On the Metered data plan, inbound (to Azure) data is free. Outbound data transfer is charged per GB. The Unlimited data plan covers outbound at a higher flat rate." },
+  { id:118, cat:"ExpressRoute", q:"ExpressRoute Premium is required when you need to advertise more than how many routes from on-premises to Azure?", opts:["1,000", "10,000", "50,000", "4,000"], ans:1, exp:"ExpressRoute Premium is required for environments with more than 10,000 routes. It also provides global routing and is required for Global Reach." },
+  { id:119, cat:"ExpressRoute", q:"Which ExpressRoute peering type would you use to access Azure Blob Storage over a private circuit?", opts:["Microsoft peering", "Private peering", "Public peering (deprecated)", "Direct peering"], ans:0, exp:"Azure Blob Storage is a PaaS service accessed via public endpoints. Microsoft peering is used for Azure PaaS services and Microsoft 365. Private peering connects to VNet-hosted IaaS resources." },
+  { id:120, cat:"ExpressRoute", q:"What is the minimum bandwidth available for an ExpressRoute Standard or Premium circuit?", opts:["200 Mbps", "100 Mbps", "50 Mbps", "1 Gbps"], ans:2, exp:"ExpressRoute Standard and Premium circuits start at 50 Mbps and scale up to 10 Gbps. ExpressRoute Local starts at 1 Gbps." },
+  { id:121, cat:"ExpressRoute", q:"ExpressRoute Direct port speeds are available in which two options?", opts:["5 Gbps and 10 Gbps", "100 Gbps and 400 Gbps", "10 Gbps and 100 Gbps", "1 Gbps and 10 Gbps"], ans:2, exp:"ExpressRoute Direct is available in 10 Gbps or 100 Gbps port speeds only. These are physical dedicated ports at the Microsoft edge." },
+  { id:122, cat:"ExpressRoute", q:"Which ExpressRoute feature allows two on-premises locations to communicate with each other over the Microsoft backbone WITHOUT routing through Azure VNets?", opts:["Global Reach", "Private Peering", "BFD", "FastPath"], ans:0, exp:"Global Reach creates a direct path between on-premises sites via the Microsoft backbone. Traffic goes site A → Microsoft edge → site B, bypassing Azure VNets entirely. Requires Premium circuits." },
+  { id:123, cat:"ExpressRoute", q:"BFD is configured on an ExpressRoute circuit. What is the primary operational benefit?", opts:["It increases the maximum number of advertised BGP routes", "It allows the circuit to carry both private and Microsoft peering simultaneously", "It encrypts traffic between on-premises and Azure", "It enables sub-second failure detection, speeding up failover to a backup circuit"], ans:3, exp:"BFD (Bidirectional Forwarding Detection) detects link failures in milliseconds rather than waiting for BGP keepalive timers to expire, enabling much faster failover between redundant ExpressRoute circuits." },
+  { id:124, cat:"ExpressRoute", q:"A customer needs ExpressRoute with MACsec Layer 2 encryption. Which circuit type is required AND what additional SKU constraint applies?", opts:["Any circuit type; MACsec is a software feature", "ExpressRoute Direct only; MACsec is configured on the physical port", "ExpressRoute Premium only; MACsec is a Premium add-on", "ExpressRoute Standard with the encryption add-on"], ans:1, exp:"MACsec is only available with ExpressRoute Direct, because it is implemented at the physical Layer 2 port between your equipment and the Microsoft edge router. It is not available on provider-based circuits." },
+  { id:125, cat:"ExpressRoute", q:"Which statement correctly describes ExpressRoute Local's routing scope limitation?", opts:["It only connects to Azure regions in the same metropolitan area as the peering location", "It cannot be used with private peering — Microsoft peering only", "It can only access Azure regions within the same geopolitical region", "It can only connect to a single Azure VNet per circuit"], ans:0, exp:"ExpressRoute Local is constrained to a single metro area — the Azure region must be in the same metropolitan area as the peering location. This is the trade-off for getting unlimited egress included." },
+  { id:126, cat:"ExpressRoute", q:"An ExpressRoute Direct port is provisioned. What billing models can be applied to circuits on this port?", opts:["Local, Standard, or Premium circuit billing", "Only Unlimited data plan", "Only Metered data plan", "Direct has its own fixed billing model — no circuit tiers apply"], ans:0, exp:"ExpressRoute Direct is flexible — circuits provisioned on a Direct port can be billed as Local, Standard, or Premium. The port itself is billed separately per hour." },
+  { id:127, cat:"ExpressRoute", q:"Which ExpressRoute circuit SKU would be LEAST appropriate for a multinational company needing global Azure region access?", opts:["Local", "Standard", "Direct billed as Premium", "Premium"], ans:0, exp:"ExpressRoute Local is limited to a single metro area and cannot provide access to Azure regions across geopolitical boundaries. It's the least suitable for a multinational needing global Azure access." },
+  { id:128, cat:"ExpressRoute", q:"What is the maximum bandwidth for an ExpressRoute Standard or Premium circuit?", opts:["5 Gbps", "2 Gbps", "100 Gbps", "10 Gbps"], ans:3, exp:"ExpressRoute Standard and Premium circuits top out at 10 Gbps. For higher bandwidth, ExpressRoute Direct (100 Gbps port) is required." },
+
+  // ER Gateway (129–134)
+  { id:129, cat:"ER Gateway", q:"Which ExpressRoute gateway SKU is the entry-level option with 1 Gbps throughput and NO zone redundancy?", opts:["ErGw1AZ", "Standard", "ErGw2AZ", "HighPerformance"], ans:1, exp:"The Standard ER gateway SKU provides 1 Gbps throughput, supports 4 circuit connections, and has no zone redundancy. ErGw1AZ is the zone-redundant equivalent." },
+  { id:130, cat:"ER Gateway", q:"How many ExpressRoute circuit connections does ErGw2AZ support?", opts:["8", "2", "16", "4"], ans:0, exp:"ErGw2AZ supports 8 circuit connections at 2 Gbps throughput with zone redundancy. Compare: ErGw1AZ=4 connections, ErGw3AZ=16 connections." },
+  { id:131, cat:"ER Gateway", q:"A company needs an ER gateway with zone redundancy but only 1 Gbps throughput is required. Which SKU?", opts:["Standard", "HighPerformance", "UltraPerformance", "ErGw1AZ"], ans:3, exp:"ErGw1AZ provides 1 Gbps throughput (same as Standard) with the addition of zone redundancy. It's the minimum zone-redundant ER gateway SKU." },
+  { id:132, cat:"ER Gateway", q:"FastPath on an ExpressRoute gateway does what?", opts:["Increases the gateway's BGP route table size", "Enables sub-second failover between ER circuits", "Allows the gateway to support both ER and VPN simultaneously", "Bypasses the gateway data plane so traffic flows directly to VMs, reducing latency"], ans:3, exp:"FastPath removes the VNet gateway from the data path for inbound traffic, sending packets directly to VMs. This dramatically reduces latency for latency-sensitive workloads. It requires UltraPerformance or ErGw3AZ." },
+  { id:133, cat:"ER Gateway", q:"Which two ER gateway SKUs support FastPath?", opts:["Standard and HighPerformance", "ErGw2AZ and ErGw3AZ", "HighPerformance and UltraPerformance", "UltraPerformance and ErGw3AZ"], ans:3, exp:"FastPath is exclusively supported on UltraPerformance (non-AZ, 10 Gbps) and ErGw3AZ (zone-redundant, 10 Gbps). No other ER gateway SKU supports FastPath." },
+  { id:134, cat:"ER Gateway", q:"HighPerformance ER gateway supports what throughput and how many VNet connections?", opts:["1 Gbps, 4 VNet connections", "2 Gbps, 8 VNet connections", "10 Gbps, 16 VNet connections", "2 Gbps, 4 VNet connections"], ans:1, exp:"HighPerformance supports 2 Gbps aggregate throughput and up to 8 VNet connections. Standard supports 1 Gbps and 4 VNet connections. UltraPerformance supports 10 Gbps and 16 VNet connections. All three legacy SKUs support 4 ExpressRoute circuit connections — the differentiator between SKUs is throughput and VNet connection count." },
+
+  // Virtual WAN (135–140)
+  { id:135, cat:"Virtual WAN", q:"Which Virtual WAN SKU supports NVA (Network Virtual Appliance) deployment in the hub?", opts:["Basic — NVA deployment is the primary use case for Basic hubs", "Both Basic and Standard — NVA deployment is available regardless of hub tier", "Standard — NVA deployment in the hub requires Standard tier features", "Neither — NVA deployment is always external to the hub"], ans:2, exp:"NVA in hub is a Standard-only feature. Basic Virtual WAN hubs support only S2S VPN and have no support for NVAs, Azure Firewall, ExpressRoute, or inter-hub routing." },
+  { id:136, cat:"Virtual WAN", q:"A company wants to use Virtual WAN with both ExpressRoute AND Site-to-Site VPN for branch connectivity. Which SKU is required?", opts:["Standard — ExpressRoute requires Standard", "Premium — both require Premium", "Basic — both are supported", "Either SKU works"], ans:0, exp:"ExpressRoute connectivity in Virtual WAN requires Standard SKU. Basic only supports S2S VPN. Any combination involving ExpressRoute, P2S, NVAs, or inter-hub routing requires Standard." },
+  { id:137, cat:"Virtual WAN", q:"Virtual WAN Basic supports which connectivity type exclusively?", opts:["Site-to-Site VPN only", "Point-to-Site VPN only", "ExpressRoute only", "Site-to-Site VPN and ExpressRoute"], ans:0, exp:"Virtual WAN Basic supports only Site-to-Site (S2S) VPN. All other connectivity types (P2S, ExpressRoute, inter-hub) and advanced features require Standard." },
+  { id:138, cat:"Virtual WAN", q:"What is the consequence of choosing Virtual WAN Basic if you later need ExpressRoute connectivity?", opts:["You must delete the entire Virtual WAN and redeploy as Standard", "You can add an ER gateway to a Basic hub", "You can upgrade individual hubs without affecting the WAN", "You must purchase the Standard add-on license"], ans:0, exp:"There is no in-place upgrade path from Basic to Standard Virtual WAN. The entire WAN must be deleted and redeployed. This makes upfront SKU planning critical." },
+  { id:139, cat:"Virtual WAN", q:"Which Virtual WAN feature enables traffic inspection by Azure Firewall for all traffic flowing through the hub?", opts:["Secured Hub — requires Standard VWAN", "Network Security Group on the hub subnet", "Azure Firewall Manager — works with both SKUs", "Firewall Policy — available in Basic VWAN"], ans:0, exp:"A Secured Hub (deploying Azure Firewall inside the VWAN hub for traffic inspection) requires Virtual WAN Standard. Basic hubs cannot host Azure Firewall." },
+  { id:140, cat:"Virtual WAN", q:"Inter-hub routing in Virtual WAN allows traffic to flow between which resources?", opts:["Hubs in different VWAN instances", "VNets in the same hub only", "Branches connected to different hubs in the same VWAN", "On-premises sites and Azure VNets only"], ans:2, exp:"Inter-hub transit routing enables branches and VNets connected to one hub to communicate with branches and VNets connected to a different hub — all within the same Virtual WAN. Requires Standard SKU." },
+
+  // Load Balancer (141–148)
+  { id:141, cat:"Load Balancer", q:"A Standard Load Balancer backend pool contains VMs. No NSG exists on the subnet. What is the default behavior for inbound traffic?", opts:["Traffic is allowed — Standard LB permits all inbound by default like Basic LB", "Traffic is forwarded to the first available VM only — no load balancing without NSG", "Traffic is blocked — Standard LB is secure by default and requires an NSG to allow inbound", "Traffic is allowed on load-balanced ports only — other ports are blocked"], ans:2, exp:"Standard Load Balancer is 'secure by default' — all inbound traffic is denied unless an NSG explicitly allows it. This is a key behavioral difference from Basic LB, which was open by default." },
+  { id:142, cat:"Load Balancer", q:"Which Load Balancer SKU supports the Global tier for cross-region load balancing?", opts:["Both Basic and Standard", "Basic", "Neither — use Traffic Manager instead", "Standard"], ans:3, exp:"The Global tier is built on top of Standard Load Balancer. Basic LB has no global tier. The Global SKU routes traffic to the nearest healthy regional Standard LB." },
+  { id:143, cat:"Load Balancer", q:"What is the backend pool size limit for Basic Load Balancer?", opts:["1,000", "500", "300", "100"], ans:2, exp:"Basic Load Balancer is capped at 300 backend instances. Standard Load Balancer supports 1,000+ — a key reason Basic is being retired." },
+  { id:144, cat:"Load Balancer", q:"Which Load Balancer SKU supports HTTPS health probes for backend pool members?", opts:["Standard only", "Both Basic and Standard", "Neither — only TCP and HTTP are supported", "Basic only"], ans:0, exp:"HTTPS health probes are a Standard-only feature. Basic LB only supports TCP and HTTP health probes." },
+  { id:145, cat:"Load Balancer", q:"A company migrates from Basic to Standard Load Balancer. Their previously working inbound traffic suddenly stops. What is the most likely cause?", opts:["The backend pool format changed between SKUs", "Standard LB requires a VPN Gateway for inbound traffic", "Standard LB requires a different SKU of public IP", "Standard LB is secure by default — an NSG is now required to allow inbound traffic"], ans:3, exp:"Standard LB's 'secure by default' behavior is a common migration gotcha. Basic LB allowed inbound traffic by default; Standard blocks it unless an NSG explicitly permits it." },
+  { id:146, cat:"Load Balancer", q:"Gateway Load Balancer chaining allows which scenario?", opts:["Inserting an NVA transparently in the traffic path without changing client or server configuration — using VXLAN encapsulation", "Cross-region load balancing without Traffic Manager — distributing traffic across Azure regions using anycast", "Connecting a Basic LB to a Standard LB backend pool — combining SKU tiers in a single load balancing rule", "Bypassing NSG rules for trusted NVA traffic — allowing inspection appliances to skip security group evaluation"], ans:0, exp:"Gateway LB enables transparent insertion of NVAs (firewalls, IDS/IPS appliances) in the data path. The client and server are unaware of the NVA — traffic is VXLAN-encapsulated to the NVA and back. Requires Standard LB." },
+  { id:147, cat:"Load Balancer", q:"Which Load Balancer SKU supports multiple frontend IP configurations?", opts:["Basic (limited)", "Standard (full support)", "Both equally", "Neither — only one frontend IP is allowed"], ans:1, exp:"Standard LB fully supports multiple frontend IPs (for hosting multiple services on different IPs). Basic has limited support. This is relevant for multi-tenant or multi-application deployments." },
+  { id:148, cat:"Load Balancer", q:"What SLA does Standard Load Balancer provide?", opts:["99.99%", "No SLA — it depends on backend VM SLA", "99.9%", "99.95%"], ans:0, exp:"Standard Load Balancer provides a 99.99% SLA for the load balancing service itself. Basic LB has no SLA, which is one of the primary reasons it is being retired." },
+
+  // Application Gateway (149–155)
+  { id:149, cat:"App Gateway", q:"Which Application Gateway SKU combination provides WAF protection AND automatic scaling?", opts:["WAF v1", "Standard v2 with a WAF add-on", "Standard v1 + WAF policy", "WAF v2"], ans:3, exp:"WAF v2 is the only SKU that combines WAF (OWASP 3.x + custom rules) with autoscaling and zone redundancy. WAF v1 has WAF but no autoscaling. Standard v2 has autoscaling but no WAF." },
+  { id:150, cat:"App Gateway", q:"Standard v1 Application Gateway is being retired. Which capability does it LACK that the v2 SKU provides?", opts:["HTTP to HTTPS redirect", "Autoscaling", "SSL termination", "URL-based routing"], ans:1, exp:"Autoscaling (and zone redundancy) are the key features v1 lacks. Both v1 and v2 support SSL termination, HTTP redirect, and URL-based routing." },
+  { id:151, cat:"App Gateway", q:"A customer has Application Gateway WAF v1 and wants to add custom WAF rules. What must they do?", opts:["Add custom rules directly in the WAF policy blade — supported in both v1 and v2", "Custom rules are not supported in any Application Gateway WAF version", "Upgrade to WAF v2 — custom rules are a v2-only feature not available in v1", "Purchase the WAF add-on license for v1 to unlock custom rules"], ans:2, exp:"Custom WAF rules require WAF v2. WAF v1 only supports managed OWASP rule sets (2.x/3.x) with no ability to add custom rules." },
+  { id:152, cat:"App Gateway", q:"Which Application Gateway SKUs are considered 'current' (not retiring)?", opts:["Only WAF v2 is current", "All four SKUs are current", "Standard v1 and WAF v1", "Standard v2 and WAF v2"], ans:3, exp:"Standard v2 and WAF v2 are the current, supported SKUs. Standard v1 and WAF v1 are both retiring. New deployments should always use v2." },
+  { id:153, cat:"App Gateway", q:"Application Gateway Standard v2 supports autoscaling. What does this mean operationally?", opts:["The gateway instance count scales in/out based on traffic load without manual intervention", "It scales backend VMs automatically", "It automatically upgrades to WAF v2 under high load", "It distributes traffic across multiple Azure regions"], ans:0, exp:"Standard v2 autoscaling adjusts the number of Application Gateway instances automatically based on traffic. This eliminates the need to manually set instance counts and pre-provision for peak load." },
+  { id:154, cat:"App Gateway", q:"WAF v2 uses which OWASP rule set versions?", opts:["OWASP 2.x and 3.x (no custom rules)", "OWASP 1.x only", "OWASP 3.x plus custom rules", "OWASP 2.x only"], ans:2, exp:"WAF v2 supports OWASP Core Rule Set 3.x (3.0, 3.1, 3.2) plus the ability to add custom rules. WAF v1 supported OWASP 2.x/3.x but without custom rule capability." },
+  { id:155, cat:"App Gateway", q:"Zone redundancy for Application Gateway requires which SKU?", opts:["Any SKU with a zone-redundant public IP", "Standard v2 or WAF v2", "WAF v1", "Standard v1"], ans:1, exp:"Zone redundancy is a v2-only feature. Deploying Standard v2 or WAF v2 in multiple zones protects the gateway from zone-level failures. v1 SKUs have no zone redundancy regardless of the public IP configuration." },
+
+  // Azure Front Door (156–161)
+  { id:156, cat:"Front Door", q:"Which Azure Front Door tier supports Private Link to backend origins?", opts:["Both tiers", "Premium", "Standard", "Neither — use Application Gateway instead"], ans:1, exp:"Private Link to origins is exclusively available in Front Door Premium. It allows AFD to connect to backend services that have no public endpoint, using Azure Private Link." },
+  { id:157, cat:"Front Door", q:"A company wants Azure Front Door with CDN, global load balancing, and WAF. Their origins are all public. Which tier is sufficient?", opts:["Either tier", "Premium", "Standard", "Classic only"], ans:2, exp:"Front Door Standard provides CDN, global load balancing, SSL termination, and WAF with custom rules — sufficient when all origins are public. Premium adds bot protection, threat intelligence, and Private Link." },
+  { id:158, cat:"Front Door", q:"Which Front Door tier includes bot protection rules?", opts:["Premium", "Neither — bot protection requires Azure WAF on Application Gateway", "Both", "Standard"], ans:0, exp:"Bot protection is a Premium-only feature in Azure Front Door. Standard includes WAF with managed rule sets and custom rules, but not bot protection or threat intelligence." },
+  { id:159, cat:"Front Door", q:"Managed WAF rule sets in Azure Front Door are available in which tier(s)?", opts:["Neither — managed rules require Application Gateway WAF", "Premium only", "Both Standard and Premium", "Standard only"], ans:2, exp:"Both Standard and Premium Front Door tiers include managed WAF rule sets. The Premium-only differentiators are bot protection, threat intelligence, advanced security reports, and Private Link." },
+  { id:160, cat:"Front Door", q:"A security team requires advanced security reports and dashboards from Azure Front Door WAF. Which tier is required?", opts:["Either tier", "Premium", "Standard", "Classic"], ans:1, exp:"Advanced security reports (detailed WAF analytics and dashboards) are a Front Door Premium feature. Standard provides basic WAF logging but not the advanced reporting capabilities." },
+  { id:161, cat:"Front Door", q:"Which Front Door tier is required when the origin is an Azure Kubernetes Service (AKS) cluster with only a private load balancer (no public IP)?", opts:["Premium", "Either", "Traffic Manager is needed instead", "Standard"], ans:0, exp:"When the origin has no public endpoint (private load balancer only), Front Door must use Private Link to reach it — which requires the Premium tier." },
+
+  // Azure Firewall (162–170)
+  { id:162, cat:"Azure Firewall", q:"Which Azure Firewall SKU is recommended for small and medium businesses (SMB) with basic filtering needs?", opts:["All are equally suited for SMB", "Premium", "Standard", "Basic"], ans:3, exp:"Azure Firewall Basic is designed for SMB environments. It provides network and application rules and FQDN filtering, but lacks DNS proxy, forced tunneling, and advanced threat intelligence capabilities." },
+  { id:163, cat:"Azure Firewall", q:"A compliance requirement mandates that all outbound internet traffic be routed through a dedicated security appliance before leaving Azure. The Azure Firewall needs to forward this traffic to an on-premises security device. Which SKU supports forced tunneling?", opts:["Standard — supports forced tunneling and DNS proxy, but not TLS inspection", "Standard and Premium — both support forced tunneling; Basic does not", "Basic — designed for SMB dev/test; lacks forced tunneling support", "Premium — required for TLS and IDPS, but not the only SKU with forced tunneling"], ans:1, exp:"Forced tunneling (routing internet-bound traffic to an on-premises or NVA device instead of directly to the internet) requires Azure Firewall Standard or Premium. Basic does not support forced tunneling." },
+  { id:164, cat:"Azure Firewall", q:"An analyst needs Azure Firewall to detect and block known malicious IPs using threat intelligence feeds. Which SKU(s) support blocking mode (not just alerting)?", opts:["All SKUs support alert + block", "Basic (alert + block)", "Standard and Premium (alert + block)", "Premium only (alert + block)"], ans:2, exp:"Standard and Premium Azure Firewall support threat intelligence in alert + deny mode. Basic only supports alert mode — it cannot block based on threat intelligence." },
+  { id:165, cat:"Azure Firewall", q:"IDPS in Azure Firewall Premium uses what type of detection?", opts:["Heuristic sandboxing", "Machine learning-based detection", "Behavioral anomaly detection", "Signature-based detection"], ans:3, exp:"Azure Firewall Premium IDPS uses signature-based intrusion detection and prevention — matching traffic against a database of known attack signatures. It can alert, deny, or alert+deny based on policy." },
+  { id:166, cat:"Azure Firewall", q:"Which Azure Firewall SKU would you choose for an environment requiring deep packet inspection of TLS-encrypted application traffic?", opts:["Standard with application rules", "Basic with TLS offload", "Standard with IDPS add-on", "Premium with TLS inspection"], ans:3, exp:"TLS inspection (SSL/TLS interception, decryption, inspection, and re-encryption) is exclusively a Premium feature. Standard cannot decrypt or inspect TLS traffic." },
+  { id:167, cat:"Azure Firewall", q:"Full URL filtering (inspecting complete URL paths, not just FQDNs) in Azure Firewall is available in which SKU?", opts:["Premium", "Basic", "Standard", "Standard and Premium"], ans:0, exp:"Full URL filtering is Premium-only. Standard supports FQDN-based application rules (e.g., *.contoso.com) but cannot inspect or filter based on the full URL path." },
+  { id:168, cat:"Azure Firewall", q:"Which Azure Firewall SKU supports web categories for filtering traffic to entire categories of websites?", opts:["Basic — full support", "Premium — full support", "Standard — limited support", "Standard and Premium — both full support"], ans:1, exp:"Premium has full web category support. Standard has limited web categories. Basic has none. On the exam, 'full web categories' = Premium." },
+  { id:169, cat:"Azure Firewall", q:"A company uses Azure Firewall and needs VMs to resolve FQDNs through the firewall for centralized DNS control. Which SKU supports DNS proxy?", opts:["Basic", "All SKUs", "Standard and Premium", "Premium only"], ans:2, exp:"DNS proxy is supported in Standard and Premium Azure Firewall, but NOT in Basic. DNS proxy allows the firewall to intercept and forward DNS queries, enabling FQDN-based rules to work correctly." },
+  { id:170, cat:"Azure Firewall", q:"What is the key operational difference between Azure Firewall Basic threat intelligence and Standard/Premium?", opts:["Standard/Premium alerts only; Basic can alert AND block", "All SKUs behave identically for threat intelligence", "Basic has no threat intelligence at all", "Basic alerts only; Standard/Premium can alert AND block"], ans:3, exp:"Basic Firewall's threat intelligence is alert-only — it logs hits but takes no action. Standard and Premium can be configured to alert+deny, actively blocking traffic from known malicious sources." },
+
+  // Azure Bastion (171–176)
+  { id:171, cat:"Bastion", q:"Azure Bastion Basic is deployed. An administrator attempts to use the native Windows RDP client (mstsc.exe) to connect to a VM through Bastion instead of the browser. What happens?", opts:["The connection succeeds but is limited to 2 concurrent sessions on Basic", "The connection succeeds — native client is available on all Bastion SKUs", "The connection succeeds only if the VM has a public IP assigned", "The connection fails — native client support is not available on Basic Bastion"], ans:3, exp:"Native client support is a Standard and Premium feature. With Basic Bastion, administrators can only connect via the browser-based RDP experience in the Azure portal. Attempting to use mstsc.exe or a native SSH client through a Basic Bastion deployment will fail. Upgrading to Standard enables native client connectivity." },
+  { id:172, cat:"Bastion", q:"A company needs to provide temporary VM access to an external contractor without giving them Azure portal access. Which Bastion feature and SKU enables this?", opts:["Basic — browser-based RDP/SSH with Azure AD authentication", "Standard — native client support and scalable concurrent sessions", "Premium — session recording and private-only deployment", "No Bastion SKU supports sharing access without Azure portal credentials"], ans:1, exp:"Shareable links (Standard and Premium) allow you to generate a link that provides Bastion access to a specific VM without requiring the recipient to have Azure portal access." },
+  { id:173, cat:"Bastion", q:"What is the concurrent session limit for Azure Bastion Standard SKU?", opts:["50+", "2", "10", "25"], ans:0, exp:"Standard and Premium Bastion both support 50+ concurrent sessions. Basic is limited to only 2 concurrent sessions." },
+  { id:174, cat:"Bastion", q:"Azure Bastion Premium offers 'advanced' session recording compared to Standard's 'basic' recording. What does this imply for a compliance use case?", opts:["Advanced recording is encrypted; basic is not", "Advanced recording supports longer retention and richer metadata for audit trails", "Both SKUs record identically — only the storage destination differs", "Advanced recording captures keystrokes; basic only captures screen"], ans:1, exp:"Premium's advanced session recording provides richer audit capabilities suitable for strict compliance requirements. Standard has basic recording. Basic Bastion has no session recording at all." },
+  { id:175, cat:"Bastion", q:"Which Bastion SKU is appropriate for a single administrator who occasionally needs to access 1-2 VMs with no compliance recording requirements?", opts:["No Bastion needed — use Just-in-Time VM access for occasional access", "Basic — browser-based RDP and SSH with support for multiple sessions", "Standard — required for all production workloads regardless of session count", "Premium — always use the highest tier for any production access"], ans:1, exp:"Basic Bastion's 2 concurrent session limit is sufficient for a single administrator's occasional use. It supports browser-based RDP/SSH and is the most cost-effective option for minimal use cases." },
+  { id:176, cat:"Bastion", q:"IP-based connection in Azure Bastion allows connecting to a VM by its IP address rather than its Azure resource ID. Which SKUs support this?", opts:["All SKUs", "Standard and Premium", "Premium only", "Basic only"], ans:1, exp:"IP-based connection is a Standard and Premium feature. It enables connecting to VMs (including non-Azure VMs reachable via the VNet) by specifying an IP address directly." },
+
+  // DDoS (177–181)
+  { id:177, cat:"DDoS", q:"DDoS Infrastructure Protection (Basic) protects which resources?", opts:["Only resources with Standard Load Balancer", "All Azure resources on the platform, automatically and for free", "Only resources in subscriptions with DDoS Network Protection enabled", "Only resources explicitly enrolled in the protection plan"], ans:1, exp:"DDoS Infrastructure Protection (Basic) is always-on and free for ALL Azure resources at the platform level. It provides volumetric attack mitigation automatically without any configuration." },
+  { id:178, cat:"DDoS", q:"Which DDoS tier provides per-resource adaptive tuning based on the traffic patterns of each individual public IP?", opts:["Network Protection Plan only", "None — tuning is always global", "Infrastructure Basic only", "Both paid Network Protection tiers"], ans:3, exp:"Both paid DDoS tiers (per-IP and per-plan Network Protection) provide adaptive per-resource policies that learn normal traffic patterns for each public IP and tune mitigation accordingly." },
+  { id:179, cat:"DDoS", q:"A company with 150 public IPs needs DDoS Network Protection. Which tier is most cost-effective?", opts:["One Network Protection Plan + per-IP for the remaining 50", "Per-IP Network Protection for all 150 IPs", "Infrastructure Basic — it covers all IPs for free", "Two Network Protection Plans (each covers ~100 IPs)"], ans:3, exp:"One Network Protection Plan covers ~100 IPs. For 150 IPs you need two plans, but this is still more cost-effective than 150 individual per-IP subscriptions at scale." },
+  { id:180, cat:"DDoS", q:"Which DDoS protection tier includes access to the DDoS Rapid Response (DRT) team for expert assistance during an active attack?", opts:["Infrastructure Basic", "Both paid tiers", "Network Protection Plan", "Per-IP Network Protection"], ans:2, exp:"The DDoS Rapid Response (DRT) team is exclusively available with the Network Protection Plan tier. The per-IP tier does not include DRT access." },
+  { id:181, cat:"DDoS", q:"Cost protection in DDoS Network Protection means:", opts:["The protected resources have a fixed hourly rate regardless of attack size", "Azure absorbs all costs above the DDoS plan fee", "The DDoS service itself has a capped monthly cost", "Azure reimburses compute and bandwidth costs incurred due to a DDoS attack"], ans:3, exp:"DDoS Network Protection (both paid tiers) includes cost protection — if a DDoS attack causes Azure resources to scale out (e.g., VMs, bandwidth), Azure provides service credits to offset those unexpected costs." },
+
+  // Scenario (182–200)
+  { id:182, cat:"Scenario", q:"A company needs their Azure Firewall to inspect outbound HTTPS traffic for data exfiltration. Which SKU and feature combination is required?", opts:["Basic with URL filtering", "Standard with web categories", "Premium with TLS inspection and IDPS", "Standard with application rules"], ans:2, exp:"Inspecting the content of HTTPS traffic requires TLS inspection (to decrypt it) plus IDPS (to detect exfiltration patterns) — both are Premium-only features." },
+  { id:183, cat:"Scenario", q:"An organization needs the lowest-cost ExpressRoute circuit that supports both Private peering and Microsoft peering, with metered egress billing. Which SKU?", opts:["Direct billed as Local", "Local", "Premium with Metered plan", "Standard with Metered plan"], ans:3, exp:"ExpressRoute Standard with Metered data plan supports both Private and Microsoft peering, with per-GB egress billing. Local only supports one peering location and has higher minimum bandwidth." },
+  { id:184, cat:"Scenario", q:"A network team needs to connect three branch offices, each with its own ExpressRoute circuit, so they can communicate with each other via the Microsoft backbone. All circuits are Standard tier. What change is needed?", opts:["Add a VPN Gateway to each branch", "No change needed — Standard supports site-to-site routing via ER", "Deploy Virtual WAN Standard with ER connectivity", "Upgrade all circuits to Premium and enable Global Reach"], ans:3, exp:"Global Reach (branch-to-branch via Microsoft backbone) requires Premium ExpressRoute circuits. Standard circuits cannot use Global Reach." },
+  { id:185, cat:"Scenario", q:"A company deploys Azure Front Door Standard with WAF. Six months later, they need to protect against automated bot attacks. What must they do?", opts:["Add an Application Gateway WAF v2 behind Front Door", "Deploy Azure DDoS Network Protection", "Upgrade to Front Door Premium — bot protection is Premium-only", "Enable bot protection in the WAF policy settings — it's available in Standard"], ans:2, exp:"Bot protection is a Premium-only feature. To add it, the Front Door profile must be upgraded from Standard to Premium. It cannot be enabled on a Standard profile." },
+  { id:186, cat:"Scenario", q:"A load balancer backend pool needs to span VMs across two Availability Zones. Which SKU is required?", opts:["Either SKU supports AZs", "Global", "Basic", "Standard"], ans:3, exp:"Only Standard Load Balancer supports Availability Zone-aware deployments. Basic LB has no AZ support." },
+  { id:187, cat:"Scenario", q:"A company is choosing between VpnGw1AZ and VpnGw2 for a new deployment. They need zone redundancy but can accept 650 Mbps throughput. Which is the correct choice and why?", opts:["Either — throughput and AZ support are identical between these two SKUs", "VpnGw2 — higher throughput for the same cost as VpnGw1AZ", "VpnGw2AZ — must use the AZ variant of the next tier up for zone redundancy", "VpnGw1AZ — zone-redundant deployment with the throughput of the Gw1 tier"], ans:3, exp:"VpnGw1AZ provides 650 Mbps AND zone redundancy. VpnGw2 provides 1 Gbps but NO zone redundancy. Since 650 Mbps is acceptable and AZ is required, VpnGw1AZ is the correct, cost-effective choice." },
+  { id:188, cat:"Scenario", q:"An enterprise needs Virtual WAN where each branch office connects via S2S VPN, and all inter-branch traffic must be inspected by Azure Firewall in the hub. Which configuration is required?", opts:["Basic VWAN with routing policies pointing to Azure Firewall", "Either VWAN SKU with forced tunneling through a firewall NVA", "Standard VWAN with Secured Hub (Azure Firewall in hub)", "Basic VWAN with Azure Firewall deployed in a separate spoke VNet"], ans:2, exp:"Secured Hub (Azure Firewall deployed inside the VWAN hub for centralized traffic inspection) requires Virtual WAN Standard. Basic cannot host Azure Firewall in the hub." },
+  { id:189, cat:"Scenario", q:"A company needs Application Gateway with WAF to protect a public web application AND wants the gateway to automatically scale during peak traffic. What is the minimum SKU?", opts:["Standard v2 — WAF is an optional add-on", "WAF v2", "WAF v1", "Standard v1 + WAF v1"], ans:1, exp:"WAF v2 is the correct answer — it is the only SKU that combines both WAF protection AND autoscaling. Standard v2 has autoscaling but no WAF. WAF v1 has WAF but no autoscaling." },
+  { id:190, cat:"Scenario", q:"A security architect needs Azure Firewall to block access to gambling websites across all company traffic. Which SKU and feature?", opts:["Basic with URL filtering", "Standard with application rules blocking specific FQDNs", "Standard with limited web categories", "Premium with full web categories"], ans:3, exp:"Blocking an entire category of websites (like gambling) requires full web categories support, which is only available in Azure Firewall Premium. Standard has limited category support." },
+  { id:191, cat:"Scenario", q:"A company has an ExpressRoute Direct 100 Gbps port. They want to allocate 10 Gbps to one business unit and 2 Gbps to another, with the 10 Gbps circuit having global routing. How should the circuits be configured?", opts:["Both circuits as Standard with Global Reach enabled", "10 Gbps circuit as Premium; 2 Gbps circuit as Standard", "10 Gbps circuit as Local; 2 Gbps circuit as Standard", "Both circuits as Premium"], ans:1, exp:"ExpressRoute Direct circuits can be individually billed. The 10 Gbps circuit needing global routing should be Premium. The 2 Gbps circuit with only regional needs can be Standard — a cost-effective split." },
+  { id:192, cat:"Scenario", q:"A team needs DDoS protection for 5 public IPs AND access to the DDoS Rapid Response team. Which tier?", opts:["Network Protection Plan", "Azure Firewall Premium", "Per-IP Network Protection (5 IPs)", "Infrastructure Basic"], ans:0, exp:"The DDoS Rapid Response (DRT) team is only included with the Network Protection Plan tier, not per-IP. Even for just 5 IPs, if DRT access is required, you need the Plan tier." },
+  { id:193, cat:"Scenario", q:"A company needs their VPN Gateway to support 4,000 remote users connecting via P2S. Which is the minimum SKU?", opts:["VpnGw4", "VpnGw2", "VpnGw3", "VpnGw5"], ans:0, exp:"VpnGw4 supports up to 5,000 P2S connections. VpnGw3 is capped at 1,000 — insufficient for 4,000 users. VpnGw4 is the minimum SKU that satisfies this requirement." },
+  { id:194, cat:"Scenario", q:"An architect is designing a highly available ExpressRoute connection requiring both FastPath AND protection from a single Availability Zone failure. Which gateway SKU is required?", opts:["ErGw2AZ", "ErGw3AZ", "HighPerformance", "UltraPerformance"], ans:1, exp:"Only ErGw3AZ satisfies BOTH requirements: FastPath support AND zone redundancy (AZ). UltraPerformance has FastPath but no AZ protection." },
+  { id:195, cat:"Scenario", q:"A company needs to protect 200 public IPs with DDoS Network Protection including adaptive tuning and cost protection. What is the most cost-effective approach?", opts:["1 Network Protection Plan + 100 per-IP subscriptions", "2 Network Protection Plans (each covers ~100 IPs)", "Infrastructure Basic covers all IPs for free", "200 per-IP subscriptions"], ans:1, exp:"Two Network Protection Plans cover up to 200 IPs at a flat per-plan rate — significantly more cost-effective than 200 individual per-IP subscriptions for large deployments." },
+  { id:196, cat:"Scenario", q:"A company's compliance team requires that all VM administrator sessions be recorded with full audit trails. VMs are accessed via Azure Bastion. Which SKU is required?", opts:["Premium — advanced session recording", "Any SKU — configure a Log Analytics workspace", "Standard — basic session recording", "Basic — session logging is automatic"], ans:0, exp:"Advanced session recording for comprehensive audit trails requires Azure Bastion Premium. Standard has basic recording only. Basic has no session recording." },
+  { id:197, cat:"Scenario", q:"A company needs their Load Balancer to distribute traffic across VMs in three different Availability Zones with a 99.99% SLA. Which SKU?", opts:["Basic", "Global", "Either Standard or Global", "Standard"], ans:3, exp:"Standard Load Balancer is zone-aware and provides the 99.99% SLA. Basic LB has no AZ support and no SLA." },
+  { id:198, cat:"Scenario", q:"A company wants the cheapest Azure Bastion option that still allows their 3-person ops team to connect to VMs simultaneously. Which SKU?", opts:["Basic — designed for small teams with browser-based access", "Standard — designed for teams needing scalable concurrent session support", "No minimum SKU — concurrent sessions are unlimited on all Bastion tiers", "Premium — required for any multi-user access scenario"], ans:1, exp:"Basic Bastion supports only 2 concurrent sessions — not enough for 3 simultaneous users. Standard (and Premium) support 50+ concurrent sessions. Standard is the minimum sufficient SKU here." },
+  { id:199, cat:"Scenario", q:"A team needs a VPN Gateway that supports S2S tunnels to 25 branch offices AND P2S for 400 remote workers. Which is the minimum SKU?", opts:["VpnGw4 — higher-tier SKU with up to 100 S2S tunnels and BGP support", "VpnGw2 — mid-tier route-based SKU supporting BGP and active-active", "VpnGw3 — supports BGP, active-active, and ExpressRoute coexistence", "VpnGw1 — entry-level route-based SKU with BGP and active-active support"], ans:1, exp:"VpnGw2 supports up to 30 S2S tunnels (sufficient for 25 branches) AND 500 P2S connections (sufficient for 400 workers). VpnGw1 only supports 250 P2S — insufficient. VpnGw2 is the minimum." },
+  { id:200, cat:"Scenario", q:"A company has Azure Front Door Premium. They want to add a new backend that is an Azure SQL Managed Instance with no public endpoint. Which Front Door feature enables this, and is it supported in their current tier?", opts:["VNet injection — requires a separate add-on license", "Private Link to origins — requires upgrading to Classic", "Private Link to origins — supported in Premium (already have it)", "ExpressRoute peering — supported in Premium"], ans:2, exp:"Private Link to origins is a Front Door Premium feature. Since the company already has Premium, they can configure Private Link directly to the SQL MI's private endpoint — no upgrade or additional license needed." },
+  { id:201, cat:"DDoS Protection", q:"Which Azure DDoS Protection tier is automatically enabled for all Azure public IP addresses at no cost?", opts:["DDoS Network Protection (Plan)", "DDoS Infrastructure Protection", "DDoS IP Protection", "DDoS Basic"], ans:1, exp:"DDoS Infrastructure Protection (formerly DDoS Basic) is automatically enabled for all Azure services at no additional cost. It provides always-on traffic monitoring and real-time mitigation of common network-layer attacks. DDoS Network Protection and IP Protection are paid tiers with adaptive tuning, telemetry, and SLA guarantees." },
+  { id:202, cat:"DDoS Protection", q:"A company needs DDoS protection for a single public IP address without purchasing a full DDoS Network Protection plan. Which SKU is appropriate?", opts:["DDoS Infrastructure Protection — the free always-on tier covering all Azure public IPs", "DDoS IP Protection — per-resource paid tier with adaptive tuning for individual IPs", "DDoS Network Protection Plan — covers all public IPs in linked VNets", "DDoS protection is always plan-based — per-IP protection is not available"], ans:1, exp:"DDoS IP Protection is a per-resource paid tier introduced to allow organizations to protect individual public IP addresses without deploying a full DDoS Network Protection plan (which covers all resources in linked VNets). It provides the same adaptive tuning, metrics, and alerts as the plan tier, but is licensed per IP." },
+  { id:203, cat:"NAT Gateway", q:"A NAT Gateway has 2 public IP addresses. What is the total SNAT port pool available to VMs in the associated subnet?", opts:["64,512 — port count is fixed regardless of IP count", "128,000 — approximately 64,000 per IP", "129,024 — 64,512 ports per public IP multiplied by 2", "32,256 — ports are split between inbound and outbound"], ans:2, exp:"NAT Gateway provides 64,512 SNAT ports per public IP address. With 2 public IPs: 2 × 64,512 = 129,024 total SNAT ports. These ports are shared dynamically across all VMs in the associated subnet on demand — not pre-allocated per VM. Adding more public IPs linearly scales the available port pool." },
+  { id:204, cat:"NAT Gateway", q:"A subnet has a NAT Gateway and a Standard Load Balancer with an explicit outbound rule. Which takes precedence for outbound internet traffic?", opts:["The Load Balancer outbound rule — it was configured explicitly and takes priority", "NAT Gateway — it takes precedence over all other outbound mechanisms including explicit LB outbound rules", "Both apply simultaneously — Azure uses whichever has available SNAT ports first", "The VM's instance-level public IP — it always wins over both"], ans:1, exp:"NAT Gateway takes precedence over ALL other outbound mechanisms on a subnet: Load Balancer outbound rules, instance-level public IPs, and default SNAT. The LB outbound rule continues to exist but is not used while NAT Gateway is associated with the subnet. This applies to all VMs in the subnet regardless of their backend pool membership." },
+  { id:205, cat:"Traffic Manager", q:"A Traffic Manager profile uses Weighted routing with endpoints weighted 70 and 30. What does this mean for traffic distribution?", opts:["Weight determines priority; the 70-weight endpoint is always tried first", "All traffic goes to the highest-weighted endpoint; the 30-weight endpoint only receives traffic during failover", "Traffic is distributed by geography — 70 refers to regions, not percentage", "70% of DNS queries resolve to endpoint A and 30% to endpoint B — distribution is approximate over many queries"], ans:3, exp:"Traffic Manager Weighted routing distributes DNS queries proportionally by weight. With weights 70 and 30 (total 100), approximately 70% of queries resolve to the first endpoint and 30% to the second. The distribution is probabilistic — over a large number of queries it approaches the configured ratio. This is useful for gradual migration (e.g., 90/10 shifting to 0/100) or A/B testing." },
+  { id:206, cat:"Traffic Manager", q:"Which Traffic Manager routing method is best for connecting users to an endpoint in their own country for data residency compliance?", opts:["Performance — routes to lowest latency which usually means the same country", "Weighted — set weights by country to achieve geographic distribution", "Geographic — explicitly maps country/region to a specific endpoint for compliance", "Priority — configure regional endpoints in priority order"], ans:2, exp:"Geographic routing is the correct choice for data residency compliance. It explicitly maps geographic regions (countries, continents, or world regions) to specific endpoints. Traffic from Germany goes to the German endpoint, traffic from France to the French endpoint, etc. Performance routing approximates locality via latency but does not guarantee geographic containment — a user in Germany might be routed to a UK endpoint if latency is lower." },
+  { id:207, cat:"Private Link", q:"A company creates a Private Link service to expose their API to partner organizations. What Azure resource must exist in the publisher's VNet as a prerequisite?", opts:["A Standard internal Load Balancer — Private Link service attaches to the frontend IP of an internal Standard LB", "An Application Gateway — Private Link service fronts a Layer 7 gateway", "A Basic internal Load Balancer — Basic LB is required for Private Link service", "A VPN Gateway — Private Link service requires a gateway for cross-tenant connectivity"], ans:0, exp:"Private Link service requires an internal Standard Load Balancer in the publisher's VNet. The Private Link service resource is attached to the frontend IP configuration of this internal Standard LB. Basic Load Balancer is not supported. The internal LB fronts the publisher's backend services; the Private Link service creates the mechanism for consumers to connect via Private Endpoints." },
+  { id:208, cat:"Private Link", q:"What is the maximum number of Private Endpoints that can be created per Private Link service?", opts:["10 — Private Link service is designed for small-scale B2B connectivity", "100", "1,000", "No documented per-service limit — Private Endpoints are limited by subscription quotas"], ans:2, exp:"Azure Private Link service supports up to 1,000 Private Endpoint connections per Private Link service resource. This makes it suitable for SaaS providers with many customers. Each customer creates their own Private Endpoint; the provider approves (or auto-approves) each connection request. The 1,000 limit is per Private Link service resource." },
+  { id:209, cat:"App Gateway", q:"An Application Gateway v2 is deployed with 2 minimum instances and autoscaling up to 10. What is billed when the gateway has 0 active connections?", opts:["Nothing — Application Gateway v2 only bills when actively processing traffic", "The full 10-instance cost — autoscaling down requires a support request", "Only the public IP address cost — the gateway itself is free when idle", "The fixed cost for the 2 minimum instances plus the gateway capacity unit base rate"], ans:3, exp:"Application Gateway v2 billing has two components: a fixed hourly rate for the gateway resource itself, and capacity units based on processing. Even with 0 connections, the minimum configured instances (2 in this case) are billed. The gateway does not scale to zero. This is different from serverless services — Application Gateway v2 has a baseline cost regardless of traffic." },
+  { id:210, cat:"App Gateway", q:"A WAF policy is associated with an Application Gateway listener. A second listener on the same gateway needs different WAF rules. What is supported?", opts:["Only one WAF policy can be associated per Application Gateway — all listeners share it", "WAF policies are global resources and cannot be scoped to individual listeners", "Per-listener WAF policies require a separate WAF Premium SKU above WAF v2", "In Application Gateway v2, WAF policies can be associated per listener"], ans:3, exp:"Application Gateway WAF v2 supports per-listener WAF policy association. This allows different listeners (e.g., different applications hosted on the same gateway) to have different WAF configurations — different managed rule sets, custom rules, exclusions, and modes. This is more granular than a single gateway-level policy and is a v2 capability not available in v1." },
+  { id:211, cat:"Front Door", q:"Azure Front Door Standard includes WAF. How does the WAF on Front Door Standard differ from Front Door Premium in terms of bot protection?", opts:["Both Standard and Premium include full bot protection — WAF capabilities are identical across tiers", "Front Door Standard WAF does not include managed bot protection rules; Premium includes the Microsoft Bot Manager rule set for bot protection", "Standard includes basic bot protection (top 10 bots); Premium includes protection against all known bots", "Bot protection is not available on Front Door WAF at any tier — use Application Gateway WAF instead"], ans:1, exp:"Azure Front Door Premium includes the Microsoft Bot Manager rule set, which provides managed bot protection rules detecting and blocking malicious bots while allowing legitimate crawlers. Front Door Standard WAF supports custom rules and the DRS managed rule set but does not include the managed Bot Manager rule set. Bot protection is a Premium differentiator alongside Private Link origin support." },
+  { id:212, cat:"Front Door", q:"A company needs Azure Front Door to cache static assets for 24 hours but never cache API responses. Both static assets and API endpoints are served from the same origin. How is this configured?", opts:["Caching is configured at the profile level and applies uniformly to all routes", "Use two separate origins — one for static assets with caching, one for API endpoints", "Create separate routes — configure caching per route, enabling it for static paths and disabling it for API paths", "Set Cache-Control headers on the origin only — Front Door always defers to origin headers"], ans:2, exp:"Azure Front Door supports per-route caching configuration. You can create one route for /static/* with caching enabled and a cache duration of 24 hours, and a separate route for /api/* with caching disabled. This allows granular control over what is cached without requiring separate origins. Front Door does also honor origin Cache-Control headers, but the route-level configuration provides the explicit control needed here." },
+  { id:213, cat:"ER Gateway", q:"What is the maximum number of VNet connections supported by the ErGw3AZ ExpressRoute gateway SKU?", opts:["32", "16", "8", "Unlimited — ExpressRoute gateways have no VNet connection limit"], ans:1, exp:"ExpressRoute gateway VNet connection limits by SKU: Standard/ErGw1AZ = 4, HighPerformance/ErGw2AZ = 8, UltraPerformance/ErGw3AZ = 16. The AZ and non-AZ equivalents share the same connection limits. Source: learn.microsoft.com/azure/expressroute/expressroute-about-virtual-network-gateways" },
+  { id:214, cat:"Bastion", q:"A company needs Azure Bastion to record all RDP and SSH sessions for compliance auditing. Which SKU is required?", opts:["Premium — full session recording with video capture requires Premium Bastion", "Standard — session recording is a Standard feature", "Basic — session recording is enabled by default on all Bastion SKUs", "Session recording is not available in Azure Bastion — use a jump server with session recording software instead"], ans:0, exp:"Session recording is a Premium Bastion feature. Basic Bastion provides browser-based RDP/SSH only. Standard adds native client support, IP-based connections, shareable links, and custom ports. Premium adds advanced session recording (video capture of RDP/SSH sessions) for compliance and audit requirements. If session recording is required, Premium is the minimum SKU." },
+  { id:215, cat:"Virtual WAN", q:"A Virtual WAN Standard hub needs an ExpressRoute gateway to support 4 Gbps of aggregate throughput. Which scale unit should be selected?", opts:["Scale unit 2 — provides 4 Gbps; exactly meets the requirement", "Scale unit 1 — provides 2 Gbps; one scale unit per gateway", "Scale unit 4 — provides 8 Gbps; minimum above 4 Gbps since ER scale units are 2 Gbps each", "Scale unit 10 — provides 20 Gbps; default for production deployments"], ans:0, exp:"Virtual WAN ExpressRoute gateway scale units provide 2 Gbps each. Scale unit 1 = 2 Gbps, scale unit 2 = 4 Gbps, scale unit 10 = 20 Gbps (maximum). For a 4 Gbps requirement, scale unit 2 exactly meets the need. This differs from S2S VPN scale units which are 500 Mbps each — ExpressRoute scale units are larger." },
+  { id:225, cat:"Azure Firewall", q:"Azure Firewall Premium is required for which capability that Standard does not provide?", opts:["TLS inspection — decrypting and inspecting HTTPS traffic requires the Premium SKU", "FQDN filtering in network rules — Standard only supports IP-based network rules without FQDN resolution", "Threat intelligence in Alert and Deny mode — Standard only supports Alert mode for threat intelligence", "DNS proxy — forwarding DNS queries through the firewall requires the Premium SKU"], ans:0, exp:"TLS inspection (also called SSL inspection or HTTPS inspection) is a Premium-exclusive capability. It allows Azure Firewall to decrypt outbound HTTPS traffic, inspect it for threats using IDPS signatures and application rules, and re-encrypt it before forwarding. Standard supports threat intelligence (both Alert and Alert+Deny modes), FQDN filtering in network rules, and DNS proxy — these are all available in Standard. Premium adds TLS inspection, IDPS, URL filtering, and full web categories." },
+  { id:219, cat:"Traffic Manager", q:"A Traffic Manager profile with Weighted routing has three endpoints with weights 10, 10, and 0. What happens to traffic that would have gone to the zero-weight endpoint?", opts:["Traffic Manager distributes zero-weight endpoint traffic equally across the remaining endpoints based on their weights", "Traffic Manager treats zero-weight endpoints as health-check-only — they receive probe traffic but no user traffic", "Traffic Manager removes zero-weight endpoints from DNS responses — they receive no traffic and function as disabled standby endpoints", "Zero-weight endpoints receive a proportional share — weight 0 means lowest priority, not zero traffic"], ans:2, exp:"In Traffic Manager Weighted routing, setting an endpoint's weight to 0 effectively disables it — no DNS responses will include that endpoint and it receives no user traffic. This is useful for temporarily removing an endpoint from rotation without deleting it. The endpoint still receives health probes. Traffic is distributed proportionally among the remaining non-zero-weight endpoints." },
+  { id:224, cat:"App Gateway", q:"An Application Gateway v2 is deployed in a /27 subnet. The team plans to add more listeners and scale to 10 instances. Deployment of new instances fails. What is the likely cause?", opts:["Application Gateway v2 requires a dedicated subnet with no other resources — the subnet likely contains other Azure resources blocking scale-out", "App Gateway v2 autoscaling requires a /24 minimum subnet — manual instance count scaling is limited to /27 but autoscaling requires more address space", "The /27 subnet has insufficient IP addresses to support 10 instances — Application Gateway v2 consumes one IP per instance plus additional IPs for management, and /27 provides only 27 usable addresses", "The v2 gateway must be redeployed in a larger subnet — in-place subnet resizing is not supported for Application Gateway deployments"], ans:2, exp:"Application Gateway v2 consumes IP addresses from its subnet for each running instance plus infrastructure IPs. A /27 provides 27 usable addresses (32 minus 5 reserved by Azure). With 10 instances plus management overhead, a /27 may not have enough addresses. Microsoft recommends /24 for production v2 deployments. The minimum supported is /27 but this limits scalability. The gateway subnet also cannot contain other resource types." },
+  { id:221, cat:"DDoS Protection", q:"A company's security team wants DDoS attack telemetry, metrics, and alerts for a specific public IP without protecting all public IPs in the VNet. Which DDoS tier satisfies this with the lowest cost?", opts:["DDoS Infrastructure Protection — the free tier includes per-IP telemetry and alerting for all Azure public IPs", "DDoS Network Protection Plan — the only tier with telemetry; a plan must be purchased even for a single IP", "DDoS IP Protection — a per-resource paid tier providing adaptive tuning, telemetry, metrics, and alerts for individual public IPs", "Azure Monitor alone — configure custom metrics and alerts on the public IP resource without any DDoS plan"], ans:2, exp:"DDoS IP Protection is a per-IP paid tier that provides adaptive tuning, attack telemetry, metrics, and alerting for individual public IP resources — without requiring a full DDoS Network Protection Plan that covers all IPs in linked VNets. It is more cost-effective when only specific IPs need enhanced protection and telemetry. Infrastructure Protection (free) provides platform-level mitigation but no per-resource telemetry or adaptive tuning." },
+  { id:218, cat:"Traffic Manager", q:"A Traffic Manager profile uses Subnet routing. What does Subnet routing do that Performance routing does not?", opts:["Subnet routing sends users to the geographically closest endpoint based on their IP subnet's registered location", "Subnet routing maps specific client IP address ranges to specific endpoints — allowing deterministic routing based on client IP prefix rather than measured latency", "Subnet routing distributes traffic proportionally based on the size of the client subnet — larger subnets receive more traffic", "Subnet routing provides failover between subnets — if one subnet's endpoint fails, traffic shifts to another subnet's endpoint automatically"], ans:1, exp:"Subnet routing in Traffic Manager maps specific client IP address ranges (subnets) to specific endpoints. This enables deterministic routing — for example, all clients in 10.0.0.0/8 go to endpoint A, all clients in 203.0.113.0/24 go to endpoint B, and all others go to a default endpoint. This is useful for testing (routing internal IPs to staging) or geographic pinning based on known IP allocations. Performance routing uses latency measurements, not IP range mapping." },
+  { id:223, cat:"Private Link", q:"A company uses Private Endpoints for Azure SQL Database. Their on-premises team reports that the SQL FQDN resolves to the public IP from on-premises even though Private Endpoints are deployed. ExpressRoute private peering is in use. What is missing?", opts:["Private Endpoints do not work with ExpressRoute private peering — on-premises access to Private Endpoints requires a VPN Gateway connection to the VNet instead", "A private DNS zone for privatelink.database.windows.net must be linked to the VNet, and on-premises DNS must forward that domain to a resolver that can query the private zone — typically via a DNS Private Resolver inbound endpoint", "The SQL Database public endpoint must be fully disabled before on-premises clients will receive the private IP from DNS — public access takes precedence over Private Endpoint DNS until it is turned off", "The ExpressRoute circuit must be upgraded to Premium tier — Standard circuits do not carry Private Endpoint DNS records or route Private Endpoint traffic from on-premises networks"], ans:2,  exp:"For on-premises clients to resolve Private Endpoint names, two things must be in place: (1) the private DNS zone (privatelink.database.windows.net) must be linked to the VNet hosting the Private Endpoint so Azure can resolve the private IP, and (2) on-premises DNS must be configured to forward that domain to something that can query the Azure private DNS zone — typically a DNS Private Resolver inbound endpoint in the VNet, or a DNS forwarder VM. Without forwarding, on-premises DNS queries go to public DNS and receive the public IP." },
+  { id:226, cat:"Bastion", q:"A security engineer needs to audit all RDP sessions to Azure VMs over the next 90 days, including full session recordings. Which Bastion SKU provides this, and where are recordings stored?", opts:["Standard — session recording is a Standard feature; recordings are stored in Azure Log Analytics", "Premium — session recording with video capture is a Premium-exclusive feature; recordings are stored in a Storage account configured in the Bastion resource", "Basic — session recording is enabled by default on all Bastion SKUs; recordings are stored in the connected storage account", "Standard or Premium — both support session recording; Premium adds extended retention beyond 30 days"], ans:1, exp:"Session recording is exclusively a Premium Bastion feature. It captures full video recordings of RDP and SSH sessions for compliance and audit purposes. Recordings are stored in an Azure Storage account that is configured as part of the Bastion Premium setup. Basic and Standard Bastion do not support session recording. If a 90-day audit trail of RDP sessions is required, Premium is mandatory." },
+  { id:227, cat:"Scenario", q:"A company needs to expose an internal web API to external partners using private connectivity. The API runs behind an internal Standard Load Balancer. Partners are in different Azure tenants. Partners must not have access to the publisher's VNet. Which Azure feature enables this architecture?", opts:["VNet peering with RBAC — grant partners Reader access to the publisher VNet so they can access the internal LB frontend", "Azure Private Link service — the publisher creates a Private Link service attached to the internal LB; partners create Private Endpoints in their own VNets targeting the service alias", "ExpressRoute with private peering — connect each partner tenant via ExpressRoute to the publisher VNet for private access to the internal LB", "Azure Front Door Premium with Private Link origin — Front Door creates a private connection to the internal LB and partners access the API via Front Door's public endpoint"], ans:1, exp:"Azure Private Link service is purpose-built for this pattern. The publisher creates a Private Link service resource attached to the frontend IP of their internal Standard Load Balancer. Each partner creates a Private Endpoint in their own VNet targeting the publisher's Private Link service alias. The publisher approves each connection. Partners get a private IP in their own VNet — they never have access to the publisher's VNet, and publisher-side NAT handles any IP overlap. This is the standard B2B private connectivity pattern." },
+  { id:230, cat:"Scenario", q:"A company routes all spoke VNet internet traffic through Azure Firewall in a hub VNet using UDRs with 0.0.0.0/0 pointing to the firewall. After enabling Azure Firewall DNS proxy, spoke VMs can no longer resolve public DNS names. What is the likely cause?", opts:["The spoke VMs must be reconfigured to use the firewall's private IP as their DNS server — DNS proxy does not automatically intercept DNS traffic; VMs must explicitly target the firewall IP for DNS", "Azure Firewall DNS proxy is incompatible with forced tunneling via UDR — DNS traffic is also captured by the 0.0.0.0/0 route and loops through the firewall", "Azure Firewall DNS proxy requires ExpressRoute — it does not function over VNet peering paths used by spoke VNets", "DNS proxy blocks all external DNS resolution by default — an application rule allowing UDP 53 to 0.0.0.0/0 must be added to re-enable public DNS lookups"], ans:0, exp:"Azure Firewall DNS proxy does not automatically redirect DNS traffic from spoke VMs. To use the firewall as a DNS proxy, each spoke VNet (or VM) must be explicitly configured to use the Azure Firewall's private IP as its DNS server. Only then will DNS queries from spoke VMs be sent to and processed by the firewall's DNS proxy. Without this configuration change, spoke VMs continue using their existing DNS server (e.g., Azure DNS at 168.63.129.16) and DNS proxy has no effect on them." },
+  { id:228, cat:"Scenario", q:"A company's Azure Firewall Standard is blocking outbound traffic to a newly registered domain used by a SaaS application. The domain is not in any threat intelligence list. The firewall has an application rule allowing *.saasvendor.com. The new domain is app2.saasvendor.com. Traffic is still blocked. What is the most likely cause?", opts:["Application rules require exact domain matches — wildcard rules only match one subdomain level deep and app2 is blocked because it is a second-level subdomain", "The application rule must specify the port explicitly — rules without port numbers default to port 80 only and block HTTPS traffic to the new domain", "Azure Firewall Standard does not support wildcard application rules — upgrade to Premium for wildcard FQDN support", "The application rule uses FQDN filtering which requires DNS proxy to be enabled on the firewall — without DNS proxy, FQDN rules cannot resolve and default to deny"], ans:3, exp:"Azure Firewall FQDN-based application rules rely on DNS resolution to determine the IP addresses associated with an FQDN. DNS proxy must be enabled on the firewall (and clients must use the firewall as their DNS server) for FQDN filtering to work correctly. Without DNS proxy, the firewall cannot resolve FQDNs in application rules and defaults to denying the traffic. Wildcard rules like *.saasvendor.com are supported in Standard and do match multiple subdomain levels." },
+  { id:229, cat:"Scenario", q:"A VM Scale Set sits behind a Standard Load Balancer. During scale-in, a VM is deprovisioned. Active connections to that VM are dropped immediately. The application team reports user-facing errors during scale-in events. What Load Balancer feature reduces this impact?", opts:["Session persistence — configure Client IP affinity so in-flight connections are tracked and follow the VM being deprovisioned during scale-in", "Health probe tuning — reduce the health probe interval so the LB detects the deprovisioning VM faster and stops routing new connections to it sooner", "Connection draining — configure a drain timeout so the LB stops sending new connections to the deprovisioning VM while existing connections finish naturally", "Outbound rules — configure explicit outbound SNAT rules to preserve connection state entries for active flows during scale-in transitions"], ans:2, exp:"Connection draining (also called connection timeout or deregistration delay) instructs the Load Balancer to stop sending new connections to a backend instance being removed, while allowing existing active connections to complete within a configurable timeout (1–3600 seconds). This gives in-flight requests time to finish before the VM is deprovisioned, preventing abrupt connection drops during scale-in. It is configured per backend pool in the Load Balancer settings." },
+  { id:222, cat:"Private Link", q:"A consumer creates a Private Endpoint targeting a provider's Private Link service. The provider has auto-approval disabled. The consumer's VMs cannot reach the service. The Private Endpoint shows status 'Pending'. What must the provider do?", opts:["Redeploy the Private Link service — Pending status indicates a misconfiguration that cannot be resolved without redeployment", "Enable auto-approval on the Private Link service — manual approval is not supported once a connection enters Pending state", "Update the Private Link service alias and share the new alias with the consumer — the current alias is associated with the Pending connection", "Approve the Private Endpoint connection request in the Private Link service resource — connections require explicit approval before becoming active"], ans:3, exp:"Private Link service connections require the provider to explicitly approve each consumer's Private Endpoint request when auto-approval is not configured. Until approved, the connection stays Pending and no traffic flows. The provider approves the connection in the Azure portal under the Private Link service resource's Private Endpoint Connections tab. Once approved, the connection becomes Active and the consumer's endpoint begins functioning." },
+  { id:217, cat:"NAT Gateway", q:"A NAT Gateway has a TCP idle timeout configured. A long-running TCP connection goes idle and exceeds the timeout. What happens to that connection?", opts:["The connection is gracefully terminated with a TCP FIN — the NAT Gateway sends FIN to both endpoints before releasing the port", "The connection is migrated to a new SNAT port — NAT Gateway transparently reassigns ports for idle connections", "The SNAT port mapping is silently released — the next packet on that flow receives a TCP RST since the mapping no longer exists", "The TCP idle timeout only affects new connections — existing connections are never terminated by the NAT Gateway"], ans:2, exp:"When a NAT Gateway's TCP idle timeout is reached for a flow, the SNAT port mapping is silently released without any notification to the endpoints. The next packet that arrives on that flow (from either direction) will receive a TCP RST because the NAT mapping no longer exists. Applications must use TCP keepalives to prevent idle timeout from breaking long-lived connections. The configurable range is 4–120 minutes." },
+  { id:220, cat:"DDoS Protection", q:"A company enables Azure DDoS Network Protection on a VNet. A public IP in that VNet comes under a volumetric DDoS attack. The attack traffic is 50 Gbps. What happens to legitimate traffic during mitigation?", opts:["All traffic to the public IP is blocked during active mitigation — the IP is null-routed until the attack subsides", "DDoS Network Protection uses adaptive real-time mitigation — attack traffic is scrubbed while legitimate traffic continues to flow to the protected resource with minimal impact", "Traffic is rate-limited to 1 Gbps during active mitigation — this throttles the attack but also reduces legitimate traffic", "Legitimate traffic is redirected to a secondary public IP automatically — the original IP absorbs the attack while users access the backup IP"], ans:1, exp:"Azure DDoS Network Protection uses always-on traffic monitoring and adaptive real-time mitigation. When an attack is detected, DDoS telemetry identifies and scrubs attack traffic while allowing legitimate traffic to flow. The mitigation is transparent to the protected resource — it continues operating normally. This is the core value proposition over Infrastructure Protection, which provides platform-level mitigation that may affect legitimate traffic more broadly." },
+  { id:216, cat:"NAT Gateway", q:"A subnet has both a NAT Gateway and a VM with an instance-level Standard public IP. The VM makes an outbound connection to the internet. Which source IP appears in the packet?", opts:["The NAT Gateway public IP — NAT Gateway takes precedence over all other outbound mechanisms at the subnet level including instance-level public IPs", "The VM's instance-level public IP — instance-level IPs take precedence over NAT Gateway on a per-VM basis", "The subnet's shared outbound IP — when NAT Gateway and instance-level IPs coexist, Azure uses a shared IP", "Either IP — Azure load-balances between the NAT Gateway and instance-level IP for outbound connections"], ans:0, exp:"NAT Gateway takes precedence over ALL other outbound mechanisms on a subnet — including instance-level public IPs, Load Balancer outbound rules, and default SNAT. Even a VM with its own public IP will use the NAT Gateway when NAT Gateway is associated with its subnet. This applies without exception at the subnet level." }
+];
+
+// Persistent state in localStorage
+function getState() {
+  try {
+    return JSON.parse(localStorage.getItem('az700QuizState') || '{}');
+  } catch(e) { return {}; }
+}
+function saveState(s) {
+  try { localStorage.setItem('az700QuizState', JSON.stringify(s)); } catch(e) {}
+}
+
+let state = getState();
+if (!state.usedIds) state.usedIds = [];
+if (!state.lifetimeCorrect) state.lifetimeCorrect = 0;
+if (!state.lifetimeAnswered) state.lifetimeAnswered = 0;
+if (!state.session) state.session = 1;
+
+let sessionQ = [];
+let sessionIdx = 0;
+let sessionCorrect = 0;
+let sessionWrong = 0;
+let sessionAnswered = []; // null, 'correct', 'wrong'
+
+function pickSessionQuestions() {
+  // Reset pool if exhausted
+  if (state.usedIds.length + 5 > QUESTIONS.length) {
+    state.usedIds = [];
+  }
+  const available = QUESTIONS.filter(q => !state.usedIds.includes(q.id));
+  const shuffled = available.sort(() => Math.random() - 0.5);
+  sessionQ = shuffled.slice(0, 5);
+  sessionIdx = 0;
+  sessionCorrect = 0;
+  sessionWrong = 0;
+  sessionAnswered = [null, null, null, null, null];
+}
+
+function updateStats() {
+  document.getElementById('sessionStat').textContent = state.session;
+  document.getElementById('correctStat').textContent = state.lifetimeCorrect;
+  document.getElementById('answeredStat').textContent = state.lifetimeAnswered;
+}
+
+function renderDots() {
+  const container = document.getElementById('progressDots');
+  container.innerHTML = '';
+  for (let i = 0; i < 5; i++) {
+    const d = document.createElement('div');
+    d.className = 'dot';
+    if (i < sessionIdx) {
+      d.classList.add(sessionAnswered[i] === 'correct' ? 'answered-correct' : 'answered-wrong');
+    } else if (i === sessionIdx) {
+      d.classList.add('current');
+    }
+    container.appendChild(d);
+  }
+}
+
+function renderQuestion() {
+  const q = sessionQ[sessionIdx];
+  const letters = ['A', 'B', 'C', 'D'];
+  renderDots();
+
+  const html = `
+    <div class="quiz-card" id="qCard">
+      <div class="question-meta">
+        <span class="q-num">Q${sessionIdx + 1} of 5</span>
+        <span class="q-category">${q.cat}</span>
+      </div>
+      <div class="question-text">${q.q}</div>
+      <div class="options" id="optionsArea">
+        ${q.opts.map((opt, i) => `
+          <button class="option" data-idx="${i}" onclick="selectAnswer(${i})">
+            <span class="option-letter">${letters[i]}</span>
+            <span>${opt}</span>
+          </button>
+        `).join('')}
+      </div>
+      <div id="feedbackArea"></div>
+    </div>
+  `;
+  document.getElementById('quizArea').innerHTML = html;
+}
+
+function selectAnswer(chosen) {
+  const q = sessionQ[sessionIdx];
+  const correct = chosen === q.ans;
+  const buttons = document.querySelectorAll('.option');
+  
+  buttons.forEach(btn => {
+    btn.disabled = true;
+    const idx = parseInt(btn.dataset.idx);
+    if (idx === q.ans) {
+      btn.classList.add(correct ? 'correct' : 'reveal-correct');
+    } else if (idx === chosen && !correct) {
+      btn.classList.add('wrong');
+    }
+  });
+
+  if (correct) {
+    sessionCorrect++;
+    sessionAnswered[sessionIdx] = 'correct';
+    state.lifetimeCorrect++;
+  } else {
+    sessionWrong++;
+    sessionAnswered[sessionIdx] = 'wrong';
+  }
+  state.lifetimeAnswered++;
+  state.usedIds.push(q.id);
+  saveState(state);
+  updateStats();
+  renderDots();
+
+  const feedback = document.getElementById('feedbackArea');
+  const isLast = sessionIdx === 4;
+  feedback.innerHTML = `
+    <div class="result-feedback ${correct ? 'correct' : 'wrong'}">
+      ${correct ? '✓ Correct!' : '✗ Incorrect'}
+    </div>
+    <div class="result-row">
+      <button class=\"btn btn-explain\" onclick=\"showExplanation()\">Explain this</button>
+      <button class="btn btn-next" onclick="${isLast ? 'showSummary()' : 'nextQuestion()'}">${isLast ? 'See results →' : 'Next question →'}</button>
+    </div>
+    <div id="explanationArea"></div>
+  `;
+}
+
+function showExplanation() {
+  const q = sessionQ[sessionIdx];
+  document.getElementById('explanationArea').innerHTML = `
+    <div class="explanation">
+      <strong>Explanation:</strong> ${q.exp}
+    </div>
+  `;
+  document.querySelector('.btn-explain').style.display = 'none';
+}
+
+function nextQuestion() {
+  sessionIdx++;
+  renderQuestion();
+}
+
+function showSummary() {
+  renderDots();
+  const pct = Math.round((sessionCorrect / 5) * 100);
+  const color = pct >= 80 ? 'var(--green)' : pct >= 60 ? 'var(--amber)' : 'var(--red)';
+  const grade = pct >= 80 ? '🎯 Strong session!' : pct >= 60 ? '📈 Getting there!' : '📚 Keep reviewing!';
+
+  document.getElementById('quizArea').innerHTML = `
+    <div class="session-summary">
+      <div class="header-badge" style="color:${color}; background: rgba(0,0,0,0.2); border-color: ${color}40;">Session ${state.session} Complete</div>
+      <div class="summary-score" style="color:${color}">${pct}%</div>
+      <div class="summary-label">${grade}</div>
+      <div class="summary-breakdown">
+        <div class="breakdown-item">
+          <div class="breakdown-num correct-num">${sessionCorrect}</div>
+          <div class="breakdown-label">Correct</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-num wrong-num">${sessionWrong}</div>
+          <div class="breakdown-label">Wrong</div>
+        </div>
+        <div class="breakdown-item">
+          <div class="breakdown-num" style="color:var(--accent)">${state.lifetimeCorrect}</div>
+          <div class="breakdown-label">Lifetime ✓</div>
+        </div>
+      </div>
+      <button class="btn btn-restart" onclick="startNewSession()">Start next session →</button>
+    </div>
+  `;
+  document.getElementById('progressDots').innerHTML = '';
+}
+
+function startNewSession() {
+  state.session++;
+  saveState(state);
+  pickSessionQuestions();
+  updateStats();
+  renderQuestion();
+}
+
+// Init
+pickSessionQuestions();
+updateStats();
+renderQuestion();
+</script>
+</body>
+</html>

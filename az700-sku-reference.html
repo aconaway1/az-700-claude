@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AZ-700 SKU Reference</title>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;600;700&family=Sora:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    :root{--bg:#080b10;--surface:#0e1320;--surface2:#141b2d;--border:#1e2a40;--border2:#273347;--accent:#00d4ff;--green:#00e5a0;--amber:#ffcc44;--red:#ff4d6d;--purple:#a78bfa;--orange:#fb923c;--text:#dde5f0;--text-muted:#5d7a9a;--text-dim:#3a4f6a;--mono:"JetBrains Mono",monospace;--sans:"Sora",sans-serif;}
+    *{margin:0;padding:0;box-sizing:border-box;}
+    body{background:var(--bg);color:var(--text);font-family:var(--sans);padding:2rem 1.5rem 4rem;max-width:980px;margin:0 auto;}
+    h1{font-family:var(--mono);font-size:1.3rem;font-weight:700;color:#fff;letter-spacing:-0.03em;margin-bottom:0.2rem;}
+    .sub{font-size:0.76rem;color:var(--text-muted);margin-bottom:2rem;font-family:var(--mono);}
+    .warn{background:rgba(251,146,60,0.08);border:1px solid rgba(251,146,60,0.3);border-radius:8px;padding:0.65rem 1rem;font-size:0.78rem;color:#fbbf72;margin-bottom:1.75rem;line-height:1.6;}
+    .section-label{font-family:var(--mono);font-size:0.63rem;color:var(--text-dim);text-transform:uppercase;letter-spacing:0.1em;margin-bottom:0.85rem;margin-top:0.25rem;}
+    .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:0.85rem;margin-bottom:1.75rem;}
+    .card{background:var(--surface);border:1px solid var(--border2);border-radius:11px;padding:1rem 1.15rem;position:relative;overflow:hidden;}
+    .card::before{content:"";position:absolute;top:0;left:0;right:0;height:2px;}
+    .b::before{background:var(--accent);}
+    .g::before{background:var(--green);}
+    .r::before{background:var(--red);}
+    .p::before{background:var(--purple);}
+    .o::before{background:var(--orange);}
+    .ct{font-family:var(--mono);font-size:0.68rem;font-weight:700;text-transform:uppercase;letter-spacing:0.07em;margin-bottom:0.7rem;}
+    .b .ct{color:var(--accent);}
+    .g .ct{color:var(--green);}
+    .r .ct{color:var(--red);}
+    .p .ct{color:var(--purple);}
+    .o .ct{color:var(--orange);}
+    .skus{display:flex;flex-direction:column;gap:0.28rem;}
+    .sku{background:var(--surface2);border:1px solid var(--border);border-radius:6px;overflow:hidden;}
+    .sku-header{display:flex;align-items:center;justify-content:space-between;padding:0.3rem 0.6rem;cursor:pointer;user-select:none;gap:0.4rem;}
+    .sku-header:hover{background:rgba(255,255,255,0.04);}
+    .sku.open .sku-header{background:rgba(255,255,255,0.05);border-bottom:1px solid var(--border);}
+    .sn{font-family:var(--mono);font-size:0.76rem;font-weight:600;color:var(--text);flex:1;}
+    .badge{font-family:var(--mono);font-size:0.56rem;color:var(--text-dim);background:var(--border);padding:1px 5px;border-radius:3px;flex-shrink:0;}
+    .badge.warn{background:rgba(251,146,60,0.15);color:#fbbf72;border:none;font-size:0.56rem;padding:1px 5px;}
+    .chevron{font-size:0.6rem;color:var(--text-dim);transition:transform 0.2s;flex-shrink:0;}
+    .sku.open .chevron{transform:rotate(90deg);}
+    .sku-details{display:none;padding:0.55rem 0.65rem;font-size:0.76rem;line-height:1.72;color:var(--text-muted);}
+    .sku.open .sku-details{display:block;}
+    .sku-details ul{list-style:none;display:flex;flex-direction:column;gap:0.15rem;}
+    .sku-details li{display:flex;gap:0.4rem;}
+    .sku-details li::before{content:"·";color:var(--text-dim);flex-shrink:0;}
+    .sku-details strong{color:var(--text);font-weight:500;}
+    .sku-details .note{color:var(--amber);font-size:0.72rem;margin-top:0.3rem;padding-top:0.3rem;border-top:1px solid var(--border);}
+    .no-tier{font-family:var(--mono);font-size:0.72rem;color:var(--text-dim);padding:0.3rem 0.6rem;font-style:italic;}
+    .div{border:none;border-top:1px solid var(--border);margin:0.25rem 0 1.5rem;}
+    .table{width:100%;border-collapse:collapse;font-size:0.74rem;margin-top:0.4rem;}
+    .table th{font-family:var(--mono);font-size:0.62rem;color:var(--text-dim);text-align:left;padding:0.25rem 0.5rem;border-bottom:1px solid var(--border);}
+    .table td{padding:0.25rem 0.5rem;color:var(--text-muted);border-bottom:1px solid rgba(30,42,64,0.5);}
+    .table td:first-child{font-family:var(--mono);color:var(--text);font-size:0.72rem;}
+    .table td strong{color:var(--text);}
+  </style>
+</head>
+<body>
+<h1>AZ-700 SKU Reference</h1>
+<p class="sub">Click any SKU to expand · Verified against Microsoft Learn docs April 2026</p>
+<div class="warn">⚠ This reference was rebuilt April 13 2026 from live Microsoft documentation. Previous version had errors. Key corrections: VPN Gateway Basic supports IKEv2 for S2S but NOT P2S. Private Endpoint VNet must match region but target resource can be any region. Service endpoints ARE accessible from on-premises via ExpressRoute (with IP allowlisting).</div>
+
+<div class="section-label">Connectivity</div>
+<div class="grid">
+
+  <div class="card b">
+    <div class="ct">VPN Gateway</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Basic</span><span class="badge warn">legacy</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Route-based: <strong>10 S2S tunnels</strong>, IKEv2 ✓ (S2S only)</li>
+          <li>Policy-based: <strong>1 S2S tunnel</strong>, IKEv1 only</li>
+          <li>P2S: <strong>128 connections, SSTP only</strong> — no IKEv2, no RADIUS for P2S</li>
+          <li>No BGP, no active-active, no zone redundancy</li>
+          <li>No ER coexistence, no custom IKE policy</li>
+          <li>Configure via PowerShell/CLI only (not portal)</li>
+          <li class="note">Dev/test only — cannot upgrade in place; must delete and recreate</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">VpnGw1</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>30 S2S tunnels</strong>, <strong>250 P2S connections</strong></li>
+          <li>Gen2 aggregate throughput: <strong>~650 Mbps</strong></li>
+          <li>IKEv2, IKEv1, OpenVPN for P2S</li>
+          <li>BGP, active-active, ER coexistence, custom IKE policy</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">VpnGw2</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>30 S2S tunnels</strong>, <strong>500 P2S connections</strong></li>
+          <li>Gen2 aggregate throughput: <strong>~1.25 Gbps</strong></li>
+          <li>All VpnGw1 features</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">VpnGw3</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>30 S2S tunnels</strong>, <strong>1,000 P2S connections</strong></li>
+          <li>Gen2 aggregate throughput: <strong>~2.5 Gbps</strong></li>
+          <li>All VpnGw1 features</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">VpnGw4</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>100 S2S tunnels</strong>, <strong>5,000 P2S connections</strong></li>
+          <li>Gen2 aggregate throughput: <strong>~5 Gbps</strong></li>
+          <li>All VpnGw1 features</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">VpnGw5</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>100 S2S tunnels</strong>, <strong>10,000 P2S connections</strong></li>
+          <li>Gen2 aggregate throughput: <strong>~10 Gbps</strong></li>
+          <li>All VpnGw1 features</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">VpnGw1–5 AZ</span><span class="badge">zone-redundant</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Same S2S/P2S limits and throughput as non-AZ counterpart</li>
+          <li>Instances distributed across <strong>Availability Zones</strong></li>
+          <li>Requires Standard SKU public IP</li>
+          <li class="note">Throughput figures are Gen2 aggregate benchmarks — not guaranteed; actual varies by cipher and traffic mix</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card b">
+    <div class="ct">ExpressRoute Circuit</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Local</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Cheapest — <strong>unlimited egress included</strong></li>
+          <li>Only reaches Azure regions in the <strong>same metro</strong> as peering location</li>
+          <li>No Global Reach support</li>
+          <li>Up to <strong>4,000 routes</strong> over private peering</li>
+          <li class="note">Circuit bandwidth (50 Mbps–10 Gbps) is provisioned separately — tier controls routing scope, not bandwidth</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Reaches all Azure regions in the <strong>same geopolitical region</strong></li>
+          <li>Up to <strong>4,000 routes</strong> over private peering</li>
+          <li>Up to <strong>10 VNet connections</strong> per circuit</li>
+          <li>Metered or unlimited egress add-on</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Premium</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Global routing — <strong>all geopolitical regions</strong></li>
+          <li>Up to <strong>10,000 routes</strong> over private peering</li>
+          <li>Up to <strong>100 VNet connections</strong> per circuit</li>
+          <li>Required for <strong>Global Reach</strong></li>
+          <li>Required for <strong>M365 via Microsoft peering</strong></li>
+          <li>Required for connecting to regions outside home geopolitical region</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Direct 10G / 100G</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Dedicated physical port at Microsoft edge — <strong>no provider</strong></li>
+          <li>Supports <strong>MACsec</strong> Layer 2 encryption</li>
+          <li>Multiple circuits (Local/Standard/Premium) per port pair</li>
+          <li>Single circuit can use full port bandwidth</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card b">
+    <div class="ct">ExpressRoute Gateway</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard / ErGw1Az</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>4 VNet connections</strong> per gateway</li>
+          <li>1 Gbps throughput</li>
+          <li>No FastPath</li>
+          <li>ErGw1Az = zone-redundant equivalent</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">HighPerformance / ErGw2Az</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>8 VNet connections</strong> per gateway</li>
+          <li>2 Gbps throughput</li>
+          <li>No FastPath</li>
+          <li>ErGw2Az = zone-redundant equivalent</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">UltraPerformance / ErGw3Az</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>16 VNet connections</strong> per gateway</li>
+          <li>10 Gbps throughput</li>
+          <li><strong>FastPath supported</strong> — bypasses gateway data plane for same-VNet VMs only</li>
+          <li>ErGw3Az = zone-redundant equivalent</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">ErGwScale</span><span class="badge">new</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Scalable gateway — auto-scales based on demand</li>
+          <li>1 Gbps per scale unit, up to 40 scale units</li>
+          <li>FastPath at ≥10 scale units</li>
+          <li>Zone-redundant</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">All SKU note</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Max 4 ER circuits from same peering location per gateway (all SKUs)</li>
+          <li>FastPath only bypasses gateway for VMs in the directly connected VNet — NOT peered spokes</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card b">
+    <div class="ct">Virtual WAN</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Basic</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>S2S VPN only</li>
+          <li>No ExpressRoute, no P2S, no inter-hub routing</li>
+          <li>No Azure Firewall in hub, no NVA integration</li>
+          <li class="note">Cannot be upgraded to Standard — must redeploy</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>S2S VPN, ExpressRoute, P2S user VPN</li>
+          <li>Inter-hub routing — automatic full mesh between hubs</li>
+          <li>Azure Firewall in hub (Secured Hub)</li>
+          <li>NVA integration (certified partners)</li>
+          <li>Custom route tables, Routing Intent</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">P2S Scale Units</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>P2S throughput scales in <strong>500 Mbps increments</strong> per scale unit</li>
+          <li>1 Gbps = 2 scale units &nbsp;·&nbsp; 2 Gbps = <strong>4 scale units</strong></li>
+          <li>S2S scale units = 500 Mbps per unit</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="div"></div>
+<div class="section-label">Application Delivery</div>
+<div class="grid">
+
+  <div class="card g">
+    <div class="ct">Load Balancer</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Basic</span><span class="badge warn">retiring</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>No SLA, no Availability Zone support</li>
+          <li>Inbound open by default — no NSG required</li>
+          <li>Max backend pool: <strong>300 instances</strong></li>
+          <li>No outbound rules, no HTTPS health probes</li>
+          <li class="note">Cannot upgrade to Standard — must redeploy</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>99.99% SLA, Availability Zone support</li>
+          <li><strong>Secure by default</strong> — all inbound blocked without NSG</li>
+          <li>Max backend pool: <strong>1,000 instances</strong></li>
+          <li>Outbound rules, HTTPS health probes, Floating IP</li>
+          <li>Cross-VNet backend pools (no peering required)</li>
+          <li>HA Ports — internal frontend only (for NVA scenarios)</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard (Global tier)</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Cross-region Layer 4 load balancing via anycast</li>
+          <li>Failover is anycast-based — no DNS TTL delay</li>
+          <li>Backends are regional Standard LBs</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Default SNAT port table</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details">
+          <table class="table">
+            <tr><th>Backend pool size</th><th>Ports per VM</th></tr>
+            <tr><td>1–50 VMs</td><td><strong>1,024</strong></td></tr>
+            <tr><td>51–100 VMs</td><td><strong>512</strong></td></tr>
+            <tr><td>101–200 VMs</td><td><strong>256</strong></td></tr>
+            <tr><td>201–400 VMs</td><td><strong>128</strong></td></tr>
+            <tr><td>401–800 VMs</td><td><strong>64</strong></td></tr>
+            <tr><td>801–1,000 VMs</td><td><strong>32</strong></td></tr>
+          </table>
+          <div class="note" style="margin-top:0.4rem">Default allocation only — custom outbound rules can override. Each public IP = 64,512 total ports.</div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card g">
+    <div class="ct">Application Gateway</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard v1 / WAF v1</span><span class="badge warn">retiring</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Fixed instance count — no autoscaling</li>
+          <li>No zone redundancy, no static VIP</li>
+          <li>WAF v1 adds OWASP CRS rules</li>
+          <li class="note">No in-place upgrade to v2 — must redeploy</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard v2</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Autoscaling + zone redundancy</li>
+          <li>~<strong>500 Mbps throughput per instance</strong>; scales to 125 instances</li>
+          <li>Static VIP, URL rewrite, custom error pages</li>
+          <li>Minimum subnet: /27 (recommend /24 for prod)</li>
+          <li>Per-listener WAF policy association</li>
+          <li>Header-based routing, URL path routing (longest-prefix match within a URL path map)</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">WAF v2</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>All Standard v2 features</li>
+          <li>OWASP CRS 3.x managed rules, Microsoft managed rule set</li>
+          <li>Per-rule exclusions, custom rules</li>
+          <li>Bot protection rule set (optional add-on)</li>
+          <li>Custom rules evaluated BEFORE managed rule sets</li>
+          <li>Prevention mode: blocks. Detection mode: logs only</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">App Service backend note</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Set <strong>Override with new host name = Yes</strong></li>
+          <li>Set Host name override = <strong>Pick host name from backend target</strong></li>
+          <li>This passes azurewebsites.net as the Host header — required for App Service to accept the request</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card g">
+    <div class="ct">Azure Front Door</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Global anycast Layer 7 LB + CDN + SSL termination at PoP</li>
+          <li>WAF with DRS managed rules and custom rules</li>
+          <li>Origins must have public endpoints</li>
+          <li>No Private Link origins, no Bot Manager rule set</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Premium</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>All Standard features</li>
+          <li><strong>Private Link origins</strong> — origins with no public endpoint</li>
+          <li><strong>Microsoft Bot Manager</strong> rule set</li>
+          <li>Advanced security reporting</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card g">
+    <div class="ct">Traffic Manager</div>
+    <div class="skus">
+      <div class="no-tier">No SKU tiers — DNS-based routing only</div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Routing methods</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>Priority</strong> — primary/failover endpoint designation</li>
+          <li><strong>Weighted</strong> — proportional; weight 0 = disabled (no traffic)</li>
+          <li><strong>Performance</strong> — lowest latency per TM probe infrastructure (not user location)</li>
+          <li><strong>Geographic</strong> — strict region mapping; unhealthy endpoint → NXDOMAIN (no failover unless nested profile)</li>
+          <li><strong>Multivalue</strong> — returns multiple IPs; External endpoints only</li>
+          <li><strong>Subnet</strong> — routes by client IP address range</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card g">
+    <div class="ct">NAT Gateway</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>50 Gbps throughput</strong> total (25 Gbps outbound + 25 Gbps inbound/response)</li>
+          <li><strong>64,512 SNAT ports per public IP</strong></li>
+          <li>Up to <strong>16 public IPs</strong> (IPv4 only)</li>
+          <li>Dynamic allocation — no per-VM pre-allocation</li>
+          <li>TCP idle timeout: configurable <strong>4–120 minutes</strong></li>
+          <li>Zonal — deployed to a single availability zone</li>
+          <li><strong>Takes precedence over all other outbound mechanisms</strong> — LB outbound rules, instance-level PIPs, default SNAT</li>
+          <li>Subnet-level association — ALL VMs in subnet use NAT GW</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">StandardV2</span><span class="badge">new</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>100 Gbps throughput</strong></li>
+          <li><strong>Zone-redundant</strong> by default</li>
+          <li>Supports <strong>IPv6</strong> public IPs (IPv4 + IPv6)</li>
+          <li>Flow logs support via Azure Monitor</li>
+          <li>Requires StandardV2 SKU public IPs — Standard SKU IPs not compatible</li>
+          <li class="note">Cannot upgrade Standard → StandardV2 in place; must redeploy</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="div"></div>
+<div class="section-label">Security</div>
+<div class="grid">
+
+  <div class="card r">
+    <div class="ct">Azure Firewall</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Basic</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>SMB / dev-test use cases only</li>
+          <li>Network rules, application rules</li>
+          <li>FQDN filtering in application rules (HTTP/S and SQL)</li>
+          <li>Threat intelligence — <strong>alert-only</strong> (cannot deny)</li>
+          <li>No IDPS, no TLS inspection, no full web categories</li>
+          <li>Fixed throughput (no autoscaling)</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Network, application, NAT rules</li>
+          <li>FQDN filtering (includes FQDN tags for Azure services — e.g. WindowsUpdate)</li>
+          <li>Threat intelligence — <strong>Alert or Alert+Deny mode</strong></li>
+          <li>DNS proxy, custom DNS</li>
+          <li>Limited web categories</li>
+          <li>No TLS inspection, no IDPS</li>
+          <li>Autoscales to 30 Gbps</li>
+          <li class="note">TI evaluated BEFORE all rules — network allow cannot override TI deny</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Premium</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>All Standard features</li>
+          <li><strong>TLS inspection</strong> — decrypt and inspect HTTPS traffic</li>
+          <li><strong>IDPS</strong> — signature-based intrusion detection/prevention on decrypted traffic</li>
+          <li><strong>URL filtering</strong> — full URL path (not just FQDN)</li>
+          <li>Full web categories</li>
+          <li>Autoscales to 100 Gbps</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">FQDN tags vs FQDN rules</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li><strong>FQDN tags</strong> — Microsoft-maintained groups of FQDNs for Azure services (WindowsUpdate, AzureKubernetesService, etc.). Use these for minimum admin effort.</li>
+          <li><strong>FQDN rules</strong> — custom rules where you specify individual FQDNs or wildcards. More flexible but requires manual maintenance.</li>
+          <li class="note">For Windows Update: use the WindowsUpdate FQDN tag — do not manually list URLs</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Service Endpoints + Firewall</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>To inspect service endpoint traffic with Firewall: <strong>disable service endpoint on spoke subnet, enable on AzureFirewallSubnet</strong></li>
+          <li>Spoke traffic → Firewall via 0.0.0.0/0 UDR → Firewall inspects → forwards to service via its own service endpoint</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="ct">DDoS Protection</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Infrastructure Protection</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Free — always-on for all Azure public IPs</li>
+          <li>Platform-level mitigation only</li>
+          <li>No per-resource telemetry, no adaptive tuning</li>
+          <li>No SLA, no DRT access</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">IP Protection</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Per-IP paid tier</li>
+          <li>Adaptive tuning for the specific protected IP</li>
+          <li>Metrics, alerts, attack telemetry</li>
+          <li>No full DRT (Rapid Response Team) access</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Network Protection Plan</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Plan covers all public IPs in explicitly linked VNets</li>
+          <li><strong>Does NOT auto-extend to peered VNets</strong> — each VNet must be linked</li>
+          <li>Adaptive tuning, full telemetry, DRT access</li>
+          <li>Cost protection guarantee, up to 100 public IPs per plan</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card r">
+    <div class="ct">Azure Bastion</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Basic</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Browser-based RDP/SSH only</li>
+          <li>No native client, no shareable links</li>
+          <li>No custom ports, no IP-based connections</li>
+          <li>Subnet: <strong>AzureBastionSubnet</strong> (exact name required), minimum <strong>/26</strong></li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Native client support (mstsc.exe / SSH client)</li>
+          <li><strong>Shareable links</strong> — vendor access without Azure portal credentials</li>
+          <li>IP-based connections (non-Azure VMs)</li>
+          <li>Custom ports, scalable concurrent sessions</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Premium</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>All Standard features</li>
+          <li><strong>Session recording</strong> — video capture stored in Storage account</li>
+          <li>Private-only Bastion (no public IP required)</li>
+          <li class="note">Recording must be enabled BEFORE sessions — not retroactive</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<div class="div"></div>
+<div class="section-label">Private Access</div>
+<div class="grid">
+
+  <div class="card p">
+    <div class="ct">Private Link / Endpoint</div>
+    <div class="skus">
+      <div class="no-tier">No SKU tiers</div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Private Endpoint</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Assigns private IP from your VNet to a PaaS service</li>
+          <li><strong>VNet and endpoint must be in the same region and subscription</strong></li>
+          <li><strong>Target resource can be in ANY region</strong></li>
+          <li>Public endpoint can be disabled</li>
+          <li>Accessible from on-premises via VPN or ExpressRoute</li>
+          <li>Requires private DNS zone configuration per VNet</li>
+          <li>DNS zone links do NOT propagate through VNet peerings</li>
+          <li class="note">Premium page blob storage account: needs 2 private endpoints (blob + web sub-resources)</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Private Link Service</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Publisher exposes service via Private Link</li>
+          <li>Requires internal <strong>Standard Load Balancer</strong></li>
+          <li>Consumers create Private Endpoints targeting service alias</li>
+          <li>Provider approves each connection (or configures auto-approval per subscription)</li>
+          <li>Provider-side NAT handles IP overlap — no peering needed</li>
+          <li>Backend server sees NAT subnet IP — not consumer's original IP</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Service Endpoint</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Free — extends VNet identity to Azure service over backbone</li>
+          <li>Service still has public endpoint — no private IP assigned</li>
+          <li>Traffic NOT affected by UDRs (including forced tunneling)</li>
+          <li>On-premises access: supported via ExpressRoute with public NAT IP allowlisting, NOT via private IP</li>
+          <li>VNet and Azure service must be in same region (for most services)</li>
+          <li class="note">To inspect service endpoint traffic with Firewall: enable endpoint on AzureFirewallSubnet not on spoke subnet</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p">
+    <div class="ct">Public IP Address</div>
+    <div class="skus">
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Basic</span><span class="badge warn">retiring</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>No zone redundancy</li>
+          <li>Inbound open by default</li>
+          <li>Compatible with Basic LB only</li>
+          <li class="note">Being retired — use Standard for all new deployments</li>
+        </ul></div>
+      </div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Standard</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>Zone-redundant by default</li>
+          <li>Secure by default — inbound blocked without NSG</li>
+          <li>Required for Standard LB, App Gateway v2, AZ gateways</li>
+          <li>Supports public IP prefix</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="card p">
+    <div class="ct">BYOIP (Custom IP Prefix)</div>
+    <div class="skus">
+      <div class="no-tier">Bring Your Own IP — no SKU tiers</div>
+      <div class="sku">
+        <div class="sku-header" onclick="tog(this)"><span class="sn">Prerequisites before provisioning</span><span class="chevron">&#9658;</span></div>
+        <div class="sku-details"><ul>
+          <li>1. Ensure prefix is <strong>registered with a RIR</strong> (ARIN, RIPE, etc.) under your ownership</li>
+          <li>2. Create a <strong>self-signed certificate</strong> to authorize Microsoft to associate the IP range with your subscription</li>
+          <li>ASN must be 8075 (public Azure) or 8070 (US Gov Cloud)</li>
+          <li class="note">Portal configuration is a deployment step, not a prerequisite — certificate and RIR registration come first</li>
+        </ul></div>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+function tog(header) {
+  const sku = header.parentElement;
+  sku.classList.toggle("open");
+}
+</script>
+</body>
+</html>
